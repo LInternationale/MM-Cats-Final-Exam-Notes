@@ -1,10 +1,10 @@
 # 猫氏期末复习笔记
 
-本仓库收录 M. M. Cat 物理课程手写笔记的 LaTeX 源码。整本笔记和独立插图的 PDF 将通过 [GitHub Releases](https://github.com/LInternationale/MM-Cats-Final-Exam-Notes/releases) 发布。
+本仓库收录 M. M. Cat 物理课程手写笔记的 LaTeX 源码。各门课程的整本笔记 PDF 通过 [GitHub Releases](https://github.com/LInternationale/MM-Cats-Final-Exam-Notes/releases) 发布。
 
 | 课程 | 收录内容 | 文件 |
 | --- | --- | --- |
-| 信息光学 | 二维傅立叶分析、标量衍射理论、光学成像系统的传递函数，附期中小测验题目 | [LaTeX 源码](Publication/information-optics/main.tex) · [TikZ 图源](Publication/information-optics/Figures/) |
+| 信息光学 | 二维傅立叶分析、标量衍射理论、光学成像系统的传递函数，附期中小测验题目 | [LaTeX 源码](Publication/information-optics/main.tex) · [下载整本 PDF](https://github.com/LInternationale/MM-Cats-Final-Exam-Notes/releases/download/Winter.2026.1.0/information-optics-Winter.2026.1.0.pdf) |
 | 激光原理 | 已建排版框架，正文待录入 | [LaTeX 源码](Publication/laser-physics/main.tex) |
 | 固体物理 | 已建排版框架，正文待录入 | [LaTeX 源码](Publication/solid-state-physics/main.tex) |
 
