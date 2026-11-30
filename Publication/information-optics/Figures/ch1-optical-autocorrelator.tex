@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\begin{document}%
+\begin{tikzpicture}[x=.8cm,y=.77cm,>=stealth,font=\footnotesize]
+  \draw (-2,0) node[above] {$\omega_0$} -- (1.6,0);
+  \draw[thick] (-.36,.45)--(.36,-.45);
+  \draw[thick] (1.6,-.46)--(1.6,.46);
+  \foreach \y in {-.30,-.10,.10,.30}
+    \draw (1.6,\y)--(1.76,\y-.13);
+  \draw[->] (.18,0)--(.89,0);
+  \draw[->] (1.55,0)--(.99,0);
+  \draw (0,-1.31)--(0,3.05);
+  \draw[thick] (-.6,-1.31)--(.6,-1.31);
+  \foreach \x in {-.46,-.23,0,.23,.46}
+    \draw (\x,-1.31)--(\x-.11,-1.48);
+  \draw[<->] (-.83,-1.57)--(-.83,-1.06);
+  \node[right] at (.62,-1.31) {delay};
+  \draw[->] (0,-.17)--(0,-.68);
+  \draw[->] (0,-1.27)--(0,-.84);
+  \draw[->] (0,.07)--(0,.78) node[right] {$\omega_0$};
+  \draw[<->,thick] (-.44,1.02)--(.44,1.02) node[right] {$L$};
+  \draw[->] (0,1.09)--(0,1.50);
+  \draw[fill=white,thick,rotate around={-4:(0,1.68)}]
+        (-.40,1.60) rectangle (.40,1.76);
+  \node[right] at (.46,1.68) {BBO};
+  \draw[->] (0,1.80)--(0,2.17) node[right] {$2\omega_0$};
+  \draw[thick] (-.53,2.40)--(.53,2.40) node[right] {filter ($2\omega_0$)};
+  \draw[->] (0,2.47)--(0,2.85);
+  \node[draw,fill=white,inner xsep=5pt,inner ysep=1pt] at (0,3.13) {$D$};
+\end{tikzpicture}%
+\end{document}

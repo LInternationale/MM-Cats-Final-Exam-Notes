@@ -1,0 +1,18 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+
+% 手稿 33
+\begin{document}
+\begin{tikzpicture}[scale=.75,>=Stealth,font=\small]
+  \draw[->] (-1.85,0)--(2.7,0);
+  \draw[->] (0,-1.35)--(0,2);
+  \draw[thick] (0,0) circle (1);
+  \draw[thick] (.65,0) circle (1);
+  \draw[thin] (.65,0)--(.65,1.62);
+  \draw[<->] (0,1.45)--(.65,1.45);
+  \node[right] at (.72,1.48) {$\lambda d_i\xi$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth,thick,font=\small]
+ \coordinate (S) at (-2.25,-.78);
+ \coordinate (P) at (0,0);
+ \coordinate (Q) at (2.1,-.52);
+ \draw (-.49,.98) .. controls (.02,.38) and (.17,-.79) .. (.20,-1.20)
+       node[below]{任意波面 $\Sigma$};
+ \draw[->] (S)--(P)--(1.52,.53) node[above right]{$\vec n$};
+ \draw (P)--(Q);
+ \draw (.68,.237) arc[start angle=19.2,end angle=-13.9,radius=.72];
+ \node at (.94,.035) {$\theta$};
+ \fill (S) circle(1.2pt) node[below left]{$S$};
+ \node[below left] at (P) {$p$};
+ \fill (Q) circle(1.2pt) node[right]{$Q$};
+\end{tikzpicture}
+\end{document}

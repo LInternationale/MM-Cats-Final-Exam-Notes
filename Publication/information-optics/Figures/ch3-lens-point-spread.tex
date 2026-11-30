@@ -1,0 +1,25 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+
+% 手稿 27
+\begin{document}
+\begin{tikzpicture}[x=.90cm,y=.72cm,>=Stealth,font=\small]
+  \draw (-.9,0)--(8.5,0);
+  \draw[->] (0,-1.05)--(0,1.6) node[above] {$(x_0,y_0)$};
+  \draw[->] (7,-1.05)--(7,1.6) node[above] {$(x_i,y_i)$};
+  \draw[thick] (3.5,-1.01) ..controls +(-.32,.58) and +(-.32,-.58).. (3.5,1.01)
+        ..controls +(.32,-.58) and +(.32,.58)..cycle;
+  \node at (3.5,1.42) {$(x,y)$};
+  \node at (2.95,1.04) {$\mathrm dU_1$};
+  % 原图将镜后场标 dU_2，图下的推导将同一场记为 dU_1'.
+  \node at (4.15,1.04) {$\mathrm dU_2$};
+  \draw (0,-.73)--(7,.73) (0,-.73)--(3.5,-.73)--(7,.73);
+  \node[anchor=east] at (0,-.73) {$\delta(x_0-x_0',y_0-y_0')$};
+  \node[anchor=west] at (7,.73) {$h(x_0',y_0',x_i,y_i)$};
+  \draw[<->] (0,-1.22)--node[fill=white] {$d_0$}(3.5,-1.22);
+  \draw[<->] (3.5,-1.22)--node[fill=white] {$d_i$}(7,-1.22);
+\end{tikzpicture}
+\end{document}

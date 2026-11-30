@@ -1,0 +1,34 @@
+% !TeX program = xelatex
+\documentclass[UTF8,fontset=fandol,11pt,oneside,openany,linespread=1.13]{ctexbook}
+\usepackage{../catstyle}
+\usepackage{bm,mathtools,graphicx,enumitem,tasks,standalone}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,
+  patterns,angles,quotes,intersections,shapes.geometric,fit,backgrounds}
+\newcommand{\notestitle}{信息光学}
+\numberwithin{equation}{section}
+% 原稿在节内以 (1)、(2)、(3) 引式. 超链接锚点由 hyperref 保留节号以区分不同节.
+\renewcommand{\theequation}{\arabic{equation}}
+\ctexset{chapter={afterskip=5mm},
+         section={beforeskip=4mm},subsection/format+=\normalsize}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=1pt,align=left}
+\setlist[enumerate,1]{label=\arabic*.,labelindent=2\ccwd,labelsep=.55em,leftmargin=*}
+\setlist[enumerate,2]{label=(\arabic*),labelindent=.6em,labelsep=.55em,leftmargin=*}
+\settasks{label=\arabic*.,label-width=1.4em,label-offset=.55em,
+  item-indent=3.95em,column-sep=1em,after-item-skip=3pt}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\newcommand{\optint}{\iint_{\mathbb R^2}}
+\newcommand{\odif}{\mathop{}\!\mathrm d}
+\newcommand{\optFT}{\mathcal F}
+\newcommand{\optrect}{\operatorname{rect}}
+\newcommand{\optcirc}{\operatorname{circ}}
+\newcommand{\optsinc}{\operatorname{sinc}}
+
+\begin{document}
+\input{../cover}
+\tableofcontents
+\ctexset{chapter/pagestyle=fancy}
+\input{Chapters/01-fourier-analysis}
+\input{Chapters/02-scalar-diffraction}
+\input{Chapters/03-imaging-transfer}
+\end{document}

@@ -1,0 +1,951 @@
+% !TeX root = ../main.tex
+% 手稿 01
+\chapter{二维傅立叶分析}
+\textbf{系统}\quad 函数变换的运算过程（数学定义）. 输入物理量经变换作用后得到输出物理量（物理定义）.
+
+\section{光学中常用的几种函数}
+\subsection{rect 函数}
+\begin{enumerate}
+\item 一维
+\[
+ \operatorname{rect}\!\left(\frac{x-x_0}{a}\right)=
+ \begin{cases}1,&\left|\dfrac{x-x_0}{a}\right|\leq \dfrac12,\\
+               0,&\text{otherwise}.
+ \end{cases}
+ \qquad
+ \input{Figures/ch1-rectangle-function}%
+\]
+\item 二维 \(\displaystyle
+ \operatorname{rect}\!\left(\frac{x-x_0}{a}\right)
+ \operatorname{rect}\!\left(\frac{y-y_0}{b}\right)\).
+ 在 \(x\)-\(y\) 平面上，以 \((x_0,y_0)\) 为中心，\(a\times b\) 为范围，值为 1，其余为 0.
+\item rect 函数可用来描述不透明屏障开矩形孔，也可限制函数取值范围，进行频率截断.
+\end{enumerate}
+
+\subsection{Sinc 函数}
+\begin{enumerate}
+\item 一维
+\[
+ \operatorname{Sinc}\!\left(\frac{x-x_0}{a}\right)=
+ \frac{\sin\!\bigl[\pi(x-x_0)/a\bigr]}{\pi(x-x_0)/a}.
+\qquad
+ \input{Figures/ch1-sinc-function}%
+\]
+ 在 \(x_0\) 取极大值 1，在 \(x-x_0=\pm na\) 取 0.
+\item 二维 \(\displaystyle
+ \operatorname{Sinc}\!\left(\frac{x-x_0}{a}\right)
+ \operatorname{Sinc}\!\left(\frac{y-y_0}{b}\right)\).
+ 在 \((x_0,y_0)\) 取极大值 1，在 \(x-x_0=\pm na\) 或 \(y-y_0=\pm mb\) 时取 0.
+\item 可描述单缝夫琅禾费衍射的图样. rect 函数和 Sinc 函数互为傅立叶变换.
+\end{enumerate}
+
+\subsection{三角形函数（\texorpdfstring{\(\Lambda\)}{Λ} 函数）}
+\begin{enumerate}
+\item
+\(\displaystyle \Lambda\!\left(\frac{x-x_0}{a}\right)=
+ \begin{cases}1-\left|\dfrac{x-x_0}{a}\right|,&\left|\dfrac{x-x_0}{a}\right|\leq 1,\\
+               0,&\text{otherwise}.
+ \end{cases}\)
+\quad
+\input{Figures/ch1-triangle-function}%
+% 手稿 02
+\item \(\displaystyle
+ \Lambda\!\left(\frac{x-x_0}{a},\frac{y-y_0}{b}\right)=\Lambda_x\Lambda_y.\)
+\end{enumerate}
+
+\subsection{符号函数}
+\begin{enumerate}
+\item \(\displaystyle \operatorname{sgn}(x)=
+ \begin{cases}-1,&x<0,\\0,&x=0,\\1,&x>0.\end{cases}\)
+\item 和函数相乘，改变极性. 描述孔径的一半嵌入 \(\pi\) 位相板.
+\end{enumerate}
+
+\subsection{阶跃函数}
+\begin{enumerate}
+% 校注：中间一行原稿写作 x=x_1；阶跃位置及上下两行均为 x_0，改为 x=x_0.
+\item \(\displaystyle \operatorname{step}(x-x_0)=
+ \begin{cases}0,&x<x_0,\\[1pt]\tfrac12,&x=x_0,\\[1pt]1,&x>x_0.\end{cases}\)
+\item step 函数用于截断（开启／关闭）某一函数.
+\item 给间断点赋特殊值，是出于傅里叶积分定理的考虑.
+\item \(\displaystyle \operatorname{sgn}\!\left(\frac{x-x_0}{b}\right)
+ =2\operatorname{step}\!\left(\frac{x-x_0}{b}\right)-1.\)
+\end{enumerate}
+
+\subsection{圆柱函数}
+\begin{enumerate}
+\item \(\displaystyle \operatorname{Circ}\!\left(\frac{\sqrt{x^2+y^2}}{a}\right)=
+ \begin{cases}1,&\sqrt{x^2+y^2}\leq a,\\0,&\text{otherwise}.\end{cases}\)
+% 校注：原稿第二式写作 r<a，与上一行同一圆柱函数边界的取值不同；依第一式改为 r≤a.
+\item \(\displaystyle \operatorname{Circ}\!\left(\frac{r}{a}\right)=
+ \begin{cases}1,&r\leq a,\\0,&\text{otherwise}.\end{cases}\)
+\end{enumerate}
+
+\subsection{高斯函数}
+\begin{enumerate}
+\item \(\displaystyle \operatorname{Gaus}\!\left(\frac{x-x_0}{a}\right)=
+ \exp\!\left[-\pi\left(\frac{x-x_0}{a}\right)^2\right].\)
+\item \(\displaystyle \int_{-\infty}^{\infty}
+ \operatorname{Gaus}\!\left(\frac{x-x_0}{a}\right)\,dx=a,\qquad
+ \int_{-\infty}^{\infty}e^{-x^2/a^2}\,dx=a\sqrt{\pi}.\)
+\item FWHM / HWHM：半高全宽、半高半宽.
+% 手稿 04
+% 本张接原图 02 末尾的“七、高斯函数”，下接原图 03 的“二、δ 函数的性质”第 3 条.
+\item 二维，
+\[
+ \operatorname{Gaus}\!\left(\frac{x}{a},\frac{y}{b}\right)=
+ \exp\!\left\{-\pi\left[\left(\frac{x}{a}\right)^2+\left(\frac{y}{b}\right)^2\right]\right\}.
+\]
+和 \(x\)-\(y\) 面围成的体积 \(V=ab\). 在极坐标系中，令
+\(r^2=x^2+y^2,\ a=b=1\)，\(\operatorname{Gaus}(r)=\exp(-\pi r^2)\).
+\end{enumerate}
+
+\section{\texorpdfstring{\(\delta\)}{δ} 函数}
+\subsection{\texorpdfstring{\(\delta\)}{δ} 函数定义}
+\begin{enumerate}
+\item 类普通函数定义.
+\[
+ \left\{\begin{aligned}
+  \delta(x,y)&=\begin{cases}0,&x\ne0 \text{ or } y\ne0,\\
+                             \infty,&x=y=0,\end{cases}\\
+  \iint_{\mathbb R^2}\delta(x,y)\,dx\,dy&=1.
+ \end{aligned}\right.
+\]
+\item 普通函数序列极限.
+\[
+ \left\{\begin{aligned}
+   \delta(x,y)&=\lim_{n\to\infty}g_n(x,y),\\
+   \iint_{\mathbb R^2}g_n(x,y)\,dx\,dy&=1.
+ \end{aligned}\right.
+\]
+ 例如，
+\[
+ \begin{aligned}
+ \delta(x,y)&=\lim_{n\to\infty}n^2\exp[-n^2\pi(x^2+y^2)],\\
+ \delta(x,y)&=\lim_{n\to\infty}n^2\operatorname{rect}(nx)\operatorname{rect}(ny),\\
+ \delta(x,y)&=\lim_{n\to\infty}n^2\operatorname{sinc}(nx)\operatorname{sinc}(ny).
+ \end{aligned}
+\]
+\item 广义函数形式.
+\[
+ \iint_{\mathbb R^2}\delta(x,y)\varphi(x,y)\,dx\,dy=\varphi(0,0).
+\]
+\end{enumerate}
+
+\subsection{\texorpdfstring{\(\delta\)}{δ} 函数的性质}
+\begin{enumerate}
+\item 筛选性质，
+\[
+ \iint_{\mathbb R^2}f(x,y)\delta(x-x_0,y-y_0)\,dx\,dy=f(x_0,y_0).
+\]
+\item 可分离变量性，\(\delta(x,y)=\delta(x)\delta(y)\).
+% 手稿 03
+% 本张接原图 04 末尾的“二、δ 函数的性质”.
+\item 与普通函数的乘积，
+\[
+ f(x,y)\delta(x-x_0,y-y_0)=f(x_0,y_0)\delta(x-x_0,y-y_0).
+\]
+% 辨读：原稿比例变换式右端的函数字形近 f，此处按等号左端的 δ 函数排作 δ(x,y).
+\item 比例变换性质，\(\displaystyle\delta(ax,by)=\frac{1}{|ab|}\delta(x,y).\)
+\item \(\delta\) 函数的积分形式，
+\[
+ \delta(x)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\cos(\omega x)\,d\omega,
+ \qquad
+ \delta(x)=\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{\pm j\omega x}\,d\omega.
+\]
+ 即 \(\delta\) 函数和常值函数互为 F 变换.
+\end{enumerate}
+
+\subsection{梳状函数}
+\begin{enumerate}
+\item 一维，
+\[
+ \operatorname{comb}(x)=\sum_{n=-\infty}^{\infty}\delta(x-n),\qquad n\in\mathbb Z.
+ \qquad
+ \input{Figures/ch1-dirac-comb}%
+\]
+ 对间隔为 \(x_0\) 的序列，
+ \(\displaystyle \frac1{x_0}\operatorname{comb}\!\left(\frac{x}{x_0}\right)=
+   \sum_{n=-\infty}^{\infty}\delta(x-nx_0),\qquad n\in\mathbb Z.\)
+\item 二维，\(\displaystyle \frac1{ab}
+ \operatorname{comb}\!\left(\frac{x}{a}\right)
+ \operatorname{comb}\!\left(\frac{y}{b}\right).\)
+\end{enumerate}
+
+\section{二维傅立叶变换}
+\subsection{傅立叶级数}
+\begin{enumerate}
+\item 周期函数 \(f(t)\)，\(T=1/\nu\).
+\[
+ \begin{aligned}
+ f(t)&=a_0+\sum_{n=1}^{\infty}\bigl[a_n\cos(n\omega t)+b_n\sin(n\omega t)\bigr],\\
+ a_0&=\frac1T\int_0^T f(t)\,dt,\\
+ a_n&=\frac2T\int_0^T f(t)\cos(n\omega t)\,dt,\qquad
+ b_n=\frac2T\int_0^T f(t)\sin(n\omega t)\,dt.
+ \end{aligned}
+\]
+\item 复数形式，
+% 校注：复指数展开使用 C_n，原稿下一行系数误作 a_n，依展开式改为 C_n.
+\[
+ f(t)=\sum_{n=-\infty}^{\infty}C_n e^{jn\omega t},\qquad
+ C_n=\frac1T\int_0^T f(t)e^{-jn\omega t}\,dt.
+\]
+\end{enumerate}
+% 手稿 05
+\subsection{傅立叶变换}
+\begin{enumerate}
+\item 直角坐标内的二维 F.T.
+\[
+ F(\xi,\eta)=\iint_{\mathbb R^2}f(x,y)
+ \exp[-j2\pi(x\xi+y\eta)]\,dx\,dy.
+\]
+ 其中，\(\xi,\eta,x,y\in\mathbb R\)，\(F(\xi,\eta),f(x,y)\in\mathbb C\).
+ \(\exp[-j2\pi(x\xi+y\eta)]\) 为核，\(F(\xi,\eta)\) 为频率谱，
+ \(|F(\xi,\eta)|^2\) 为功率谱. 对应的 IFT 为
+\[
+ f(x,y)=\iint_{\mathbb R^2}F(\xi,\eta)\exp[j2\pi(x\xi+y\eta)]\,d\xi\,d\eta.
+\]
+\item 存在条件.
+ \begin{enumerate}[label=(\arabic*)]
+ \item 在 \(x,y\) 平面内绝对可积，\(\displaystyle
+ \iint_{\mathbb R^2}|f(x,y)|\,dx\,dy<\infty.\)
+ % 校注：原稿将 Dirichlet 音译作“狄里赫里”，此处统一作“狄里赫莱”.
+ \item 狄里赫莱条件.
+ \end{enumerate}
+\item 极坐标系内的二维 F.T. \quad \(x,y\to r,\theta\)，\(\xi,\eta\to\rho,\varphi\).
+\[
+ \begin{cases}x=r\cos\theta,\\y=r\sin\theta,\end{cases}
+ \qquad
+ \begin{cases}\xi=\rho\cos\varphi,\\\eta=\rho\sin\varphi.\end{cases}
+\]
+% 校注：本项前两式原稿将 dr dθ 写在 ∫_0^∞∫_0^{2π} 后，依内、外积分的范围调整为 dθ dr.
+\[
+ \begin{aligned}
+ F(\rho\cos\varphi,\rho\sin\varphi)
+ &=\int_0^\infty\!\!\int_0^{2\pi}
+ f(r\cos\theta,r\sin\theta)\\[-2pt]
+ &\hspace{18mm}{}\cdot\exp[-j2\pi\rho r\cos(\theta-\varphi)]\,r\,d\theta\,dr.
+ \end{aligned}
+\]
+ 令 \(G(\rho,\varphi)=F(\rho\cos\varphi,\rho\sin\varphi)\)，
+ \(g(r,\theta)=f(r\cos\theta,r\sin\theta)\)，则有
+% 校注：末式（逆变换）原稿沿用 dr dθ；此式对频域变量积分，改为 dφ dρ.
+\[
+ \begin{aligned}
+ G(\rho,\varphi)&=\int_0^\infty\!\!\int_0^{2\pi}
+ rg(r,\theta)\exp[-j2\pi\rho r\cos(\theta-\varphi)]\,d\theta\,dr,\\
+ g(r,\theta)&=\int_0^\infty\!\!\int_0^{2\pi}
+ \rho G(\rho,\varphi)\exp[+j2\pi\rho r\cos(\theta-\varphi)]\,d\varphi\,d\rho.
+ \end{aligned}
+\]
+\item 傅立叶--贝塞尔变换. 系统有圆对称性时，\(g(r,\theta)\to g(r)\).
+\[
+ G(\rho,\varphi)=\int_0^\infty rg(r)
+ \left\{\int_0^{2\pi}\exp[-j2\pi\rho r\cos(\theta-\varphi)]\,d\theta\right\}dr.
+\]
+ 由 \(\displaystyle\int_0^{2\pi}\exp[-ja\cos(\theta-\varphi)]\,d\theta=2\pi J_0(a)\)，
+% 手稿 06
+得
+% 校注：第二式原稿末尾为 dr；逆变换对 ρ 积分，改为 dρ.
+\[
+ G(\rho)=2\pi\int_0^\infty rg(r)J_0(2\pi\rho r)\,dr,\qquad
+ g(r)=2\pi\int_0^\infty \rho G(\rho)J_0(2\pi\rho r)\,d\rho.
+\]
+极坐标系中圆对称函数的正、逆变换是相同的.
+
+\item 典型变换，
+\[
+ \mathcal F[\operatorname{rect}(x)]=\operatorname{sinc}(\xi),\qquad
+ \mathcal F[\operatorname{circ}(r)]=\frac{J_1(2\pi\rho)}{\rho}.
+\]
+\end{enumerate}
+
+\subsection{广义傅立叶变换}
+\begin{enumerate}
+\item 极限定义的傅立叶变换.
+ \begin{enumerate}[label=(\arabic*)]
+ \item 构造 \(\displaystyle f(x)=\lim_{n\to\infty} f_n(x)\).
+ \item 求每个成分的 F.T.，\(F_n(\xi)=\mathcal F[f_n(x)]\).
+ \item \(f(x)\) 在极限定义下的 F.T. 即为
+ \(\displaystyle F(\xi)=\lim_{n\to\infty}F_n(\xi)\).
+ \end{enumerate}
+ \begin{noteexample*}[：]求 \(\operatorname{sgn}(x)\) 的 F.T.
+ \begin{enumerate}[label=(\arabic*)]
+ \item \(\displaystyle f_n(x)=
+  \begin{cases}e^{-x/n},&x>0,\\0,&x=0,\\-e^{x/n},&x<0.\end{cases}
+  \qquad\operatorname{sgn}(x)=\lim_{n\to\infty}f_n(x).\)
+ \item
+ \(\begin{aligned}[t]
+ \mathcal F[f_n(x)]
+ &=\int_0^\infty e^{-x/n}e^{-j2\pi\xi x}\,dx
+   -\int_{-\infty}^0e^{x/n}e^{-j2\pi\xi x}\,dx\\
+ &=\frac{-j4\pi\xi}{1/n^2+(2\pi\xi)^2}.
+ \end{aligned}\)
+ % 原稿在 ξ=0 处记录的是上述正则化的逐点极限；作为广义傅立叶变换，1/ξ 按主值理解.
+ \item \(\displaystyle \mathcal F[\operatorname{sgn}(x)]=\lim_{n\to\infty}F_n(\xi)=
+ \begin{cases}-\dfrac{j}{\pi\xi},&\xi\ne0,\\0,&\xi=0.\end{cases}\)
+ \end{enumerate}
+ \end{noteexample*}
+\item \(\delta\) 函数的 F.T. \quad 易知 \(\mathcal F[\delta(x)]=1\). 求逆变换，
+\[
+ \begin{aligned}
+ \int_{-\infty}^{\infty}\mathcal F^{-1}[1]\,f(x)\,dx
+ &=\int_{-\infty}^{\infty}
+   \left(\int_{-\infty}^{\infty}e^{j2\pi\xi x}\,d\xi\right)f(x)\,dx\\
+ &=\int_{-\infty}^{\infty}\!\!\int_{-\infty}^{\infty}
+   e^{j2\pi\xi x}f(x)\,dx\,d\xi\\
+% 手稿 07
+ &=\int_{-\infty}^{\infty}F(-\xi)\,d\xi
+   =\int_{-\infty}^{\infty}F(\xi')\,d\xi'=f(0).
+ \end{aligned}
+\]
+即 \(\mathcal F^{-1}[1]=\delta(x)\). 同理，\(\mathcal F[1]=\delta(\xi)\)，
+\(\mathcal F^{-1}[\delta(\xi)]=1\).
+\end{enumerate}
+
+\begin{noteexample*}[：]
+\begin{enumerate}
+\item \(\operatorname{step}(x)\) 的 F.T.
+\[
+ \operatorname{step}(x)=\tfrac12[1+\operatorname{sgn}(x)],\qquad
+ \mathcal F[\operatorname{step}(x)]=\tfrac12\delta(\xi)-\frac{j}{2\pi\xi}.
+\]
+\item \(\operatorname{comb}(x/a)\) 的 F.T.
+% 校注：原稿第二式将梳状函数与其频谱直接用等号相连，依此例标题在左端补上傅立叶变换符号.
+\[
+ \operatorname{comb}\!\left(\frac{x}{a}\right)=\sum_{n=-\infty}^{\infty}
+ \exp\!\left(\frac{j2\pi nx}{a}\right),\qquad
+ \mathcal F\!\left[\operatorname{comb}\!\left(\frac{x}{a}\right)\right]
+ =a\operatorname{comb}(a\xi).
+\]
+\end{enumerate}
+\end{noteexample*}
+
+\section{卷积与相关}
+\subsection{卷积}
+\begin{enumerate}
+\item 定义，
+\[
+ \begin{aligned}
+ f(x)*h(x)&=\int_{-\infty}^{\infty}f(\alpha)h(x-\alpha)\,d\alpha,\\
+ f(x,y)*h(x,y)&=\iint_{\mathbb R^2}f(\alpha,\beta)h(x-\alpha,y-\beta)\,d\alpha\,d\beta.
+ \end{aligned}
+\]
+\item 几何意义.
+ \begin{enumerate}[label=(\arabic*)]
+ \item 换变量，\(x\to\alpha\).
+ \begin{center}
+ \makebox[45.88mm][l]{\input{Figures/ch1-convolution-input}}%
+ \input{Figures/ch1-convolution-kernel}%
+ \end{center}
+ \begin{samepage}
+ \item 折叠，\(h(\alpha)\to h(-\alpha)\).
+ \item 位移，\(h(-\alpha)\to h(x-\alpha)\).
+ \begin{center}
+ \makebox[47.5mm][l]{\input{Figures/ch1-convolution-reversed-kernel}}%
+ \input{Figures/ch1-convolution-shifted-kernel}%
+ \end{center}
+ \end{samepage}
+% 手稿 08
+ \item 相乘，\(f(\alpha)h(x-\alpha)\).
+ \begin{center}
+ \input{Figures/ch1-convolution-overlap}%
+ \end{center}
+ \item 积分，\(\displaystyle\int f(\alpha)h(x-\alpha)\,d\alpha=S\).
+ \end{enumerate}
+\item 效应.
+ \begin{enumerate}[label=(\arabic*)]
+ \item 展宽效应. 卷积非零值范围为两函数非零值范围之和.
+ \item 平滑效应. \(\displaystyle f(x)*\operatorname{rect}\!\left(\frac{x}{a}\right)
+ =\int_{x-a/2}^{x+a/2}f(\alpha)\,d\alpha.\)
+ \end{enumerate}
+\item 卷积的运算性质.
+ \begin{enumerate}[label=(\arabic*)]
+ \item 线性性，
+ \[
+ [af_1(x)+bf_2(x)]*h(x)=a[f_1(x)*h(x)]+b[f_2(x)*h(x)].
+ \]
+ % 校注：原稿“交换率”“结合率”均指运算律，改作“交换律”“结合律”.
+ \item 交换律，\(f*h=h*f\).
+ % 校注：原稿设 g=f*g，与随后两式使用的 h 不符，改为 g=f*h.
+ \item 平移不变性. 设 \(g(x,y)=f(x,y)*h(x,y)\)，则
+ \[
+ \begin{aligned}
+ f(x-x_0,y-y_0)*h(x,y)&=f(x,y)*h(x-x_0,y-y_0)\\
+ &=g(x-x_0,y-y_0).
+ \end{aligned}
+ \]
+ \item 结合律，\((f*g)*h=f*(g*h)\).
+ \item 坐标缩放性质.\ \(\star\star\star\)\quad 设 \(g(x,y)=f(x,y)*h(x,y)\)，则
+ \[
+ f(ax,by)*h(ax,by)=\frac1{|ab|}\,g(ax,by).
+ \]
+ \item 与 \(\delta\) 函数的卷积，
+ \[
+ f(x,y)*\delta(x-x_0,y-y_0)=f(x-x_0,y-y_0).
+ \]
+ \end{enumerate}
+\item 如何计算卷积？求 \(\displaystyle f(x)=
+ \operatorname{rect}\!\left(\frac{x}{a}\right)*\operatorname{rect}\!\left(\frac{x}{a}\right)\).
+\[
+ \begin{aligned}
+ f(x)&=\int_{-\infty}^{\infty}\operatorname{rect}\!\left(\frac{\alpha}{a}\right)
+                \operatorname{rect}\!\left(\frac{x-\alpha}{a}\right)d\alpha
+      =\int_{-a/2}^{a/2}\operatorname{rect}\!\left(\frac{x-\alpha}{a}\right)d\alpha,\\
+ % 校注：原稿下界写作 x-a/2<α，依原图 01 的 rect 定义在左端点也取 1.
+ \operatorname{rect}\!\left(\frac{x-\alpha}{a}\right)
+      &=\begin{cases}1,&x-\frac a2\leq\alpha\leq x+\frac a2,\\0,&\text{otherwise},\end{cases}\\
+ f(x)&=\begin{cases}a(1-|x|/a),&-a\leq x<a,\\0,&\text{otherwise}\end{cases}
+      =a\Lambda\!\left(\frac{x}{a}\right).
+ \end{aligned}
+\]
+\end{enumerate}
+% 手稿 09
+\subsection{互相关}
+\begin{enumerate}
+\item 定义，
+\[
+ \begin{aligned}
+ R_{fg}(x,y)
+ &=\iint_{\mathbb R^2} f^*(\alpha-x,\beta-y)g(\alpha,\beta)\,d\alpha\,d\beta\\
+ &=f(x,y)\star g(x,y).
+ \end{aligned}
+\]
+ 若令 \(\alpha-x=\alpha'\)，\(\beta-y=\beta'\)，则
+\[
+ R_{fg}(x,y)=\iint_{\mathbb R^2} f^*(\alpha',\beta')g(x+\alpha',y+\beta')\,d\alpha'\,d\beta'.
+\]
+ 一维情况，
+\[
+ \begin{aligned}
+ R_{fg}(x)
+ &=\int_{-\infty}^{\infty} f^*(\alpha)g(x+\alpha)\,d\alpha
+ =\int_{-\infty}^{\infty} f^*(\alpha-x)g(\alpha)\,d\alpha\\
+ &=f(x)\star g(x).
+ \end{aligned}
+\]
+\item 卷积表达式，\(\displaystyle R_{fg}(x,y)=f^*(-x,-y)*g(x,y).\)
+ \(f\) 为实偶函数时，\(f\star g=f*g\).
+\item 性质.
+ \begin{enumerate}[label=(\arabic*)]
+ \item 不具有交换性. \(R_{fg}\ne R_{gf}\)，\(R_{gf}(x,y)=R_{fg}^*(-x,-y)\).
+ % 校注：原稿在此不等式中省略了自相关的自变量，补明在原点取值；“当且仅当”之后原稿留空.
+ \item \(\displaystyle |R_{fg}(x,y)|^2\leq R_{ff}(0,0)R_{gg}(0,0)\)，等式成立当且仅当
+       \textup{〔原稿未续〕}.
+ \end{enumerate}
+\end{enumerate}
+
+\subsection{自相关}
+\begin{enumerate}
+\item 定义，
+\[
+ R_{ff}(x,y)=\iint_{\mathbb R^2}f^*(\alpha-x,\beta-y)f(\alpha,\beta)\,d\alpha\,d\beta.
+\]
+\item 性质.
+ \begin{enumerate}[label=(\arabic*)]
+ \item 厄米对称性，\(R_{ff}(x,y)=R_{ff}^*(-x,-y)\).
+ 即若 \(f\) 为实函数，\(R_{ff}\) 为偶函数.
+ % 校注：原稿此处写作严格小于；在原点取等，改为小于等于.
+ \item \(|R_{ff}(x,y)|\leq R_{ff}(0,0)\).
+ \item \begin{minipage}[t]{.54\linewidth}
+    归一化的互相关和自相关函数.
+% 手稿 10
+% 原图 10 在公式前重写原图 09 末项“归一化的互相关与自相关函数”，合排时共用一次标题.
+\[
+  r_{fg}(x,y)=\frac{R_{fg}(x,y)}
+    {\sqrt{R_{ff}(0,0)R_{gg}(0,0)}} ,
+\]
+\[
+  r_{ff}(x,y)=\frac{R_{ff}(x,y)}{R_{ff}(0,0)} .
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{.43\linewidth}\vspace{0pt}\centering
+\input{Figures/ch1-optical-autocorrelator}%
+\end{minipage}
+ \item 自相关的含义：反映了函数变化的快慢.
+ \end{enumerate}
+\end{enumerate}
+
+\subsection{有限功率函数的相关}
+\begin{enumerate}
+\item 有限功率信号
+% 校注：原稿两处平均功率上界均写成 <0；平方模非负，有限性的上界应为无穷。积分次序按变量与上下限对应排列。
+\[
+\left\{\begin{aligned}
+  &\lim_{X,Y\to\infty}\frac1{4XY}\int_{-Y}^{Y}\!\int_{-X}^{X}
+       |f(x,y)|^2\,dx\,dy<\infty ,\\
+  &\lim_{X,Y\to\infty}\frac1{4XY}\int_{-Y}^{Y}\!\int_{-X}^{X}
+       |g(x,y)|^2\,dx\,dy<\infty .
+\end{aligned}\right.
+\]
+\item 相关定义为
+% 校注：原稿本组积分依次写 X、Y 的界限，微分写 dα dβ，此处按微分顺序调整积分界限次序。自相关末行两因子之间原为逗号，按上一行相乘。
+\begin{align*}
+ R_{fg}(x,y)&=\lim_{X,Y\to\infty}\frac1{4XY}
+  \int_{-Y}^Y\!\int_{-X}^X f^*(\alpha-x,\beta-y)g(\alpha,\beta)\,d\alpha\,d\beta\\
+ &=\big\langle f^*(\alpha-x,\beta-y)\,g(\alpha,\beta)\big\rangle ,\\
+ R_{ff}(x,y)&=\lim_{X,Y\to\infty}\frac1{4XY}
+  \int_{-Y}^Y\!\int_{-X}^X f^*(\alpha-x,\beta-y)f(\alpha,\beta)\,d\alpha\,d\beta\\
+ &=\big\langle f^*(\alpha-x,\beta-y)\,f(\alpha,\beta)\big\rangle .
+\end{align*}
+\item 如何计算相关？
+
+\begin{noteexample*}[：]求 $g(x)=\operatorname{rect}(x/a)\star\operatorname{rect}(x/a)$.
+\[
+ g(x)=\int_{-\infty}^{\infty}\operatorname{rect}\!\left(\frac{\alpha-x}{a}\right)
+       \operatorname{rect}\!\left(\frac{\alpha}{a}\right)d\alpha
+     =a\Lambda\!\left(\frac{x}{a}\right).
+\]
+\end{noteexample*}
+\begin{noteexample*}[：]求 $g(x)=\operatorname{rect}\bigl((x+1)/2\bigr)\star
+                \operatorname{rect}\bigl((x-1)/2\bigr)$.
+\[
+ g(x)=\int_{-\infty}^{\infty}
+       \operatorname{rect}\!\left(\frac{\alpha-x+1}{2}\right)
+       \operatorname{rect}\!\left(\frac{\alpha-1}{2}\right)d\alpha
+     =2\Lambda\!\left(\frac{x-2}{2}\right).
+\]
+\end{noteexample*}
+\end{enumerate}
+% 手稿 11
+\section{傅氏变换基本性质}
+\subsection{基本性质}
+\begin{enumerate}
+\item 线性性
+\[
+ \mathcal F[af(x,y)+bg(x,y)]
+ =a\mathcal F[f(x,y)]+b\mathcal F[g(x,y)] .
+\]
+\item 对称性
+\[
+ \mathcal F[f(x,y)]=F(\xi,\eta),\qquad
+ \mathcal F[F(x,y)]=f(-\xi,-\eta) .
+\]
+\item 连次 F.T.
+\begin{align*}
+ \mathcal F\big[\mathcal F[f(x,y)]\big]
+ &=\mathcal F^{-1}\big[\mathcal F^{-1}[f(x,y)]\big]=f(-x,-y),\\
+ \mathcal F\big[\mathcal F^{-1}[f]\big]&=f=\mathcal F^{-1}\big[\mathcal F[f]\big].
+\end{align*}
+\item 坐标缩放性质
+% 校注：原稿分母为 ab。a、b 可有负号，一般缩放公式的雅可比取绝对值。
+\[
+ \mathcal F[f(ax,by)]=\frac{1}{|ab|}\,F\!\left(\frac{\xi}{a},\frac{\eta}{b}\right).
+\]
+\item 平移性
+\begin{align*}
+ \mathcal F[f(x-x_0,y-y_0)]&=\exp[-j2\pi(x_0\xi+y_0\eta)]F(\xi,\eta),\\
+ \mathcal F\!\left[f(x,y)\exp[\pm j2\pi(ax+by)]\right]
+ &=F(\xi\mp a,\eta\mp b).
+\end{align*}
+\item 体积对应关系
+\[
+ F(0,0)=\iint_{\mathbb R^2}f(x,y)\,dx\,dy,\qquad
+ f(0,0)=\iint_{\mathbb R^2}F(\xi,\eta)\,d\xi\,d\eta .
+\]
+\item 复共轭函数的 F.T.
+\begin{align*}
+ \mathcal F[f^*(x,y)]&=F^*(-\xi,-\eta),\\
+ \mathcal F[f^*(-x,-y)]&=F^*(\xi,\eta).
+\end{align*}
+% 校注：原稿“非复变函数”按所举光强及下式的条件明确为“实值函数”。
+推论：若 $f(x,y)$ 为实值函数（如光强），则 $F(\xi,\eta)=F^*(-\xi,-\eta)$（厄米对称性）.
+
+\end{enumerate}
+
+\subsection{F.T. 的基本定理}
+\begin{enumerate}
+\item 卷积定理
+\[
+  \mathcal F[f*g]=F\cdot G,\qquad \mathcal F[fg]=F*G .
+\]
+% 手稿 12
+\item 互相关性质
+\[
+ \mathcal F[f\star g]=F^*G\quad\text{（互谱密度）},\qquad
+ \mathcal F[f\star f]=|F|^2,\qquad
+ \mathcal F[|f|^2]=F\star F .
+\]
+\item 巴塞伐定理
+\[
+ \iint_{\mathbb R^2}|f(x,y)|^2\,dx\,dy
+   =\iint_{\mathbb R^2}|F(\xi,\eta)|^2\,d\xi\,d\eta .
+\]
+% 校注：原稿括注“时间、空间域能量相等”。本式两边为二维空间函数及其空间频谱，故改为“空间域与空间频域能量相等”。
+（空间域与空间频域能量相等.）
+
+广义巴塞伐定理
+\[
+ \iint_{\mathbb R^2} f(x,y)g^*(x,y)\,dx\,dy
+ =\iint_{\mathbb R^2} F(\xi,\eta)G^*(\xi,\eta)\,d\xi\,d\eta .
+\]
+\item 导数定理. 设
+\[
+ f^{(m,n)}(x,y)=\frac{\partial^{m+n}f(x,y)}{\partial x^m\partial y^n},
+ \qquad F^{(m,n)}(\xi,\eta)=
+   \frac{\partial^{m+n}F(\xi,\eta)}{\partial\xi^m\partial\eta^n} ,
+\]
+则
+% 校注：原稿下行变换号内多写了 f 的 (m,n) 导数；频域求导对应原函数乘 x^m y^n。
+\begin{align*}
+ \mathcal F\!\left[f^{(m,n)}(x,y)\right]
+  &=(2\pi j\xi)^m(2\pi j\eta)^n F(\xi,\eta),\\
+ \mathcal F\!\left[x^m y^n f(x,y)\right]
+  &=\left(\frac{j}{2\pi}\right)^{m+n} F^{(m,n)}(\xi,\eta).
+\end{align*}
+\item 积分定理. 设 $\mathcal F[f(x)]=F(\xi)$，则
+% 校注：原稿设定式以 x 作频域变量，下式用 ξ，统一为 ξ。
+\[
+ \mathcal F\!\left[\int_{-\infty}^x f(\alpha)\,d\alpha\right]
+ =\frac12 F(0)\delta(\xi)-\frac{j}{2\pi\xi}F(\xi).
+\]
+\item 矩定理. $f(x,y)$ 的 $m+n$ 阶矩为
+% 校注：原稿阶矩定义中 x 的上标与后文总阶数及一般式不一致，依下文写作 m。
+\[
+ \iint_{\mathbb R^2}x^m y^n f(x,y)\,dx\,dy .
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 零阶矩：$m=n=0$，
+\[
+ \iint_{\mathbb R^2}f(x,y)\,dx\,dy=F(0,0).
+\]
+\item 一阶矩：$m=1,n=0$ 或 $m=0,n=1$，
+% 校注：原稿一阶矩及一般矩两式的 F 导数在 (ξ,η) 取值，左端不含频率，应在零频 (0,0) 取值。
+\[
+ \iint_{\mathbb R^2}x f(x,y)\,dx\,dy=\frac{j}{2\pi}F^{(1,0)}(0,0).
+\]
+\item 一般情况
+\[
+ \iint_{\mathbb R^2}x^m y^n f(x,y)\,dx\,dy
+   =\left(\frac{j}{2\pi}\right)^{m+n}F^{(m,n)}(0,0).
+\]
+\end{enumerate}
+\item 常用 F.T. 结论
+\[
+  1\longleftrightarrow\delta(\xi),\qquad \delta(x)\longleftrightarrow 1 .
+\]
+\begin{align*}
+  \delta(x-x_0,y-y_0)&\longleftrightarrow e^{-j2\pi(\xi x_0+\eta y_0)},\\
+  e^{j2\pi(ax+by)}&\longleftrightarrow\delta(\xi-a,\eta-b),\\
+% 手稿 13
+% 校注：原稿第四对右侧为正的 sin；采用前页的负指数正变换，左侧冲激差的变换应带负号。
+ \cos(2\pi\xi_0 x)
+   &\longleftrightarrow\tfrac12[\delta(\xi-\xi_0)+\delta(\xi+\xi_0)],\\
+ \sin(2\pi\xi_0 x)
+   &\longleftrightarrow\tfrac{1}{2j}[\delta(\xi-\xi_0)-\delta(\xi+\xi_0)],\\
+ \tfrac12[\delta(x-x_0)+\delta(x+x_0)]
+   &\longleftrightarrow\cos(2\pi x_0\xi),\\
+ \tfrac{1}{2j}[\delta(x-x_0)-\delta(x+x_0)]
+   &\longleftrightarrow-\sin(2\pi x_0\xi),\\
+ \operatorname{rect}(x)\operatorname{rect}(y)
+   &\longleftrightarrow\operatorname{sinc}(\xi)\operatorname{sinc}(\eta),\\
+ \Lambda(x)\Lambda(y)
+   &\longleftrightarrow\operatorname{sinc}^2(\xi)\operatorname{sinc}^2(\eta),\\
+ \operatorname{sgn}(x)\operatorname{sgn}(y)
+   &\longleftrightarrow\frac{1}{j\pi\xi}\cdot\frac{1}{j\pi\eta},\\
+ \operatorname{comb}(x)\operatorname{comb}(y)
+   &\longleftrightarrow\operatorname{comb}(\xi)\operatorname{comb}(\eta),\\
+ \exp[-\pi(x^2+y^2)]
+   &\longleftrightarrow\exp[-\pi(\xi^2+\eta^2)],\\
+ \operatorname{circ}(r)&\longleftrightarrow J_1(2\pi\rho)/\rho .
+\end{align*}
+\end{enumerate}
+
+\section{线性系统分析}
+\subsection{用数学算符描述系统}
+\begin{enumerate}
+\item $g_i(x)=\mathcal L[f_i(x)]$. 对二维情形，
+\[
+ g_i(x_2,y_2)=\mathcal L[f_i(x_1,y_1)] .
+\]
+\item 线性系统
+
+\begin{enumerate}[label=(\arabic*)]
+\item 线性性
+% 校注：原稿的两个输入未用下标区分，右端两项间近似逗号。按前行的输入编号和线性叠加写成两个输入之和。
+\[
+ \mathcal L[af_1(x_1,y_1)+bf_2(x_1,y_1)]
+  =a\mathcal L[f_1(x_1,y_1)]+b\mathcal L[f_2(x_1,y_1)] .
+\]
+\item 连续情况
+% 校注：原稿积分左端写 dx dy，右端写 dx₂ dy₂，且被积函数只标出输入坐标。用 α、β 显式标出连续叠加的参数，使两端对同一组输入求和。
+\[
+ \mathcal L\!\left[\iint_{\mathbb R^2}a f_{\alpha,\beta}(x_1,y_1)\,
+                         d\alpha\,d\beta\right]
+  =a\iint_{\mathbb R^2}\mathcal L[f_{\alpha,\beta}(x_1,y_1)]\,
+                         d\alpha\,d\beta .
+\]
+\end{enumerate}
+\end{enumerate}
+
+\subsection{线性系统的脉冲响应}
+\begin{enumerate}
+\item 输入函数的分解式
+\[
+ f(x_1,y_1)=\iint_{\mathbb R^2} f(\alpha,\beta)
+   \delta(x_1-\alpha,y_1-\beta)\,d\alpha\,d\beta .
+\]
+% 手稿 14
+\[
+ g(x_2,y_2)=\mathcal L[f(x_1,y_1)]
+  =\iint_{\mathbb R^2} f(\alpha,\beta)\,
+   \mathcal L[\delta(x_1-\alpha,y_1-\beta)]\,d\alpha\,d\beta .
+\]
+令 $h(x,y)=\mathcal L[\delta(x,y)]$，称为线性系统的脉冲响应函数（点扩散函数）.
+输出函数叠加式在空间平移不变时可写为
+% 校注：原稿叠加式写 h(x₁−α,x₂−β)；应以输出坐标写成 h(x₂−α,y₂−β)。差坐标形式须有下节的空间平移不变条件（这里取单位放大率）；一般线性系统的响应仍取决于输入点位置。
+\[
+ g(x_2,y_2)=\iint_{\mathbb R^2} f(\alpha,\beta)\,
+   h(x_2-\alpha,y_2-\beta)\,d\alpha\,d\beta .
+\]
+\end{enumerate}
+
+\subsection{线性空不变系统}
+\noindent LSIS，Linear Space Invariant System.
+
+\begin{enumerate}
+\item 设 $f(x_1,y_1)\xrightarrow{\mathcal L}g(x_2,y_2)$，若
+\begin{align*}
+  f(x_1,y_1)&\longrightarrow f(x_1-x_0,y_1-y_0),\\
+  \text{则}\quad g(x_2,y_2)&\longrightarrow g(x_2-mx_0,y_2-my_0),
+\end{align*}
+$m$ 为垂轴放大率，则称系统具有空间平移不变性.
+% 校注：原稿称“空间具有空间平移不变性”，按本节所定义的对象改为“系统”。
+\[
+ \mathrm{LSIS}=\text{线性性}+\text{空间平移不变性}.
+\]
+\item 输入：$\delta(x-x_0,y-y_0)$. LSIS 输出
+\[
+ \mathcal L[\delta(x-x_0,y-y_0)]=h(x-x_0,y-y_0).
+\]
+即 $g(x,y)=f(x,y)*h(x,y)$.
+
+\item 可用物面坐标原点的 $\delta$ 函数 $\delta(x,y)$ 计算脉冲响应，$h$ 函数的形状不随位置改变.
+
+\item 现实中不存在理想的 LSIS，但可将空间分为多个区域，每个区域内部符合 LSIS 条件.
+
+\item 传递函数
+\[
+ g(x,y)=f(x,y)*h(x,y),\qquad G(\xi,\eta)=F(\xi,\eta)H(\xi,\eta).
+\]
+$H(\xi,\eta)$ 称为系统传递函数.
+\end{enumerate}
+% 手稿 15
+\subsection{LSIS 的基元函数}
+\begin{enumerate}
+\item $\delta$ 基元函数：$f(x,y)=\delta(x-x_0,y-y_0)$.
+\begin{align*}
+ \mathcal F[\delta(x-x_0,y-y_0)]&=e^{-j2\pi(\xi x_0+\eta y_0)},\\
+ G(\xi,\eta)&=H(\xi,\eta)e^{-j2\pi(\xi x_0+\eta y_0)},\\
+ g(x,y)&=h(x-x_0,y-y_0).
+\end{align*}
+\item 指数基元函数：$f(x,y)=e^{j2\pi(\xi_0 x+\eta_0 y)}$.
+\begin{align*}
+ \mathcal F[e^{j2\pi(\xi_0 x+\eta_0 y)}]&=\delta(\xi-\xi_0,\eta-\eta_0),\\
+ G(\xi,\eta)&=H(\xi_0,\eta_0)\delta(\xi-\xi_0,\eta-\eta_0),\\
+ g(x,y)&=H(\xi_0,\eta_0)f(x,y).
+\end{align*}
+即 $\mathcal L[f(x,y)]=H(\xi_0,\eta_0)f(x,y)$.
+$f(x,y)=e^{j2\pi(\xi_0 x+\eta_0 y)}$ 为 $\mathcal L$ 的本征函数.
+
+\end{enumerate}
+
+\section{二维光场分析}
+\subsection{单色光波场的复振幅表示}
+\begin{enumerate}
+\item 一般用 $\vec E$ 矢量描写光场.
+
+\item 用标量描述光场：
+\[
+ u(\vec r,t)=a(\vec r)\cos[2\pi\nu t-\phi(\vec r)].
+\]
+只有单一频率，称为单色光.
+
+\item 换为指数形式
+% 校注：原稿第一行的 −φ(p) 落在 −j 因子之外，第二行又写成 jπφ(p) 和 −jπνt；按前行余弦及下行复振幅定义统一相位与 2π 因子。
+\begin{align*}
+ u(p,t)&=\operatorname{Re}\!\left\{a(p)\exp[-j(2\pi\nu t-\phi(p))]\right\}\\
+       &=\operatorname{Re}\!\left\{a(p)e^{j\phi(p)}e^{-j2\pi\nu t}\right\}.
+\end{align*}
+\item 定义复振幅 $U(p)=a(p)e^{j\phi(p)}$，包含振幅信息和初相位. 得任一时间光波的变化：
+% 校注：原稿将上行的实光场 u 直接等于复指数，且时间因子少了 2。按前两式取实部，使用 −j2πνt。
+\[
+ u(p,t)=\operatorname{Re}\!\left\{U(p)e^{-j2\pi\nu t}\right\}.
+\]
+光强：$I=|U(p)|^2=U(p)U^*(p)$.
+\hfill{\small $1\,\mathrm{cm}^{-1}\ \longleftrightarrow\ 30\,\mathrm{GHz}$.}
+% 校注：原稿旁注用等号连接波数与频率，此处用对应符表示，30 GHz 为真空中换算的约数。
+
+\item 球面波的复振幅：
+\[
+ U(p)=\frac{a_0}{r}e^{j\vec k\cdot\vec r},
+\]
+$a_0$ 为 $r=1$ 时的振幅值. 发散球面波：$U(p)=\dfrac{a_0}{r}e^{jkr}$.
+% 手稿 16
+汇聚球面波：$U(p)=\dfrac{a_0}{r}e^{-jkr}$. 等相位面：$kr=C$.
+
+\noindent
+\begin{minipage}[c]{.53\linewidth}
+% 校注：图中源点标为 S(x₀,y₀,z₀)，原稿距离公式只写 z²，以下以源平面为 z 的原点，即 z₀=0。
+\[
+ r=\sqrt{z^2+(x-x_0)^2+(y-y_0)^2}.
+\]
+在傍轴近似下，
+% 校注：原稿傍轴条件写作 (x−x₀)²−(y−y₀)² ≪ y₀；由根号中的展开小量应为两横向位移平方之和远小于 z²。
+\[
+ (x-x_0)^2+(y-y_0)^2\ll z^2,
+\]
+\begin{align*}
+ r&=z+\frac{(x-x_0)^2+(y-y_0)^2}{2z}-\cdots\\
+  &\simeq z+\frac{(x-x_0)^2+(y-y_0)^2}{2z}.
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}\centering
+\input{Figures/ch1-spherical-wave-geometry}%
+\end{minipage}
+
+此时
+\[
+ U(p)=\frac{a_0}{z}e^{jkz}
+   \underbrace{\exp\!\left\{\frac{jk}{2z}\big[(x-x_0)^2+(y-y_0)^2\big]\right\}}
+              _{\text{球面波的二次相位因子}} .
+\]
+等相位线：$(x-x_0)^2+(y-y_0)^2=C$，中疏外密.
+
+\item 平面波复振幅
+\begin{align*}
+ U(x,y,z)&=ae^{j\vec k\cdot\vec r}\\
+  &=a\exp[jk(x\cos\alpha+y\cos\beta+z\cos\gamma)]\\
+  &=a\exp\!\left[jkz\sqrt{1-\cos^2\alpha-\cos^2\beta}\right]\,
+      \exp[jk(x\cos\alpha+y\cos\beta)] .
+\end{align*}
+令 $A=a\exp\!\left[jkz\sqrt{1-\cos^2\alpha-\cos^2\beta}\right]$，
+\[
+ U(x,y)=A\,\underbrace{\exp[jk(x\cos\alpha+y\cos\beta)]}
+                         _{\text{平面波的线性相位因子}} .
+\]
+等相位线方程：$x\cos\alpha+y\cos\beta=C$，一组等距的平行线.
+
+\end{enumerate}
+
+\subsection{平面波的空间频率}
+\begin{enumerate}
+\item 波矢 $\vec k$ 位于 $x_0$--$z$ 平面，$\cos\beta=0$.
+
+\noindent
+\begin{minipage}[c]{.53\linewidth}
+\[
+ U(x,y)=A\exp(jkx\cos\alpha).
+\]
+等相位线：$kx\cos\alpha=C$，垂直于 $x$ 轴的平行线.
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}\centering
+\input{Figures/ch1-wavevector-and-wavefronts}%
+\end{minipage}
+% 手稿 17
+\[
+ k X\cos\alpha=2\pi,\qquad X=\lambda/\cos\alpha .
+\]
+\item 空间周期：$X=\lambda/\cos\alpha$. 空间频率：$\xi=1/X=\cos\alpha/\lambda$.
+
+在此案例中，$Y=\infty$，$\eta=0$.
+\[
+ U(x,y)=A\exp(j2\pi\xi x).
+\]
+\item 波矢沿一般方向 $(\alpha,\beta)$，
+
+\noindent
+\begin{minipage}[c]{.63\linewidth}
+\[
+ U(x,y)=A\exp[jk(x\cos\alpha+y\cos\beta)].
+\]
+等相位线方程：$k(x\cos\alpha+y\cos\beta)=C$.
+
+空间周期：$X=\lambda/\cos\alpha$，$Y=\lambda/\cos\beta$.
+
+空间频率：$\xi=\cos\alpha/\lambda$，$\eta=\cos\beta/\lambda$.
+\[
+ U(x,y)=A\exp[j2\pi(\xi x+\eta y)] .
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}\centering
+\input{Figures/ch1-spatial-periods}%
+\end{minipage}
+
+\item 波矢沿空间方向 $(\alpha,\beta,\gamma)$，
+\[
+ U(x,y,z)=A\exp[j2\pi(\xi x+\eta y+\zeta z)],
+ \qquad \xi^2+\eta^2+\zeta^2=\frac1{\lambda^2}.
+\]
+\end{enumerate}
+
+\subsection{复振幅的空间频谱}
+\begin{enumerate}
+\item 在相干光照明下，
+\[
+ g(x,y)=\iint_{\mathbb R^2}G(\xi,\eta)e^{j2\pi(\xi x+\eta y)}\,d\xi\,d\eta .
+\]
+$G(\xi,\eta)$：频谱.
+
+$g(x,y)$ 可分解成无数个不同频率、不同取向、不同权重的平面波的线性叠加.
+
+\item
+\[
+ G\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ =\iint_{\mathbb R^2}g(x,y)
+   \exp\!\left[-j2\pi\!\left(\frac{\cos\alpha}{\lambda}x+
+                              \frac{\cos\beta}{\lambda}y\right)\right]dx\,dy .
+\]
+\end{enumerate}
+% 手稿 18
+\begin{noteexample}
+已知一平面波复振幅表达式为
+\[
+ U(x,y,z)=A\exp\!\left[j(2x-3y+4z)\right],
+\]
+求 $x,y,z$ 方向的空间频率.
+
+\examplesolution
+\[
+ U(x,y,z)=A\exp\!\left[j2\pi\left(\frac{x}{\pi}
+             -\frac{3y}{2\pi}+\frac{2z}{\pi}\right)\right].
+\]
+\[
+ \xi=\frac{1}{\pi},\qquad \eta=-\frac{3}{2\pi},\qquad
+ \zeta=\frac{2}{\pi}.
+\]
+\[
+ \frac{1}{\lambda^2}=\xi^2+\eta^2+\zeta^2
+ =\frac{1}{\pi^2}\left(1+\frac94+4\right)
+ =\frac{29}{4\pi^2},\qquad \lambda=\frac{2\pi}{\sqrt{29}}.
+\]
+
+\end{noteexample}
+
+\begin{noteexample}
+单色平面波复振幅
+\[
+ U(x,y,z)=A\exp\!\left[j\left(\frac{x}{\sqrt{14}}
+        +\frac{2y}{\sqrt{14}}+\frac{3z}{\sqrt{14}}\right)\right],
+\]
+求波在传播方向上的空间频率和传播方向上的空间频率.
+% 原稿题干的两个「传播方向上的空间频率」重复，题意未擅改；下文同时列有三轴分量与沿传播方向的频率.
+
+\examplesolution 令
+\[
+ \cos\alpha=\frac1{\sqrt{14}},\qquad
+ \cos\beta=\frac2{\sqrt{14}},\qquad
+ \cos\gamma=\frac3{\sqrt{14}}.
+\]
+\[
+ U(x,y,z)=A\exp\!\left[j(kx\cos\alpha+ky\cos\beta+kz\cos\gamma)\right],
+ \qquad k=1.
+\]
+\[
+ \xi=\frac1{2\pi\sqrt{14}},\qquad \eta=\frac1{\pi\sqrt{14}},
+ \qquad \zeta=\frac3{2\pi\sqrt{14}}.
+\]
+\[
+ f\!\left(\arccos\frac1{\sqrt{14}},\,\arccos\frac2{\sqrt{14}},
+           \,\arccos\frac3{\sqrt{14}}\right)=\frac1{2\pi}.
+\]
+\end{noteexample}

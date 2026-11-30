@@ -1,0 +1,24 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+
+% 手稿 28
+\begin{document}
+\begin{tikzpicture}[x=.92cm,y=.76cm,font=\small]
+  \draw (-1.0,0)--(9.45,0);
+  \fill (0,0) circle (1.5pt) node[above left] {$P_0$};
+  \foreach \u/\name in {1.65/L_1,6.55/L_2}{
+    \draw[thick] (\u,-1.1) ..controls +(-.32,.65) and +(-.32,-.65).. (\u,1.1)
+                  ..controls +(.32,-.65) and +(.32,.65)..cycle;
+    \node[above] at (\u,1.12) {$\name$};
+  }
+  \draw[very thick] (2.36,.27)--(2.36,1.12) node[above] {$D$}
+                    (2.36,-.27)--(2.36,-1.12);
+  \draw (1.65,1.1)--(0,0)--(1.65,-1.1)
+        (0,0)--(1.65,.57)--(6.55,-1.1)--(8.35,0)
+        (0,0)--(1.65,-.57)--(6.55,1.1)--(8.35,0);
+  \node[below left] at (2.26,-1.1) {入瞳};
+  \node[below right] at (2.40,-1.1) {出瞳};
+\end{tikzpicture}
+\end{document}

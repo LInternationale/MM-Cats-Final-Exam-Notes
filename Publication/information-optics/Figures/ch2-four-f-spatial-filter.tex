@@ -1,0 +1,28 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}[x=1.02cm,y=.84cm,>=Stealth,font=\small]
+  \draw[->] (-.75,0)--(11.35,0);
+  \foreach \u in {1,5.5,10}{
+    \draw[->] (\u,-1.1)--(\u,1.65);
+    \draw[->] (\u-1.02,-1.05)--(\u+1.05,1.05);
+    \draw[thick] (\u-.28,-.76)--(\u+.28,-.2)--(\u+.28,.76)--(\u-.28,.2)--cycle;
+  }
+  \foreach \u in {3.25,7.75}
+    \draw[thick] (\u,-1.12) ..controls +(-.29,.62) and +(-.29,-.62).. (\u,1.12)
+      ..controls +(.29,-.62) and +(.29,.62)..cycle;
+  \foreach \u in {2.13,4.38,6.63,8.88} \node[below] at (\u,-.05) {$f$};
+  \foreach \v in {-.34,0,.34} \draw[->] (-.75,\v)--(.13,\v);
+  \node at (-.25,.75) {$U_0=1$};
+  \node[anchor=south west] at (.96,1.35) {$f(x,y)$};
+  \node[anchor=south,align=center] at (5.5,1.72) {夫琅禾费衍射谱\\$H(u,v)$};
+  % 校注：原图末字形似“衍”；两次傅里叶变换得到空间反演，依图意校作“反演”.
+  \node[anchor=south,align=center] at (10,1.72) {$f(x,y)$ 的空间反演\\$g(\xi,\eta)$};
+  \node[align=center] (filter) at (5.5,-2.03) {在这里滤波，可调制光的空间频谱\\在 fs pulse shaping 上应用};
+  \draw[->] (filter.north)--(5.18,-.82);
+\end{tikzpicture}
+\end{document}

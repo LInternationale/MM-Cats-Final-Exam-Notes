@@ -1,0 +1,9 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\begin{document}%
+\begin{tikzpicture}[x=10mm,y=9mm,font=\small]
+  \draw[->] (-1.65,0)--(.9,0) node[right] {$\alpha$};
+  \draw[->] (0,-.2)--(0,1.15) node[above] {$h(-\alpha)$};
+  \draw[thick] (-1,0) node[below] {$-1$}--(-1,.5)--(0,.5) node[right] {$\frac12$}--(0,0);
+\end{tikzpicture}%
+\end{document}

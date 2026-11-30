@@ -1,0 +1,117 @@
+\ProvidesPackage{\@currpath catstyle}[Course notes]
+\RequirePackage[a4paper,hmargin=21mm,bindingoffset=5mm,top=25mm,bottom=22mm,nomarginpar]{geometry}
+\RequirePackage{amsmath,amssymb,tikz,fancyhdr}
+\RequirePackage{esint}
+\RequirePackage[unicode,hidelinks]{hyperref}
+\definecolor{accent}{HTML}{465D70}
+\definecolor{muted}{HTML}{57534E}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{accent}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{accent}\nouppercase{\rightmark}\qquad\thepage}
+\fancypagestyle{plain}{\fancyhf{}}
+\setlength{\headheight}{16pt}
+\renewcommand{\chaptermark}[1]{\markboth{CHAPTER~\thechapter\qquad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\qquad #1}}
+% Unnumbered chapters such as the contents have only one running title.
+\renewcommand{\@mkboth}[2]{\markboth{#1}{}}
+\raggedbottom
+\everydisplay\expandafter{\the\everydisplay
+  \setlength{\abovedisplayskip}{3pt}%
+  \setlength{\belowdisplayskip}{4pt}%
+  \setlength{\abovedisplayshortskip}{3pt}%
+  \setlength{\belowdisplayshortskip}{4pt}%
+}
+% Compare ink bounds at the current sizes, using a representative CJK glyph.
+\newsavebox{\cat@reference}
+\newsavebox{\cat@aligned}
+\newcommand{\cat@alignink}[3]{%
+  \begingroup
+  \XeTeXuseglyphmetrics=1
+  \sbox{\cat@reference}{#2}%
+  \sbox{\cat@aligned}{#3}%
+  \raise\dimexpr#1\relax\box\cat@aligned
+  \endgroup}
+\newcommand{\cat@alignbottom}{\cat@alignink{\dp\cat@aligned-\dp\cat@reference}}
+\newcommand{\cat@aligntop}{\cat@alignink{\ht\cat@reference-\ht\cat@aligned}}
+\let\cat@punctsymbol\CJKpunctsymbol
+\newcommand{\cat@alignquote}[2]{%
+  \begingroup\XeTeXinterchartokenstate=0
+  #1{字}{\cat@punctsymbol{#2}}%
+  \endgroup
+  % The raised box hides the glyph from XeTeX. Run its transition to the box boundary (class 4095).
+  \the\XeTeXinterchartoks\XeTeXcharclass`#2 4095 }
+\renewcommand{\CJKpunctsymbol}[1]{%
+  \ifx#1「%
+    \cat@alignquote{\cat@aligntop}{#1}%
+  \else\ifx#1」%
+    \cat@alignquote{\cat@alignbottom}{#1}%
+  \else
+    \cat@punctsymbol{#1}%
+  \fi\fi}
+\newcommand{\chapterlabel}[1]{\makebox[18mm][l]{%
+  \cat@alignbottom{字}{\color{accent}\fontsize{52}{54}\selectfont #1}}}
+\newcommand{\sectionlabel}[1]{{\color{accent}#1}\hspace{.55em}}
+\newlength{\sectionlabelwidth}
+\newcommand{\ruledtitle}[1]{%
+  \settowidth{\sectionlabelwidth}{\sectionlabel{\thesection}}%
+  \parbox[t]{\dimexpr\linewidth-\sectionlabelwidth\relax}{\raggedright #1\par\vspace{2pt}\hrule}}
+\newcommand{\resultbox}[1]{\begingroup\setlength{\fboxsep}{5pt}\boxed{#1}\endgroup}
+\newcounter{noteexample}[section]
+\newenvironment{noteexample}
+  {\par\noindent\refstepcounter{noteexample}%
+   \textcolor{accent}{\bfseries 例~\thenoteexample}\quad\ignorespaces}
+  {\par}
+\NewDocumentEnvironment{noteexample*}{o}
+  {\IfNoValueTF{#1}
+     {\par\noindent\textcolor{accent}{\bfseries 例}\quad}
+     {\noindent\textcolor{accent}{例#1}}%
+   \ignorespaces}
+  {\ignorespacesafterend}
+\newcommand{\examplesolution}{\textbf{解}\quad}
+\newlength{\ponderingskip}
+\setlength{\ponderingskip}{11mm}
+\ctexset{
+  part={name={第,篇},number=\chinese{part},format=\raggedright,
+    nameformat=\color{accent}\fontsize{18}{22}\selectfont,
+    aftername=\par\nobreak\vspace{4mm},
+    titleformat=\bfseries\fontsize{36}{42}\selectfont,
+    aftertitle=\par\nobreak\vspace{6mm}{\color{accent}\hrule height .45pt},
+    beforeskip=.22\textheight,afterskip=0pt,pagestyle=empty},
+  chapter={name={,},number=\arabic{chapter},format=\raggedright\Huge\bfseries,
+    numberformat=\chapterlabel,aftername={},
+    beforeskip=0pt,afterskip=10mm,pagestyle=plain},
+  section={number=\arabic{chapter}.\arabic{section},format=\raggedright\Large\bfseries,
+    numberformat=\sectionlabel,aftername={},titleformat=\ruledtitle,
+    beforeskip=6mm,afterskip=1pt},
+  subsection={name={,、},number=\chinese{subsection},format+=\raggedright,
+    nameformat=\mdseries\color{accent},aftername=\hspace{.5em},
+    hang=false,break={},fixskip=false,afterindent=true,
+    beforeskip=\ponderingskip,afterskip=0pt}
+}
+% ctex skips beforeskip when one heading immediately follows another.
+\AddToHook{cmd/subsection/before}{\par\if@nobreak\addvspace{.5\ponderingskip}\fi}
+\newcounter{pondering}
+\newcommand{\ponderingautorefname}{问题}
+\newcommand{\ponderingnumber}{[\thepondering]}
+\newcommand{\pondering}[1]{%
+  \par
+  \if@nobreak
+    \addvspace{.5\ponderingskip}%
+  \else
+    \addvspace{\ponderingskip}%
+  \fi
+  \refstepcounter{pondering}%
+  \GetTitleString{#1}%
+  \let\@currentlabelname\GetTitleStringResult
+  \addcontentsline{toc}{subsection}{\ponderingnumber\texorpdfstring{\quad}{\space}#1}%
+  \noindent{\large\color{accent}\ponderingnumber}\hspace{.5em}{\large\bfseries #1}\par\nobreak\@afterindenttrue\@afterheading
+}
+\setcounter{tocdepth}{3}
+% Reject U+3002 in typeset material, including moving arguments.
+\catcode"3002=\active
+\protected\def。{\PackageError{catstyle}{Use ASCII period (.) instead of U+3002}{Replace the Chinese full stop in the source with a period.}}
+\endinput

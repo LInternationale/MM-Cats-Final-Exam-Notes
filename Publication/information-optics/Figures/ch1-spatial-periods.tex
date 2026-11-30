@@ -1,0 +1,16 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}%
+\begin{tikzpicture}[x=.95cm,y=.95cm,>=stealth,font=\footnotesize]
+  \begin{scope}
+    \clip (-.9,-.86) rectangle (2.65,2.0);
+    \foreach \b in {.20,.92,1.64}
+      \draw[accent,thick] (-1,{\b+.80})--(2.85,{\b-2.28});
+  \end{scope}
+  \draw[->] (-.95,0)--(3.10,0) node[right] {$x$};
+  \draw[->] (0,-.98)--(0,2.28) node[above] {$y$};
+  \draw[<->] (1.15,-.14)--(2.05,-.14) node[midway,below,fill=white,inner sep=1pt] {$X$};
+  \draw[<->] (-.14,.92)--(-.14,1.64) node[midway,left,fill=white,inner sep=1pt] {$Y$};
+\end{tikzpicture}%
+\end{document}

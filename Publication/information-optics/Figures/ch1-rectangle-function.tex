@@ -1,0 +1,12 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\begin{document}%
+\begin{tikzpicture}[baseline=-.45cm,x=7mm,y=7mm,font=\scriptsize]
+   \draw[->] (-.35,0)--(3.9,0);
+   \draw[->] (0,-.3)--(0,1.65);
+   \draw[densely dashed] (0,1) node[left] {$1$}--(1,1);
+   \draw[thick] (1,0)--(1,1)--(2.8,1)--(2.8,0);
+   \draw[<->] (1,1.25)--node[above] {$a$}(2.8,1.25);
+   \draw (1.9,.07)--(1.9,-.07) node[below] {$x_0$};
+ \end{tikzpicture}%
+\end{document}

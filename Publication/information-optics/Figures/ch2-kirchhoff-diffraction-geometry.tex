@@ -1,0 +1,17 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth,thick,font=\small]
+ \coordinate (P) at (0,0);
+ \coordinate (S) at (-2.15,-.52);
+ \coordinate (Q) at (2.35,-.95);
+ \draw (0,.18)--(0,1.42) (0,-.18)--(0,-1.46);
+ \draw[->] (0,.43)--(-1.05,.43) node[above]{$\vec n$};
+ \draw[->] (S) node[below left]{$p_0$}--node[below]{$\vec r_0$}(P);
+ \draw[->] (Q) node[below right]{$Q$}--node[below]{$\vec r$}(P);
+ \node[above right] at (P) {$p$};
+\end{tikzpicture}
+\end{document}

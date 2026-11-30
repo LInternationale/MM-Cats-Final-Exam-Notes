@@ -1,0 +1,17 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}%
+\begin{tikzpicture}[x=.92cm,y=.92cm,>=stealth,font=\footnotesize]
+  \draw[->] (-.80,0)--(4.15,0) node[right] {$z$};
+  \draw[->] (0,-1.18)--(0,1.80) node[above] {$x_0$};
+  \draw[->] (2.68,-1.23)--(2.68,1.71) node[above] {$x$};
+  \draw[->,thick] (0,0)--(3.45,2.59) node[above right] {$\vec k$};
+  \draw (0,.46) arc[start angle=90,end angle=36.87,radius=.46];
+  \node at (.29,.55) {$\alpha$};
+  \foreach \y/\name in {.93/A,.29/B,-.35/C,-.99/D}{
+    \draw[accent] (1.52,{\y+1.547})--(2.96,{\y-.373});
+    \node[right,inner sep=1pt,fill=white] at (2.68,\y) {$\name$};
+  }
+\end{tikzpicture}%
+\end{document}

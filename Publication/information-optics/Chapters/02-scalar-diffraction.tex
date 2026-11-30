@@ -1,0 +1,522 @@
+% !TeX root = ../main.tex
+
+% 手稿 19
+\chapter{标量衍射理论}
+
+衍射：光在传播过程中，除反射和折射外，传播方向发生变化的过程.
+广义地讲，任何偏离几何光学规律的过程称为衍射.
+
+标量法处理衍射：
+\begin{enumerate}[label=\alph*)]
+  \item 衍射孔径 $\gg$ 光波长；
+  \item 观察点离衍射孔足够远.
+\end{enumerate}
+
+\section{基尔霍夫衍射理论}
+\subsection{惠更斯--菲涅尔原理}
+\begin{enumerate}
+\item
+\[
+ U(Q)=C\iint_{\Sigma}U_0(p)\,k(\theta)\frac{e^{jkr}}r\,\mathrm ds .
+\]
+即子波源发出的球面波叠加.
+\begin{center}
+\input{Figures/ch2-huygens-fresnel-wavefront}
+\end{center}
+
+\end{enumerate}
+
+\subsection{基尔霍夫衍射理论}
+\begin{enumerate}
+\item 亥姆霍兹方程：
+\[
+ u(Q,t)=U(Q)e^{-j\omega t}.
+\]
+又已知光波在无源点上满足波动方程
+% 校注：原稿写成 ∂u²/∂t²，按波动方程及下一行的代入结果改为 ∂²u/∂t².
+\[
+ \nabla^2u-\frac1{c^2}\frac{\partial^2 u}{\partial t^2}=0.
+\]
+代入 $u$，得
+\[
+ (\nabla^2+k^2)U(Q)=0,\qquad k=\frac{2\pi}{\lambda}.
+\]
+
+\item 基尔霍夫衍射方程
+\begin{center}
+\input{Figures/ch2-kirchhoff-diffraction-geometry}
+\end{center}
+\[
+ U(Q)=\frac1{j\lambda}\iint_{\Sigma}
+   \frac{a_0e^{jkr_0}}{r_0}
+   \left[\frac{\cos(\vec n,\vec r)-\cos(\vec n,\vec r_0)}{2}\right]
+   \frac{e^{jkr}}{r}\,\mathrm d\sigma .
+\]
+令
+\[
+ U_0(p)=\frac{a_0}{r_0}e^{jkr_0},\qquad
+ k(\theta)=\frac{\cos(\vec n,\vec r)-\cos(\vec n,\vec r_0)}{2}.
+\]
+
+% 手稿 20
+% 原稿页首右上角另有孤立的「Σ」和上方的「∞」，未与本页公式相连.
+\[
+ U(Q)=\frac1{j\lambda}\iint_{\Sigma}U_0(p)\,k(\theta)
+       \frac{e^{jkr}}{r}\,\mathrm d\sigma.
+\]
+衍射屏：能引起衍射的障碍物.
+
+\item 复振幅透过率
+\[
+ t(p)=\frac{U_t(p)}{U_i(p)}.
+\]
+$U_i(p)$ 是衍射屏前表面上的复振幅，$U_t(p)$ 是后表面上的复振幅.
+
+\item 惠更斯--菲涅尔原理与叠加积分
+
+令
+\[
+ h(p,Q)=\frac1{j\lambda}\cdot\frac{e^{jkr}}r\cdot k(\theta).
+\]
+\[
+ U(Q)=\iint_{\Sigma}U_0(p)h(p,Q)\,\mathrm ds
+ \qquad\text{叠加积分式}.
+\]
+\[
+ \mathrm dU(Q)=U_0(p)h(p,Q)\,\mathrm ds .
+\]
+$h(p,Q)$ 为单位脉冲（$U_0(p)\,\mathrm ds=1$）时产生的贡献，称为脉冲响应函数，或点扩散函数.
+
+\item 相干光场在自由空间传播的空间平移不变性
+\[
+ U(x,y)=\iint_{-\infty}^{\infty}U_0(x_0,y_0)\,
+         h(x_0,y_0,x,y)\,\mathrm dx_0\,\mathrm dy_0 .
+\]
+约定光轴为 $z$，衍射屏 $z=0$：
+\[
+ r=\sqrt{z^2+(x-x_0)^2+(y-y_0)^2}.
+\]
+% 校注：原稿此处的分母写作 jπz；按本页前式的 1/(jλ) 和下一页近似后的分母，π 改为 λ，保留原稿的 z.
+\begin{align*}
+ h(x_0,y_0,x,y)
+ &=\frac1{j\lambda z}\exp\!\left[jk\sqrt{z^2+(x-x_0)^2+(y-y_0)^2}\right]\\
+ &=h(x-x_0,y-y_0).
+\end{align*}
+则
+\[
+ U(x,y)=\iint_{-\infty}^{\infty} U_0(x_0,y_0)\,
+       h(x-x_0,y-y_0)\,\mathrm ds=U_0(x,y)*h(x,y).
+\]
+
+\item 菲涅尔衍射
+\begin{align*}
+ r&=z\left[1+\left(\frac{x-x_0}{z}\right)^2+
+                \left(\frac{y-y_0}{z}\right)^2\right]^{1/2}\\
+  &=z\left[1+\frac{(x-x_0)^2+(y-y_0)^2}{2z^2}+\cdots\right]\\
+  &\simeq z\left[\frac{(x-x_0)^2+(y-y_0)^2}{2z^2}+1\right].
+     \qquad\text{菲涅尔近似，傍轴近似}
+\end{align*}
+
+% 手稿 21
+% 校注：原稿以下两式的指数写作 k/(2z²)，由上页 r 的展开及本页第三式，应为 k/(2z).
+\begin{align*}
+ h(x-x_0,y-y_0)
+ &=\frac{e^{jkz}}{j\lambda z}\exp\!\left\{j\frac{k}{2z}
+               \left[(x-x_0)^2+(y-y_0)^2\right]\right\},\\
+ U(x,y)&=\frac{e^{jkz}}{j\lambda z}\iint_{-\infty}^{\infty}U_0(x_0,y_0)
+   \exp\!\left\{j\frac{k}{2z}\left[(x-x_0)^2+(y-y_0)^2\right]\right\}
+   \,\mathrm dx_0\,\mathrm dy_0 .
+\end{align*}
+% 校注：原稿下一式的卷积输入写作 U(x,y)；按紧邻的积分应是入射场 U_0(x,y).
+\[
+ U(x,y)=\frac{e^{jkz}}{j\lambda z}\,U_0(x,y)*
+        \exp\!\left[j\frac{k}{2z}(x^2+y^2)\right].
+\]
+菲涅尔衍射：用二次抛物面波代替球面波.
+
+\item 夫琅禾费衍射\par\nopagebreak
+在菲涅尔衍射基础上，衍射孔径 $\ll z$，$(x_0^2+y_0^2)/(2z)$ 可忽略.
+\[
+ r\simeq z+\frac{x^2+y^2}{2z}-\frac{xx_0+yy_0}{z},
+ \qquad\text{夫琅禾费近似，远场近似}.
+\]
+\[
+ h(x_0,y_0,x,y)=\frac{e^{jkz}}{j\lambda z}\exp\!\left[j\frac{k}{2z}(x^2+y^2)\right]
+                         \exp\!\left[-j\frac{k}{z}(xx_0+yy_0)\right].
+\]
+叠加积分式：
+\[
+ U(x,y)=\frac{e^{jkz}e^{j\frac{k}{2z}(x^2+y^2)}}{j\lambda z}
+ \iint_{-\infty}^{\infty}U_0(x_0,y_0)\exp\!\left[-j\frac{k}{z}(xx_0+yy_0)\right]
+       \,\mathrm dx_0\,\mathrm dy_0 .
+\]
+夫琅禾费衍射没有空间平移不变性.
+
+远场近似的条件：$\displaystyle\frac{k}{2z}(x_0^2+y_0^2)_{\max}\le\frac{\pi}{10}$.
+
+\end{enumerate}
+
+\begin{noteexample*}
+波长 $\lambda=5000\,\text{\AA}$ 的平行光照射边长为
+$0.1\,\mathrm{cm}$ 的方孔，求孔后多远以外可以观察到夫琅禾费衍射？
+\begin{center}
+\input{Figures/ch2-square-aperture-half-width}
+\end{center}
+\examplesolution
+\[
+ \frac{\pi}{\lambda z}(x_0^2+y_0^2)_{\max}\le\frac{\pi}{10},
+\]
+% 校注：原稿将代入数值的等号写入倒数的方括号内；以下分写为两组等价表达式.
+\[
+ z\ge \left[\frac{\lambda}{10}\,\frac1{(x_0^2+y_0^2)_{\max}}\right]^{-1}
+ =\left[\frac{500\times10^{-9}}{10}
+     \,\frac1{(\sqrt2\times 0.05\times10^{-2})^2}\right]^{-1}
+ =10\,\mathrm m .
+\]
+\end{noteexample*}
+
+\section{衍射的角谱理论}
+\subsection{角谱的传播}
+\begin{enumerate}
+\item
+\[
+ U_0(x_0,y_0)\longrightarrow A_0\!\left(\frac{\cos\alpha}{\lambda},
+                \frac{\cos\beta}{\lambda}\right),\qquad
+ U(x,y)\longrightarrow A\!\left(\frac{\cos\alpha}{\lambda},
+                \frac{\cos\beta}{\lambda}\right).
+\]
+
+% 手稿 22
+\item 用 F.T. 展开：
+% 校注：原稿式①左侧写 U_0(x,y)，右侧用 x_0,y_0；按上页的入射面坐标统一为 U_0(x_0,y_0).
+% 校注：原稿式①②的指数内两项之间都写成逗号；二维傅里叶逆变换的指数是两项之和.
+\begin{align}
+ U_0(x_0,y_0)
+ &=\iint_{\mathbb R^2}A_0\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+        \exp\!\left[j2\pi\left(\frac{\cos\alpha}{\lambda}x_0+
+                                  \frac{\cos\beta}{\lambda}y_0\right)\right]
+        \,\mathrm d\!\left(\frac{\cos\alpha}{\lambda}\right)
+          \mathrm d\!\left(\frac{\cos\beta}{\lambda}\right), \label{eq:input-angular-spectrum}\\
+ U(x,y)
+ &=\iint_{\mathbb R^2}A\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+        \exp\!\left[j2\pi\left(\frac{\cos\alpha}{\lambda}x+
+                                  \frac{\cos\beta}{\lambda}y\right)\right]
+        \,\mathrm d\!\left(\frac{\cos\alpha}{\lambda}\right)
+          \mathrm d\!\left(\frac{\cos\beta}{\lambda}\right). \label{eq:output-angular-spectrum}
+\end{align}
+（即为傅立叶逆变换）
+
+\item 用角谱研究衍射关系.
+
+将式~\eqref{eq:output-angular-spectrum} 代入 $(\nabla^2+k^2)U(x,y)=0$：
+\[
+ \frac{\mathrm d^2}{\mathrm dz^2}A\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ +k^2(1-\cos^2\alpha-\cos^2\beta)
+          A\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)=0.
+\]
+解为
+\[
+ A\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ =C\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+     \exp\!\left[jkz\sqrt{1-\cos^2\alpha-\cos^2\beta}\right].
+\]
+代入边界条件 $A\rvert_{z=0}=A_0\Rightarrow C=A_0$.
+\begin{equation}
+ A\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ =A_0\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+     \exp\!\left[jkz\sqrt{1-\cos^2\alpha-\cos^2\beta}\right]. \label{eq:angular-spectrum-propagation}
+\end{equation}
+\item 讨论：
+
+\begin{enumerate}[label=(\arabic*)]
+\item 当 $\cos^2\alpha+\cos^2\beta<1$，即 $(\lambda\xi)^2+(\lambda\eta)^2<1$ 时，各角谱发生各自的相移，称为\textbf{位相色散}.
+
+\item 当 $\cos^2\alpha+\cos^2\beta>1$，即 $(\lambda\xi)^2+(\lambda\eta)^2>1$ 时，
+% 校注：原稿 μ 的根号内为 1-cos²α-cos²β；衰减系数为正实数，此处应改为 cos²α+cos²β-1.
+\[
+ A=A_0e^{-\mu z},\qquad \mu=k\sqrt{\cos^2\alpha+\cos^2\beta-1}.
+\]
+振幅在传播方向快速衰减，称为\textbf{倏逝波}.
+
+\item 当 $\cos^2\alpha+\cos^2\beta=1$ 时，光与 $z$ 方向垂直，不向前传播.
+
+\end{enumerate}
+
+\item 式~\eqref{eq:angular-spectrum-propagation} 可写为 $A(\xi,\eta)=A_0(\xi,\eta)\cdot H(\xi,\eta)$.
+% 校注：原稿下列两式将式 (3) 改用 ξ,η 时均漏写根号，λη 项括号亦不配对，依式 (3) 校正.
+\[
+ H(\xi,\eta)=\frac{A(\xi,\eta)}{A_0(\xi,\eta)}
+ =\exp\!\left[jkz\sqrt{1-(\lambda\xi)^2-(\lambda\eta)^2}\right].
+\]
+考虑可到达观测面的情况：
+\[
+ H(\xi,\eta)=
+ \begin{cases}
+ \exp\!\left[jkz\sqrt{1-(\lambda\xi)^2-(\lambda\eta)^2}\right],
+        &\xi^2+\eta^2<1/\lambda^2,\\
+ 0,     &\text{otherwise}.
+ \end{cases}
+ \qquad\text{（低通滤波）}
+\]
+称为系统传递函数.
+
+% 手稿 23
+\item
+\begin{tabular}[t]{@{}llll@{}}
+ 基尔霍夫衍射理论 & 球面子波 & 空间域   & $h$\\
+ 角谱理论         & 平面子波 & 空间频域 & $H$
+\end{tabular}
+
+二者是等价的，互为 F.T. 关系.
+
+% 下段为原稿嵌入的印刷文字.
+基尔霍夫理论是描述球面子波相干叠加的衍射理论，角谱理论是衍射的平面波理论.
+基尔霍夫理论与角谱理论是统一的，它们证明了光的传播现象可以看作线性不变系统.
+基尔霍夫理论是在空域讨论光的传播，是把孔径平面上的光场看作点源的集合，观察平面上的场分布则等于它们所发出的带有不同权重因子的球面子波的相干叠加.
+球面子波在观察平面上的复振幅分布就是系统的脉冲响应.
+角谱理论是在频域讨论光的传播，是把孔径平面光场分布看作许多不同方向传播的平面波的线性组合.
+观察平面上的场分布仍然等于这些平面波分量的相干叠加，但每个平面波分量引入了相移，相移的大小决定了系统的传递函数，它是系统的脉冲响应的傅里叶变换.
+
+\end{enumerate}
+
+% 原稿此小标题标「三」，前一小标题为「一」，按原稿保留.
+\stepcounter{subsection}
+\subsection{孔径对角谱的影响}
+\begin{enumerate}
+\item 设 $U_0(x_0,y_0)=U_I(x_0,y_0)\,t(x_0,y_0)$，则
+\[
+ A_0\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ =A_I\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+       *T\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right).
+\]
+
+\end{enumerate}
+
+\begin{noteexample*}
+单位振幅单色平面波照射衍射屏.
+\[
+ A_I\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ =\delta\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right).
+\]
+\begin{align*}
+ A_0\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ &=\delta\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+       *T\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)\\
+ &=T\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right).
+\end{align*}
+在通过衍射屏后，光的角谱被展宽.
+\end{noteexample*}
+
+\begin{noteexample*}
+单位振幅的单色平面波垂直照射直径为 $d$ 的不透明圆盘.
+% 校注：原稿题干「平面波照垂直照射」重复一「照」，此处删去.
+
+\examplesolution
+\[
+ t(x_0,y_0)=
+ \begin{cases}
+ 0, & x_0^2+y_0^2<r_0^2,\\
+ 1, & \text{otherwise}
+ \end{cases}
+ =1-\operatorname{circ}\!\left(\frac{r}{r_0}\right).
+\]
+\[
+ T(\xi,\eta)=\delta(\xi,\eta)-r_0\frac{J_1(2\pi r_0\rho)}{\rho},
+ \qquad A_0=T=\delta(\xi,\eta)-r_0J_1(2\pi r_0\rho)/\rho .
+\]
+\end{noteexample*}
+
+\section{菲涅尔衍射和夫琅禾费衍射}
+\subsection{菲涅尔衍射}
+\begin{enumerate}
+\item 在傍轴近似下，
+
+% 手稿 24
+% 校注：原稿首式二次相位系数为 k/(2z²)，依第 20 页 r 的展开及本页后半的公式改为 k/(2z).
+\[
+ U(x,y)=\frac{e^{jkz}}{j\lambda z}\iint_{-\infty}^{\infty}U_0(x_0,y_0)
+ \exp\!\left\{j\frac{k}{2z}\left[(x-x_0)^2+(y-y_0)^2\right]\right\}
+ \,\mathrm dx_0\,\mathrm dy_0 .
+\]
+充分条件为
+% 校注：原稿将舍去的四次项产生的相位误差写作 kD²/z³（D=(x−x₀)²+(y−y₀)²），由平方根展开的 −1/8 系数及本页稍后的充分条件，补分母 8.
+\[
+ \Delta\varphi=\frac{2\pi}{\lambda}\,
+ \frac{\left[(x-x_0)^2+(y-y_0)^2\right]^2_{\max}}{8z^3}\ll 2\pi .
+\]
+
+\item 由角谱理论，
+% 校注：原稿此处写 A_0=A_I·H；由第 21、22 页对入射面 A_0 与观测面 A 的定义，自由空间传播关系改为 A=A_0·H.
+\[
+ A\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ =A_0\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ \cdot H\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right),
+\]
+\[
+ H\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ =\exp\!\left[jkz\sqrt{1-\cos^2\alpha-\cos^2\beta}\right].
+\]
+\[
+ \sqrt{1-\cos^2\alpha-\cos^2\beta}
+ =1-\tfrac12(\cos^2\alpha+\cos^2\beta)
+   -\tfrac18(\cos^2\alpha+\cos^2\beta)^2-\cdots .
+\]
+当 $\cos^2\alpha+\cos^2\beta<1$ 时，
+$\displaystyle\frac{z}{8\lambda}(\cos^2\alpha+\cos^2\beta)^2\ll1$.
+
+傍轴近似下，$\displaystyle\cos\alpha\simeq\frac{x-x_0}{z}$，
+$\displaystyle\cos\beta\simeq\frac{y-y_0}{z}$.
+% 原稿在这里用等号表示傍轴近似，排为近似号以呼应其文字.
+\[
+ z^3\gg\frac1{8\lambda}\left[(x-x_0)^2+(y-y_0)^2\right]^2_{\max},
+\]
+即为之前的近似条件.
+\begin{align*}
+ H\!\left(\frac{\cos\alpha}{\lambda},\frac{\cos\beta}{\lambda}\right)
+ &=\exp(jkz)\exp\!\left[-j\frac{k}{2}z(\cos^2\alpha+\cos^2\beta)\right],\\
+ H(\xi,\eta)&=\exp(jkz)\exp\!\left[-j\pi\lambda z(\xi^2+\eta^2)\right].
+\end{align*}
+% 校注：原稿下一行的积分微元为 dx dy，卷积应对入射面坐标 x_0,y_0 积分.
+\[
+ U(x,y)=\iint_{\mathbb R^2}U_0(x_0,y_0)\,h(x-x_0,y-y_0)
+          \,\mathrm dx_0\,\mathrm dy_0 .
+\]
+% 校注：原稿逆变换被积式的系数写作 kλz，和上一行频域表达式对照，应为 πλz；其结果的分母原作 jkz，应为 jλz.
+\begin{align*}
+ h(x-x_0,y-y_0)
+ &=\iint_{\mathbb R^2}\exp(jkz)\exp\!\left[-j\pi\lambda z(\xi^2+\eta^2)\right]\\[-1pt]
+ &\hspace{2em}{}\cdot\exp\!\left\{j2\pi[\xi(x-x_0)+\eta(y-y_0)]\right\}
+                \,\mathrm d\xi\,\mathrm d\eta\\
+ &=\frac1{j\lambda z}\exp(jkz)\exp\!\left\{j\frac{k}{2z}
+        \left[(x-x_0)^2+(y-y_0)^2\right]\right\}.
+\end{align*}
+% 校注：原稿下列推导的前两行分母同样写作 jkz，依后两行及上式改为 jλz.
+% 校注：展开积分及傅里叶变换中的 U_0 原记作 U_0(x,y)，应取入射面变量 x_0,y_0；末行注明由上一行直接给出的傅里叶变换取值坐标.
+\begin{align*}
+ U(x,y)&=\frac{e^{jkz}}{j\lambda z}\iint_{\mathbb R^2}U_0(x_0,y_0)
+      \exp\!\left[jk\frac{(x-x_0)^2+(y-y_0)^2}{2z}\right]
+      \,\mathrm dx_0\,\mathrm dy_0\\
+ &=\frac{e^{jkz}}{j\lambda z}\,U_0(x,y)*
+           \exp\!\left[jk\frac{x^2+y^2}{2z}\right]\\
+ &=\frac{e^{jkz}}{j\lambda z}\exp\!\left[j\frac{k}{2z}(x^2+y^2)\right]
+       \iint_{\mathbb R^2}U_0(x_0,y_0)
+       \exp\!\left[j\frac{k}{2z}(x_0^2+y_0^2)\right]\\[-1pt]
+ &\hspace{2em}{}\cdot\exp\!\left[-j\frac{2\pi}{\lambda z}(xx_0+yy_0)\right]
+              \,\mathrm dx_0\,\mathrm dy_0\\
+ &=\frac{e^{jkz}}{j\lambda z}\exp\!\left[j\frac{k}{2z}(x^2+y^2)\right]
+       \left.\mathcal F\!\left\{U_0(x_0,y_0)
+       \exp\!\left[j\frac{k}{2z}(x_0^2+y_0^2)\right]\right\}
+       \right|_{\xi=\frac{x}{\lambda z},\,\eta=\frac{y}{\lambda z}} .
+\end{align*}
+\end{enumerate}
+
+% 手稿 25
+\subsection{夫琅禾费衍射}
+\begin{enumerate}
+\item 在远场近似下，
+\[
+ \frac{2\pi}{\lambda}\cdot\frac{(x_0^2+y_0^2)_{\max}}{2z}\ll2\pi,
+ \qquad\text{即}\quad z\gg\frac1{2\lambda}(x_0^2+y_0^2)_{\max}.
+\]
+% 原稿变换式未另标 F 的取值坐标，以下用前一行积分所定的频率写出.
+\begin{align*}
+ U(x,y)&=\frac{e^{jkz}}{j\lambda z}\exp\!\left(jk\frac{x^2+y^2}{2z}\right)
+ \iint_{\mathbb R^2}U_0(x_0,y_0)
+ \exp\!\left[-j\frac{2\pi}{\lambda z}(xx_0+yy_0)\right]
+ \,\mathrm dx_0\,\mathrm dy_0\\
+ &=\frac{e^{jkz}}{j\lambda z}\exp\!\left(jk\frac{x^2+y^2}{2z}\right)
+ \left.\mathcal F\!\left[U_0(x_0,y_0)\right]\right|_{\xi=\frac{x}{\lambda z},\,\eta=\frac{y}{\lambda z}} .
+\end{align*}
+
+\end{enumerate}
+
+\begin{noteexample}
+用单位振幅平面波照射 $a\times b$ 矩形孔，求夫琅禾费衍射.
+
+\examplesolution
+\[
+ U_0(x_0,y_0)=\operatorname{rect}\!\left(\frac{x_0}{a}\right)
+              \operatorname{rect}\!\left(\frac{y_0}{b}\right).
+\]
+\[
+ U(x,y)=\frac{e^{jkz}}{j\lambda z}\exp\!\left[j\frac{k}{2z}(x^2+y^2)\right]
+ \,ab\,\operatorname{sinc}\!\left(\frac{ax}{\lambda z}\right)
+        \operatorname{sinc}\!\left(\frac{by}{\lambda z}\right).
+\]
+对单缝（$b\to\infty$），
+\[
+ \lim_{b\to\infty}b\,\operatorname{sinc}\!\left(\frac{by}{\lambda z}\right)
+ =\delta\!\left(\frac{y}{\lambda z}\right).
+\]
+\[
+ U(x,y)=\frac{e^{jkz}}{j\lambda z}\exp\!\left[j\frac{k}{2z}(x^2+y^2)\right]
+        a\,\operatorname{sinc}\!\left(\frac{ax}{\lambda z}\right)
+            \delta\!\left(\frac{y}{\lambda z}\right).
+\]
+即光强汇聚在 $x$ 轴上.
+\end{noteexample}
+
+\begin{noteexample}
+用单位振幅平面波照射直径为 $d$ 的圆孔，求夫琅禾费衍射.
+
+\examplesolution
+\[
+ t(r_0)=\operatorname{circ}\!\left(\frac{r_0}{d/2}\right).
+\]
+\[
+ U(r_0)=t(r_0)\cdot U_i(r_0)
+ =\operatorname{circ}\!\left(\frac{r_0}{d/2}\right)\cdot 1
+ =\operatorname{circ}\!\left(\frac{r_0}{d/2}\right).
+\]
+\[
+ \mathcal F\!\left[U(r_0)\right]=\left(\frac d2\right)^2
+              \frac{J_1(\pi d\rho)}{d\rho/2}.
+\]
+% 校注：原稿复振幅的贝塞尔商分母写作 jdr/(2z)，依据分子 J₁ 的自变量及下一行光强式应为 kdr/(2z).
+\[
+ U(r)=e^{jkz}e^{\frac{j\pi r^2}{\lambda z}}\!
+       \left(\frac{kd^2}{j8z}\right)
+       \left[2\,\frac{J_1(kdr/2z)}{kdr/2z}\right].
+\]
+光强分布：
+\[
+ I(r)=\left(\frac{kd^2}{8z}\right)^2
+       \left[2\,\frac{J_1(kdr/2z)}{kdr/2z}\right]^2.
+\]
+\end{noteexample}
+
+% 手稿 26
+\section{期中小测验}
+% 据笔记者说明，本页上半部为抄录的期中小测验题目.
+\noindent\begin{minipage}{\linewidth}\textbf{填空}
+\begin{tasks}(2)
+  \task $\displaystyle\int_{-\infty}^{\infty}\cos(\omega x)\odif\omega$
+  \task $\displaystyle\int_{-\infty}^{\infty}\exp(-j2\pi\xi x)\odif x$
+  \task $\displaystyle\int_{-\infty}^{\infty}\delta(x)\exp(-j\xi x)\odif x$
+  \task $\displaystyle\int_{-\infty}^{\infty}\pi x^2\exp(-\pi x^2)\odif x$
+  \task $\displaystyle\int_{-\infty}^{\infty}\optsinc^4(x)\odif x$
+  \task $\optFT[\delta(2x)]$
+\end{tasks}
+\end{minipage}\par
+
+\noindent\textbf{证明}
+\begin{enumerate}
+  \item $\optFT[f^*(-x)]=F^*(\xi)$.
+  \item $\optFT[1]=\delta(\xi)$.
+  \item 设 $g(x,y)=f(x,y)*h(x,y)$，证
+    $f(x-x_0,y-y_0)*h(x,y)=g(x-x_0,y-y_0)$.
+\end{enumerate}
+
+\noindent\textbf{计算}
+\begin{enumerate}
+  \item 在不透明屏上开正方形小孔，用 $\lambda=500\,\mathrm{nm}$ 平行光照射，
+    在 $40\,\mathrm m$ 外观测到夫琅禾费衍射，求小孔最大边长.
+  \item 计算 $f(x)=\optrect(x+1)\star\optrect\bigl((x-1)/2\bigr)$，$\star$ 是相关.
+  \item 用单位振幅单色波照射内、外半径为 $b,a$ 的环形光孔，求透射场角谱.
+\end{enumerate}
+
+\section{透镜的傅氏变换性质}
+\subsection{\texorpdfstring{$4f$}{4f}-system}
+\begin{center}
+\input{Figures/ch2-four-f-spatial-filter}
+\end{center}
