@@ -5,7 +5,8 @@
 \begin{tikzpicture}[x=.92cm,y=.92cm,>=stealth,font=\footnotesize]
   \draw[->] (-.80,0)--(4.15,0) node[right] {$z$};
   \draw[->] (0,-1.18)--(0,1.80) node[above] {$x_0$};
-  \draw[->] (2.68,-1.23)--(2.68,1.71) node[above] {$x$};
+  % 校注：原稿 16 的 x 标记位于右侧纵轴箭头旁，依原图将标签放在箭头右方，避开波矢线.
+  \draw[->] (2.68,-1.23)--(2.68,1.71) node[right] {$x$};
   \draw[->,thick] (0,0)--(3.45,2.59) node[above right] {$\vec k$};
   \draw (0,.46) arc[start angle=90,end angle=36.87,radius=.46];
   \node at (.29,.55) {$\alpha$};

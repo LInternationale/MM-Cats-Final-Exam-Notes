@@ -63,8 +63,11 @@
  &\qquad{}\times\exp\{-j2\pi[(x_i-\tilde x_0)\tilde x+
                       (y_i-\tilde y_0)\tilde y]\}\odif\tilde x\odif\tilde y .
 \end{align*}
-若 $P(x,y)=1$，则
-$h(x_i-\tilde x_0,y_i-\tilde y_0)=|M|\,\delta(x_i-\tilde x_0,y_i-\tilde y_0)$，理想成像.
+若 $P(x,y)=1$，则为理想成像，
+\[
+ \resultbox{h(x_i-\tilde x_0,y_i-\tilde y_0)
+ =|M|\,\delta(x_i-\tilde x_0,y_i-\tilde y_0)} .
+\]
 
 \subsection{衍射受限系统的扩散函数}
 \begin{enumerate}
@@ -75,16 +78,17 @@ $h(x_i-\tilde x_0,y_i-\tilde y_0)=|M|\,\delta(x_i-\tilde x_0,y_i-\tilde y_0)$，
 \input{Figures/ch3-aperture-stop-and-pupils}
 \end{center}
 \end{minipage}
-\item 设出瞳函数 $P(x,y)$，
+% 校注：原稿用 k 表示振幅比例常数，与传播相位中的波数 k 重名，依其在积分前的作用改为 C.
+\item 设 $P(x,y)$ 为出瞳函数，$C$ 为振幅比例常数，则
 \begin{align*}
  h(x_i-\tilde x_0,y_i-\tilde y_0)
- &=k\lambda^2d_i^2\optint P(\lambda d_i\tilde x,\lambda d_i\tilde y)\\
+ &=C\lambda^2d_i^2\optint P(\lambda d_i\tilde x,\lambda d_i\tilde y)\\
  &\qquad{}\times\exp\{-j2\pi[(x_i-\tilde x_0)\tilde x+
                           (y_i-\tilde y_0)\tilde y]\}\odif\tilde x\odif\tilde y .
 \end{align*}
 若出瞳 $\gg\lambda d_i$，则取 $P(\lambda d_i\tilde x,\lambda d_i\tilde y)=1$，
 \[
- h(x_i-\tilde x_0,y_i-\tilde y_0)=k\lambda^2d_i^2\delta(x_i-\tilde x_0,y_i-\tilde y_0).
+ h(x_i-\tilde x_0,y_i-\tilde y_0)=C\lambda^2d_i^2\delta(x_i-\tilde x_0,y_i-\tilde y_0).
 \]
 % 原稿以“出瞳 >> λd_i”简记理想出瞳近似；未指定物方频率尺度，沿录.
 
@@ -110,12 +114,13 @@ $h(x_i-\tilde x_0,y_i-\tilde y_0)=|M|\,\delta(x_i-\tilde x_0,y_i-\tilde y_0)$，
 \end{align*}
 
 % 手稿 29
+% 校注：原稿理想像和扩散函数归一化推导中的 k 都承接手稿 28 的振幅比例常数，统一改为 C.
 \item 理想像
 \begin{align*}
  U_g(x_i,y_i)
  &=\frac1{M^2}\optint U_0\!\left(\frac{\tilde x_0}M,\frac{\tilde y_0}M\right)
-   k\lambda^2d_i^2\,\delta(x_i-\tilde x_0,y_i-\tilde y_0)\odif\tilde x_0\odif\tilde y_0\\
- &=\frac{k\lambda^2d_i^2}{M^2}\,U_0\!\left(\frac{x_i}M,\frac{y_i}M\right).
+   C\lambda^2d_i^2\,\delta(x_i-\tilde x_0,y_i-\tilde y_0)\odif\tilde x_0\odif\tilde y_0\\
+ &=\frac{C\lambda^2d_i^2}{M^2}\,U_0\!\left(\frac{x_i}M,\frac{y_i}M\right).
 \end{align*}
 即形状和物相同，放大了 $|M|$ 倍.
 % 校注：原稿“放大了 M 倍”；有向倍率 M 可为负，大小倍率为 |M|.
@@ -123,22 +128,24 @@ $h(x_i-\tilde x_0,y_i-\tilde y_0)=|M|\,\delta(x_i-\tilde x_0,y_i-\tilde y_0)$，
 \item 一般情况. 令
 \[
  \tilde h(x_i-\tilde x_0,y_i-\tilde y_0)
- =\frac{1}{k\lambda^2d_i^2}\,h(x_i-\tilde x_0,y_i-\tilde y_0).
+ =\frac{1}{C\lambda^2d_i^2}\,h(x_i-\tilde x_0,y_i-\tilde y_0).
 \]
 % 校注：原稿已将 kλ²d_i² 提出，但积分中仍写 h；应为归一化的 \tilde h.
 % 原稿第二行的 U_g 自变量又除以 M，与上一式定义及末行卷积不符，删去重复的缩放.
 \begin{align*}
  U_i(x_i,y_i)
- &=\frac{k\lambda^2d_i^2}{M^2}\optint
+ &=\frac{C\lambda^2d_i^2}{M^2}\optint
  U_0\!\left(\frac{\tilde x_0}{M},\frac{\tilde y_0}{M}\right)
  \tilde h(x_i-\tilde x_0,y_i-\tilde y_0)\odif\tilde x_0\odif\tilde y_0\\
  &=\optint U_g(\tilde x_0,\tilde y_0)
- \tilde h(x_i-\tilde x_0,y_i-\tilde y_0)\odif\tilde x_0\odif\tilde y_0\\
- &=U_g(x_i,y_i)*\tilde h(x_i,y_i).
+ \tilde h(x_i-\tilde x_0,y_i-\tilde y_0)\odif\tilde x_0\odif\tilde y_0 .
 \end{align*}
+\[
+ \resultbox{U_i(x_i,y_i)=U_g(x_i,y_i)*\tilde h(x_i,y_i)} .
+\]
 \begin{align*}
  \tilde h(x_i-\tilde x_0,y_i-\tilde y_0)
- &=\frac{k\lambda^2 d_i^2}{k\lambda^2d_i^2}\optint
+ &=\frac{C\lambda^2 d_i^2}{C\lambda^2d_i^2}\optint
  P(\lambda d_i\tilde x,\lambda d_i\tilde y)\\[-2pt]
  &\qquad{}\times \exp\{-j2\pi[(x_i-\tilde x_0)\tilde x+
               (y_i-\tilde y_0)\tilde y]\}\odif\tilde x\odif\tilde y\\
@@ -162,13 +169,15 @@ $\displaystyle U_i(x_i,y_i)=\optint U_g(\tilde x_0,\tilde y_0)\,
  G_{ic}(\xi,\eta)=\optFT\{U_i(x_i,y_i)\}.
 \]
 则 $G_{ic}(\xi,\eta)=G_{gc}(\xi,\eta)\,H(\xi,\eta)$，其中
-\begin{align*}
- H(\xi,\eta)&=\optFT[\tilde h(x_i,y_i)]
- =\optFT\{\optFT[P(\lambda d_i\tilde x,\lambda d_i\tilde y)]\}\\
- &=P(-\lambda d_i\xi,-\lambda d_i\eta).
-\end{align*}
+\[
+ H(\xi,\eta)=\optFT[\tilde h(x_i,y_i)]
+ =\optFT\{\optFT[P(\lambda d_i\tilde x,\lambda d_i\tilde y)]\} .
+\]
 
 \item $H(\xi,\eta)$ 即为相干传递函数 CTF.
+\[
+ \resultbox{H(\xi,\eta)=P(-\lambda d_i\xi,-\lambda d_i\eta)} .
+\]
 \[
  H(\xi,\eta)=\begin{cases}1,&\text{出瞳内},\\0,&\text{出瞳外}.\end{cases}
  \qquad \rho_c\ \text{为截止频率}.
@@ -185,7 +194,7 @@ $\displaystyle P(x,y)=\optcirc\!\left(\frac{\sqrt{x^2+y^2}}{D/2}\right)$.
 \[
  H(\xi,\eta)=P(-\lambda d_i\xi,-\lambda d_i\eta)
  =\optcirc\!\left(\frac{\sqrt{\xi^2+\eta^2}}{D/(2\lambda d_i)}\right),
- \qquad \rho_c=\frac{D}{2\lambda d_i}.
+ \qquad \resultbox{\rho_c=\frac{D}{2\lambda d_i}} .
 \]
 \end{noteexample}
 
@@ -206,15 +215,17 @@ $\displaystyle P(x,y)=\optrect\!\left(\frac{x}{a}\right)\optrect\!\left(\frac{y}
 \section{衍射受限非相干成像系统传递函数}
 \subsection{非相干成像系统的光学传递函数}
 \begin{enumerate}
-\item 相似的形式
+% 校注：原稿强度卷积前也写 k，依此处强度比例常数的含义另记 C_I.
+\item 类似地，设 $C_I$ 为强度比例常数，则
 \begin{align*}
- I_i(x_i,y_i)&=k\optint I_g(\tilde x_0,\tilde y_0)
+ I_i(x_i,y_i)&=C_I\optint I_g(\tilde x_0,\tilde y_0)
  \tilde h_i(x_i-\tilde x_0,y_i-\tilde y_0)\odif\tilde x_0\odif\tilde y_0\\
- &=kI_g(x_i,y_i)*\tilde h_i(x_i,y_i).
+ &=C_I I_g(x_i,y_i)*\tilde h_i(x_i,y_i).
 \end{align*}
 其中 $\tilde h_i(x_i,y_i)=|\tilde h(x_i,y_i)|^2$，强度点扩散函数.
 
-\item $G_i(\xi,\eta)=G_g(\xi,\eta)\,H_I(\xi,\eta)$.
+\item $G_i(\xi,\eta)=G_g(\xi,\eta)\,H_I(\xi,\eta)$，
+其中 $H_I=C_I\optFT[\tilde h_i]$.
 
 \item 将 $G_i,G_g,H_I$ 在 $(0,0)$ 处归一化，
 \begin{align*}
@@ -282,12 +293,15 @@ $G_i(\xi,\eta)=G_i^*(-\xi,-\eta)$，
  =\frac{\displaystyle\optint\tilde h_i(x_i,y_i)e^{-j2\pi(\xi x_i+\eta y_i)}\odif x_i\odif y_i}
         {\displaystyle\optint\tilde h_i(x_i,y_i)\odif x_i\odif y_i}\\[4pt]
  &=\frac{\optFT[|\tilde h(x_i,y_i)|^2]}
-         {\displaystyle\optint|\tilde h(x_i,y_i)|^2\odif x_i\odif y_i}
- =\frac{H(\xi,\eta)\star H(\xi,\eta)}
-         {\displaystyle\optint |H(\alpha,\beta)|^2\odif\alpha\odif\beta}.
+         {\displaystyle\optint|\tilde h(x_i,y_i)|^2\odif x_i\odif y_i} .
 \end{align*}
 % 校注：原稿写“自相干函数”，依上式 H 与自身作相关，改为“自相关函数”.
-OTF 是 CTF 的归一化自相关函数.
+OTF 是 CTF 的归一化自相关函数，
+\[
+ \resultbox{\mathcal H_I(\xi,\eta)=
+ \frac{H(\xi,\eta)\star H(\xi,\eta)}
+      {\displaystyle\optint |H(\alpha,\beta)|^2\odif\alpha\odif\beta}} .
+\]
 \end{enumerate}
 
 \subsection{衍射受限的 OTF}
@@ -309,8 +323,8 @@ OTF 是 CTF 的归一化自相关函数.
 \]
 \item 几何意义
 \[
- \mathcal H(\xi,\eta)=\frac{S(\xi,\eta)}{S_0}
- =\frac{\text{出瞳重叠面积}}{\text{出瞳面积}} .
+ \resultbox{\mathcal H(\xi,\eta)=\frac{S(\xi,\eta)}{S_0}
+ =\frac{\text{出瞳重叠面积}}{\text{出瞳面积}}} .
 \]
 \begin{enumerate}[label=\textnormal{(\arabic*)}]
  \item 非负实函数，不改变相位.
@@ -342,42 +356,48 @@ OTF 是 CTF 的归一化自相关函数.
 \begin{align*}
  \mathcal H(\xi,\eta)&=\frac{S(\xi,\eta)}{S_0}
  =\Lambda\!\left(\frac{\xi}{\ell/(\lambda d_i)}\right)
-  \Lambda\!\left(\frac{\eta}{\ell/(\lambda d_i)}\right)
- =\Lambda\!\left(\frac{\xi}{2\rho_c}\right)\Lambda\!\left(\frac{\eta}{2\rho_c}\right),\\
+  \Lambda\!\left(\frac{\eta}{\ell/(\lambda d_i)}\right),\\
  \rho_c'&=2\rho_c=\frac{\ell}{\lambda d_i},\qquad
  \rho'_{c,\max}=\frac{\sqrt2\,\ell}{\lambda d_i}.
 \end{align*}
+\[
+ \resultbox{\mathcal H(\xi,\eta)=
+ \Lambda\!\left(\frac{\xi}{2\rho_c}\right)\Lambda\!\left(\frac{\eta}{2\rho_c}\right)} .
+\]
 \end{noteexample}
 
 \begin{noteexample}
 衍射受限非相干成像系统的出瞳为直径为 $D$ 的圆形，求其 OTF 及 $\rho_c'$.
+\par\nopagebreak[4]
 
+\noindent\begin{minipage}[c]{.72\linewidth}
 \noindent\examplesolution
-\begin{minipage}[c]{.62\linewidth}
-\[
- P(x,y)=\optcirc\!\left(\frac{\sqrt{x^2+y^2}}{D/2}\right),\qquad S_0=\pi\frac{D^2}{4}.
-\]
+$\displaystyle P(x,y)=\optcirc\!\left(\frac{\sqrt{x^2+y^2}}{D/2}\right),
+\qquad S_0=\pi\frac{D^2}{4}$.
+% 校注：原稿沿横轴取正向位移 λd_i ξ，依两圆心间距改为 λd_i |ξ|，并补明有交叠的范围.
+\par 图示取 $\xi\ge0$. 对任意满足 $\lambda d_i|\xi|\le D$ 的 $\xi$，
 \[
  S(\xi,0)=\frac{D^2}{2}(\psi-\sin\psi\cos\psi),\qquad
- \cos\psi=\frac{\lambda d_i\xi}{D}.
+ \cos\psi=\frac{\lambda d_i|\xi|}{D}.
 \]
 \end{minipage}\hfill
-\begin{minipage}[c]{.28\linewidth}
+\begin{minipage}[c]{.25\linewidth}
 \centering
 \input{Figures/ch3-circular-pupil-overlap}
 \end{minipage}
 \[
- \mathcal H(\xi)=\frac{S(\xi,0)}{S_0}=\frac{2}{\pi}(\psi-\cos\psi\sin\psi),
+ \mathcal H(\xi)=\frac{S(\xi,0)}{S_0}=\begin{cases}
+ \dfrac{2}{\pi}(\psi-\cos\psi\sin\psi),&|\xi|\le\rho_c',\\
+ 0,&|\xi|>\rho_c',
+ \end{cases}
  \qquad \rho_c'=2\rho_c=\frac{D}{\lambda d_i}.
 \]
-极坐标系中，
+极坐标系中，$\rho=\sqrt{\xi^2+\eta^2}$. 在通带内令 $\cos\theta=\lambda d_i\rho/D$，则
 \[
- \mathcal H(\rho)=\begin{cases}
+ \resultbox{\mathcal H(\rho)=\begin{cases}
  \dfrac{2}{\pi}(\theta-\cos\theta\sin\theta),& \rho\leq D/(\lambda d_i),\\
- 0,&\text{otherwise},
- \end{cases}
- \qquad
- \rho=\sqrt{\xi^2+\eta^2},\quad \cos\theta=\frac{\lambda d_i\rho}{D}.
+ 0,& \rho>D/(\lambda d_i).
+ \end{cases}}
 \]
 % 校注：原稿末行写 ρ=ξ²+η²，径向频率应取平方根；
 % 转入极坐标后，余弦关系中的 ξ 也应换为 ρ.

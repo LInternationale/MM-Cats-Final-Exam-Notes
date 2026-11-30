@@ -61,8 +61,8 @@
 % 手稿 20
 % 原稿页首右上角另有孤立的「Σ」和上方的「∞」，未与本页公式相连.
 \[
- U(Q)=\frac1{j\lambda}\iint_{\Sigma}U_0(p)\,k(\theta)
-       \frac{e^{jkr}}{r}\,\mathrm d\sigma.
+ \resultbox{U(Q)=\frac1{j\lambda}\iint_{\Sigma}U_0(p)\,k(\theta)
+       \frac{e^{jkr}}{r}\,\mathrm d\sigma}.
 \]
 衍射屏：能引起衍射的障碍物.
 
@@ -97,10 +97,12 @@ $h(p,Q)$ 为单位脉冲（$U_0(p)\,\mathrm ds=1$）时产生的贡献，称为�
  r=\sqrt{z^2+(x-x_0)^2+(y-y_0)^2}.
 \]
 % 校注：原稿此处的分母写作 jπz；按本页前式的 1/(jλ) 和下一页近似后的分母，π 改为 λ，保留原稿的 z.
+% 校注：原稿把下式的振幅因子直接写为 1/z 并使用等号，依前式 k(θ)/r 改为傍轴近似，指数中的 r 仍取实际传播距离.
+在傍轴条件下，振幅因子中取 $k(\theta)\simeq1$、$r\simeq z$，指数中的光程仍取 $r$. 因而
 \begin{align*}
  h(x_0,y_0,x,y)
- &=\frac1{j\lambda z}\exp\!\left[jk\sqrt{z^2+(x-x_0)^2+(y-y_0)^2}\right]\\
- &=h(x-x_0,y-y_0).
+ &=h(x-x_0,y-y_0)\\
+ &\simeq\frac1{j\lambda z}\exp\!\left[jk\sqrt{z^2+(x-x_0)^2+(y-y_0)^2}\right].
 \end{align*}
 则
 \[
@@ -129,8 +131,8 @@ $h(p,Q)$ 为单位脉冲（$U_0(p)\,\mathrm ds=1$）时产生的贡献，称为�
 \end{align*}
 % 校注：原稿下一式的卷积输入写作 U(x,y)；按紧邻的积分应是入射场 U_0(x,y).
 \[
- U(x,y)=\frac{e^{jkz}}{j\lambda z}\,U_0(x,y)*
-        \exp\!\left[j\frac{k}{2z}(x^2+y^2)\right].
+ \resultbox{U(x,y)=\frac{e^{jkz}}{j\lambda z}\,U_0(x,y)*
+        \exp\!\left[j\frac{k}{2z}(x^2+y^2)\right]}.
 \]
 菲涅尔衍射：用二次抛物面波代替球面波.
 
@@ -152,7 +154,10 @@ $h(p,Q)$ 为单位脉冲（$U_0(p)\,\mathrm ds=1$）时产生的贡献，称为�
 \]
 夫琅禾费衍射没有空间平移不变性.
 
-远场近似的条件：$\displaystyle\frac{k}{2z}(x_0^2+y_0^2)_{\max}\le\frac{\pi}{10}$.
+远场近似的条件：
+\[
+ \resultbox{\frac{k}{2z}(x_0^2+y_0^2)_{\max}\le\frac{\pi}{10}}.
+\]
 
 \end{enumerate}
 
@@ -206,7 +211,7 @@ $0.1\,\mathrm{cm}$ 的方孔，求孔后多远以外可以观察到夫琅禾费�
 \end{align}
 （即为傅立叶逆变换）
 
-\item 用角谱研究衍射关系.
+\item 用角谱研究衍射关系.\par\nopagebreak[4]
 
 将式~\eqref{eq:output-angular-spectrum} 代入 $(\nabla^2+k^2)U(x,y)=0$：
 \[
@@ -245,8 +250,8 @@ $0.1\,\mathrm{cm}$ 的方孔，求孔后多远以外可以观察到夫琅禾费�
 \item 式~\eqref{eq:angular-spectrum-propagation} 可写为 $A(\xi,\eta)=A_0(\xi,\eta)\cdot H(\xi,\eta)$.
 % 校注：原稿下列两式将式 (3) 改用 ξ,η 时均漏写根号，λη 项括号亦不配对，依式 (3) 校正.
 \[
- H(\xi,\eta)=\frac{A(\xi,\eta)}{A_0(\xi,\eta)}
- =\exp\!\left[jkz\sqrt{1-(\lambda\xi)^2-(\lambda\eta)^2}\right].
+ \resultbox{H(\xi,\eta)=\frac{A(\xi,\eta)}{A_0(\xi,\eta)}
+ =\exp\!\left[jkz\sqrt{1-(\lambda\xi)^2-(\lambda\eta)^2}\right]}.
 \]
 考虑可到达观测面的情况：
 \[
@@ -279,8 +284,7 @@ $0.1\,\mathrm{cm}$ 的方孔，求孔后多远以外可以观察到夫琅禾费�
 
 \end{enumerate}
 
-% 原稿此小标题标「三」，前一小标题为「一」，按原稿保留.
-\stepcounter{subsection}
+% 校注：原稿此小标题标「三」，依本节小标题的先后顺序改为「二」.
 \subsection{孔径对角谱的影响}
 \begin{enumerate}
 \item 设 $U_0(x_0,y_0)=U_I(x_0,y_0)\,t(x_0,y_0)$，则
@@ -361,8 +365,12 @@ $0.1\,\mathrm{cm}$ 的方孔，求孔后多远以外可以观察到夫琅禾费�
  =1-\tfrac12(\cos^2\alpha+\cos^2\beta)
    -\tfrac18(\cos^2\alpha+\cos^2\beta)^2-\cdots .
 \]
-当 $\cos^2\alpha+\cos^2\beta<1$ 时，
-$\displaystyle\frac{z}{8\lambda}(\cos^2\alpha+\cos^2\beta)^2\ll1$.
+% 校注：原稿由传播波条件直接得出下式，依上式的四次项改为另列忽略该项所需的相位误差条件.
+当 $\cos^2\alpha+\cos^2\beta<1$ 时，该分量为传播波.
+作菲涅尔近似时，略去上式四次项所引起的相位误差还须远小于 $2\pi$，即
+\[
+ \frac{z}{8\lambda}(\cos^2\alpha+\cos^2\beta)^2\ll1.
+\]
 
 傍轴近似下，$\displaystyle\cos\alpha\simeq\frac{x-x_0}{z}$，
 $\displaystyle\cos\beta\simeq\frac{y-y_0}{z}$.
@@ -419,14 +427,16 @@ $\displaystyle\cos\beta\simeq\frac{y-y_0}{z}$.
  \qquad\text{即}\quad z\gg\frac1{2\lambda}(x_0^2+y_0^2)_{\max}.
 \]
 % 原稿变换式未另标 F 的取值坐标，以下用前一行积分所定的频率写出.
-\begin{align*}
- U(x,y)&=\frac{e^{jkz}}{j\lambda z}\exp\!\left(jk\frac{x^2+y^2}{2z}\right)
+\[
+ U(x,y)=\frac{e^{jkz}}{j\lambda z}\exp\!\left(jk\frac{x^2+y^2}{2z}\right)
  \iint_{\mathbb R^2}U_0(x_0,y_0)
  \exp\!\left[-j\frac{2\pi}{\lambda z}(xx_0+yy_0)\right]
- \,\mathrm dx_0\,\mathrm dy_0\\
- &=\frac{e^{jkz}}{j\lambda z}\exp\!\left(jk\frac{x^2+y^2}{2z}\right)
- \left.\mathcal F\!\left[U_0(x_0,y_0)\right]\right|_{\xi=\frac{x}{\lambda z},\,\eta=\frac{y}{\lambda z}} .
-\end{align*}
+ \,\mathrm dx_0\,\mathrm dy_0
+\]
+\[
+ \resultbox{U(x,y)=\frac{e^{jkz}}{j\lambda z}\exp\!\left(jk\frac{x^2+y^2}{2z}\right)
+ \left.\mathcal F\!\left[U_0(x_0,y_0)\right]\right|_{\xi=\frac{x}{\lambda z},\,\eta=\frac{y}{\lambda z}}}.
+\]
 
 \end{enumerate}
 
@@ -439,9 +449,9 @@ $\displaystyle\cos\beta\simeq\frac{y-y_0}{z}$.
               \operatorname{rect}\!\left(\frac{y_0}{b}\right).
 \]
 \[
- U(x,y)=\frac{e^{jkz}}{j\lambda z}\exp\!\left[j\frac{k}{2z}(x^2+y^2)\right]
+ \resultbox{U(x,y)=\frac{e^{jkz}}{j\lambda z}\exp\!\left[j\frac{k}{2z}(x^2+y^2)\right]
  \,ab\,\operatorname{sinc}\!\left(\frac{ax}{\lambda z}\right)
-        \operatorname{sinc}\!\left(\frac{by}{\lambda z}\right).
+        \operatorname{sinc}\!\left(\frac{by}{\lambda z}\right)}.
 \]
 对单缝（$b\to\infty$），
 \[
@@ -480,8 +490,8 @@ $\displaystyle\cos\beta\simeq\frac{y-y_0}{z}$.
 \]
 光强分布：
 \[
- I(r)=\left(\frac{kd^2}{8z}\right)^2
-       \left[2\,\frac{J_1(kdr/2z)}{kdr/2z}\right]^2.
+ \resultbox{I(r)=\left(\frac{kd^2}{8z}\right)^2
+       \left[2\,\frac{J_1(kdr/2z)}{kdr/2z}\right]^2}.
 \]
 \end{noteexample}
 

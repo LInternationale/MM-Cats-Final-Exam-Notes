@@ -135,7 +135,7 @@
 \begin{enumerate}
 \item 筛选性质，
 \[
- \iint_{\mathbb R^2}f(x,y)\delta(x-x_0,y-y_0)\,dx\,dy=f(x_0,y_0).
+ \resultbox{\iint_{\mathbb R^2}f(x,y)\delta(x-x_0,y-y_0)\,dx\,dy=f(x_0,y_0)}.
 \]
 \item 可分离变量性，\(\delta(x,y)=\delta(x)\delta(y)\).
 % 手稿 03
@@ -195,14 +195,14 @@
 \begin{enumerate}
 \item 直角坐标内的二维 F.T.
 \[
- F(\xi,\eta)=\iint_{\mathbb R^2}f(x,y)
- \exp[-j2\pi(x\xi+y\eta)]\,dx\,dy.
+ \resultbox{F(\xi,\eta)=\iint_{\mathbb R^2}f(x,y)
+ \exp[-j2\pi(x\xi+y\eta)]\,dx\,dy}.
 \]
  其中，\(\xi,\eta,x,y\in\mathbb R\)，\(F(\xi,\eta),f(x,y)\in\mathbb C\).
  \(\exp[-j2\pi(x\xi+y\eta)]\) 为核，\(F(\xi,\eta)\) 为频率谱，
  \(|F(\xi,\eta)|^2\) 为功率谱. 对应的 IFT 为
 \[
- f(x,y)=\iint_{\mathbb R^2}F(\xi,\eta)\exp[j2\pi(x\xi+y\eta)]\,d\xi\,d\eta.
+ \resultbox{f(x,y)=\iint_{\mathbb R^2}F(\xi,\eta)\exp[j2\pi(x\xi+y\eta)]\,d\xi\,d\eta}.
 \]
 \item 存在条件.
  \begin{enumerate}[label=(\arabic*)]
@@ -247,8 +247,8 @@
 得
 % 校注：第二式原稿末尾为 dr；逆变换对 ρ 积分，改为 dρ.
 \[
- G(\rho)=2\pi\int_0^\infty rg(r)J_0(2\pi\rho r)\,dr,\qquad
- g(r)=2\pi\int_0^\infty \rho G(\rho)J_0(2\pi\rho r)\,d\rho.
+ \resultbox{G(\rho)=2\pi\int_0^\infty rg(r)J_0(2\pi\rho r)\,dr,\qquad
+ g(r)=2\pi\int_0^\infty \rho G(\rho)J_0(2\pi\rho r)\,d\rho}.
 \]
 极坐标系中圆对称函数的正、逆变换是相同的.
 
@@ -268,7 +268,8 @@
  \item \(f(x)\) 在极限定义下的 F.T. 即为
  \(\displaystyle F(\xi)=\lim_{n\to\infty}F_n(\xi)\).
  \end{enumerate}
- \begin{noteexample*}[：]求 \(\operatorname{sgn}(x)\) 的 F.T.
+ \begin{noteexample}
+ 求 \(\operatorname{sgn}(x)\) 的 F.T.
  \begin{enumerate}[label=(\arabic*)]
  \item \(\displaystyle f_n(x)=
   \begin{cases}e^{-x/n},&x>0,\\0,&x=0,\\-e^{x/n},&x<0.\end{cases}
@@ -284,7 +285,7 @@
  \item \(\displaystyle \mathcal F[\operatorname{sgn}(x)]=\lim_{n\to\infty}F_n(\xi)=
  \begin{cases}-\dfrac{j}{\pi\xi},&\xi\ne0,\\0,&\xi=0.\end{cases}\)
  \end{enumerate}
- \end{noteexample*}
+ \end{noteexample}
 \item \(\delta\) 函数的 F.T. \quad 易知 \(\mathcal F[\delta(x)]=1\). 求逆变换，
 \[
  \begin{aligned}
@@ -302,7 +303,7 @@
 \(\mathcal F^{-1}[\delta(\xi)]=1\).
 \end{enumerate}
 
-\begin{noteexample*}[：]
+\begin{noteexample}
 \begin{enumerate}
 \item \(\operatorname{step}(x)\) 的 F.T.
 \[
@@ -318,17 +319,17 @@
  =a\operatorname{comb}(a\xi).
 \]
 \end{enumerate}
-\end{noteexample*}
+\end{noteexample}
 
 \section{卷积与相关}
 \subsection{卷积}
 \begin{enumerate}
 \item 定义，
 \[
- \begin{aligned}
+ \resultbox{\begin{aligned}
  f(x)*h(x)&=\int_{-\infty}^{\infty}f(\alpha)h(x-\alpha)\,d\alpha,\\
- f(x,y)*h(x,y)&=\iint_{\mathbb R^2}f(\alpha,\beta)h(x-\alpha,y-\beta)\,d\alpha\,d\beta.
- \end{aligned}
+ f(x,y)*h(x,y)&=\iint_{\mathbb R^2}f(\alpha,\beta)h(x-\alpha,y-\beta)\,d\alpha\,d\beta
+ \end{aligned}}.
 \]
 \item 几何意义.
  \begin{enumerate}[label=(\arabic*)]
@@ -346,10 +347,12 @@
  \end{center}
  \end{samepage}
 % 手稿 08
- \item 相乘，\(f(\alpha)h(x-\alpha)\).
+ \item \begin{minipage}[t]{\linewidth}
+ 相乘，\(f(\alpha)h(x-\alpha)\).
  \begin{center}
  \input{Figures/ch1-convolution-overlap}%
  \end{center}
+ \end{minipage}
  \item 积分，\(\displaystyle\int f(\alpha)h(x-\alpha)\,d\alpha=S\).
  \end{enumerate}
 \item 效应.
@@ -375,7 +378,8 @@
  \end{aligned}
  \]
  \item 结合律，\((f*g)*h=f*(g*h)\).
- \item 坐标缩放性质.\ \(\star\star\star\)\quad 设 \(g(x,y)=f(x,y)*h(x,y)\)，则
+ % 校注：原稿在“坐标缩放性质”旁画有三颗星，依作者说明删去.
+ \item 坐标缩放性质. 设 \(g(x,y)=f(x,y)*h(x,y)\)，则
  \[
  f(ax,by)*h(ax,by)=\frac1{|ab|}\,g(ax,by).
  \]
@@ -404,11 +408,11 @@
 \begin{enumerate}
 \item 定义，
 \[
- \begin{aligned}
+ \resultbox{\begin{aligned}
  R_{fg}(x,y)
  &=\iint_{\mathbb R^2} f^*(\alpha-x,\beta-y)g(\alpha,\beta)\,d\alpha\,d\beta\\
- &=f(x,y)\star g(x,y).
- \end{aligned}
+ &=f(x,y)\star g(x,y)
+ \end{aligned}}.
 \]
  若令 \(\alpha-x=\alpha'\)，\(\beta-y=\beta'\)，则
 \[
@@ -487,16 +491,19 @@
   \int_{-Y}^Y\!\int_{-X}^X f^*(\alpha-x,\beta-y)f(\alpha,\beta)\,d\alpha\,d\beta\\
  &=\big\langle f^*(\alpha-x,\beta-y)\,f(\alpha,\beta)\big\rangle .
 \end{align*}
-\item 如何计算相关？
+\end{enumerate}
 
-\begin{noteexample*}[：]求 $g(x)=\operatorname{rect}(x/a)\star\operatorname{rect}(x/a)$.
+\begin{noteexample}
+	求 $g(x)=\operatorname{rect}(x/a)\star\operatorname{rect}(x/a)$.
 \[
  g(x)=\int_{-\infty}^{\infty}\operatorname{rect}\!\left(\frac{\alpha-x}{a}\right)
        \operatorname{rect}\!\left(\frac{\alpha}{a}\right)d\alpha
      =a\Lambda\!\left(\frac{x}{a}\right).
 \]
-\end{noteexample*}
-\begin{noteexample*}[：]求 $g(x)=\operatorname{rect}\bigl((x+1)/2\bigr)\star
+\end{noteexample}
+
+\begin{noteexample}
+求 $g(x)=\operatorname{rect}\bigl((x+1)/2\bigr)\star
                 \operatorname{rect}\bigl((x-1)/2\bigr)$.
 \[
  g(x)=\int_{-\infty}^{\infty}
@@ -504,8 +511,7 @@
        \operatorname{rect}\!\left(\frac{\alpha-1}{2}\right)d\alpha
      =2\Lambda\!\left(\frac{x-2}{2}\right).
 \]
-\end{noteexample*}
-\end{enumerate}
+\end{noteexample}
 % 手稿 11
 \section{傅氏变换基本性质}
 \subsection{基本性质}
@@ -529,7 +535,7 @@
 \item 坐标缩放性质
 % 校注：原稿分母为 ab。a、b 可有负号，一般缩放公式的雅可比取绝对值。
 \[
- \mathcal F[f(ax,by)]=\frac{1}{|ab|}\,F\!\left(\frac{\xi}{a},\frac{\eta}{b}\right).
+ \resultbox{\mathcal F[f(ax,by)]=\frac{1}{|ab|}\,F\!\left(\frac{\xi}{a},\frac{\eta}{b}\right)}.
 \]
 \item 平移性
 \begin{align*}
@@ -556,19 +562,19 @@
 \begin{enumerate}
 \item 卷积定理
 \[
-  \mathcal F[f*g]=F\cdot G,\qquad \mathcal F[fg]=F*G .
+ \resultbox{\mathcal F[f*g]=F\cdot G,\qquad \mathcal F[fg]=F*G}.
 \]
 % 手稿 12
 \item 互相关性质
 \[
- \mathcal F[f\star g]=F^*G\quad\text{（互谱密度）},\qquad
+ \resultbox{\mathcal F[f\star g]=F^*G\quad\text{（互谱密度）},\qquad
  \mathcal F[f\star f]=|F|^2,\qquad
- \mathcal F[|f|^2]=F\star F .
+ \mathcal F[|f|^2]=F\star F}.
 \]
 \item 巴塞伐定理
 \[
- \iint_{\mathbb R^2}|f(x,y)|^2\,dx\,dy
-   =\iint_{\mathbb R^2}|F(\xi,\eta)|^2\,d\xi\,d\eta .
+ \resultbox{\iint_{\mathbb R^2}|f(x,y)|^2\,dx\,dy
+   =\iint_{\mathbb R^2}|F(\xi,\eta)|^2\,d\xi\,d\eta}.
 \]
 % 校注：原稿括注“时间、空间域能量相等”。本式两边为二维空间函数及其空间频谱，故改为“空间域与空间频域能量相等”。
 （空间域与空间频域能量相等.）
@@ -713,7 +719,8 @@ $m$ 为垂轴放大率，则称系统具有空间平移不变性.
 \[
  \mathrm{LSIS}=\text{线性性}+\text{空间平移不变性}.
 \]
-\item 输入：$\delta(x-x_0,y-y_0)$. LSIS 输出
+% 校注：原稿上条保留放大率 m，本条输出的平移量直接写成 (x₀,y₀)，依该式补明以下取单位放大率.
+\item 以下取垂轴放大率 $m=1$. 输入为 $\delta(x-x_0,y-y_0)$ 时，LSIS 的输出为
 \[
  \mathcal L[\delta(x-x_0,y-y_0)]=h(x-x_0,y-y_0).
 \]
@@ -725,7 +732,7 @@ $m$ 为垂轴放大率，则称系统具有空间平移不变性.
 
 \item 传递函数
 \[
- g(x,y)=f(x,y)*h(x,y),\qquad G(\xi,\eta)=F(\xi,\eta)H(\xi,\eta).
+ g(x,y)=f(x,y)*h(x,y),\qquad \resultbox{G(\xi,\eta)=F(\xi,\eta)H(\xi,\eta)}.
 \]
 $H(\xi,\eta)$ 称为系统传递函数.
 \end{enumerate}
@@ -851,7 +858,8 @@ $a_0$ 为 $r=1$ 时的振幅值. 发散球面波：$U(p)=\dfrac{a_0}{r}e^{jkr}$.
 \[
  U(x,y)=A\exp(j2\pi\xi x).
 \]
-\item 波矢沿一般方向 $(\alpha,\beta)$，
+\item \begin{minipage}[t]{\linewidth}
+波矢沿一般方向 $(\alpha,\beta)$，
 
 \noindent
 \begin{minipage}[c]{.63\linewidth}
@@ -870,11 +878,12 @@ $a_0$ 为 $r=1$ 时的振幅值. 发散球面波：$U(p)=\dfrac{a_0}{r}e^{jkr}$.
 \begin{minipage}[c]{.35\linewidth}\centering
 \input{Figures/ch1-spatial-periods}%
 \end{minipage}
+\end{minipage}
 
 \item 波矢沿空间方向 $(\alpha,\beta,\gamma)$，
 \[
  U(x,y,z)=A\exp[j2\pi(\xi x+\eta y+\zeta z)],
- \qquad \xi^2+\eta^2+\zeta^2=\frac1{\lambda^2}.
+ \qquad \resultbox{\xi^2+\eta^2+\zeta^2=\frac1{\lambda^2}}.
 \]
 \end{enumerate}
 
@@ -884,7 +893,8 @@ $a_0$ 为 $r=1$ 时的振幅值. 发散球面波：$U(p)=\dfrac{a_0}{r}e^{jkr}$.
 \[
  g(x,y)=\iint_{\mathbb R^2}G(\xi,\eta)e^{j2\pi(\xi x+\eta y)}\,d\xi\,d\eta .
 \]
-$G(\xi,\eta)$：频谱.
+% 校注：原稿在“频谱”旁以红字写「接近光轴处，空间频率小」并加问号，依前文方向余弦与空间频率的关系，补明是指平面波的传播方向与横向空间频率.
+$G(\xi,\eta)$ 为频谱. 波长一定时，平面波的传播方向越接近光轴，横向空间频率 $\sqrt{\xi^2+\eta^2}$ 越小.
 
 $g(x,y)$ 可分解成无数个不同频率、不同取向、不同权重的平面波的线性叠加.
 
@@ -927,8 +937,8 @@ $g(x,y)$ 可分解成无数个不同频率、不同取向、不同权重的平�
  U(x,y,z)=A\exp\!\left[j\left(\frac{x}{\sqrt{14}}
         +\frac{2y}{\sqrt{14}}+\frac{3z}{\sqrt{14}}\right)\right],
 \]
-求波在传播方向上的空间频率和传播方向上的空间频率.
-% 原稿题干的两个「传播方向上的空间频率」重复，题意未擅改；下文同时列有三轴分量与沿传播方向的频率.
+% 校注：原稿题干两次写「传播方向上的空间频率」，依解答中先列三轴分量、再求沿传播方向频率的顺序改写两问.
+求沿 $x,y,z$ 三个坐标轴的空间频率分量，以及沿传播方向的空间频率.
 
 \examplesolution 令
 \[

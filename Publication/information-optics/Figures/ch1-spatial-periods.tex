@@ -3,14 +3,18 @@
 \definecolor{accent}{HTML}{465D70}
 \begin{document}%
 \begin{tikzpicture}[x=.95cm,y=.95cm,>=stealth,font=\footnotesize]
+  \def\waveSlope{-.8}
   \begin{scope}
     \clip (-.9,-.86) rectangle (2.65,2.0);
-    \foreach \b in {.20,.92,1.64}
-      \draw[accent,thick] (-1,{\b+.80})--(2.85,{\b-2.28});
+    \foreach \b/\wave in {.20/lower,.92/middle,1.64/upper} {
+      \coordinate (\wave-y) at (0,\b);
+      \coordinate (\wave-x) at ({-\b/\waveSlope},0);
+      \draw[accent,thick] plot[domain=-.9:2.65,samples=2] (\x,{\waveSlope*\x+\b});
+    }
   \end{scope}
   \draw[->] (-.95,0)--(3.10,0) node[right] {$x$};
   \draw[->] (0,-.98)--(0,2.28) node[above] {$y$};
-  \draw[<->] (1.15,-.14)--(2.05,-.14) node[midway,below,fill=white,inner sep=1pt] {$X$};
-  \draw[<->] (-.14,.92)--(-.14,1.64) node[midway,left,fill=white,inner sep=1pt] {$Y$};
+  \draw[<->] (middle-x)--(upper-x) node[pos=.60,below,inner sep=1pt] {$X$};
+  \draw[<->] (middle-y)--(upper-y) node[pos=.58,left,inner sep=1pt] {$Y$};
 \end{tikzpicture}%
 \end{document}

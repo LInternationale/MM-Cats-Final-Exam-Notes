@@ -2,6 +2,7 @@
 \documentclass[11pt,tikz,border=3pt]{standalone}
 \usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
 \usepackage{amsmath,amssymb}
+\usetikzlibrary{intersections}
 
 % 手稿 28
 \begin{document}
@@ -13,11 +14,15 @@
                   ..controls +(.32,-.65) and +(.32,.65)..cycle;
     \node[above] at (\u,1.12) {$\name$};
   }
-  \draw[very thick] (2.36,.27)--(2.36,1.12) node[above] {$D$}
-                    (2.36,-.27)--(2.36,-1.12);
-  \draw (1.65,1.1)--(0,0)--(1.65,-1.1)
-        (0,0)--(1.65,.57)--(6.55,-1.1)--(8.35,0)
-        (0,0)--(1.65,-.57)--(6.55,1.1)--(8.35,0);
+  \draw (1.65,1.1)--(0,0)--(1.65,-1.1);
+  \draw[name path=upper ray] (0,0)--(1.65,.57)--(6.55,-1.1)--(8.35,0);
+  \draw[name path=lower ray] (0,0)--(1.65,-.57)--(6.55,1.1)--(8.35,0);
+  % 校注：原稿两条边缘光线贴着光阑开口，依此将开口端点置于两光线与光阑平面的交点.
+  \path[name path=stop plane] (2.36,1.12)--(2.36,-1.12);
+  \path[name intersections={of=upper ray and stop plane,by=upper edge}];
+  \path[name intersections={of=lower ray and stop plane,by=lower edge}];
+  \draw[very thick] (upper edge)--(2.36,1.12) node[above] {$D$}
+                    (lower edge)--(2.36,-1.12);
   \node[below left] at (2.26,-1.1) {入瞳};
   \node[below right] at (2.40,-1.1) {出瞳};
 \end{tikzpicture}
