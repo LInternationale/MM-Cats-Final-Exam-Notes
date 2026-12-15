@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \fill[red!80] (-.56,-.31) circle (.65);
+  \fill[green!57!black] (.56,-.31) circle (.65);
+  \fill[blue!77] (0,.51) circle (.65);
+  \begin{scope}
+    \clip (0,.51) circle (.65);
+    \fill[magenta] (-.56,-.31) circle (.65);
+    \fill[cyan] (.56,-.31) circle (.65);
+  \end{scope}
+  \begin{scope}
+    \clip (-.56,-.31) circle (.65);
+    \fill[yellow] (.56,-.31) circle (.65);
+    \clip (0,.51) circle (.65);
+    \fill[white] (.56,-.31) circle (.65);
+  \end{scope}
+  \node at (0,-1.59) {彩色景物};
+  \draw[->] (1.51,0)--(2.69,0);
+  \draw[thick] (3.16,0) ellipse (.15 and 1.08) node[above=32pt] {$L$};
+  \draw[->] (3.65,0)--(4.86,0);
+  \begin{scope}[xshift=6.41cm]
+    \draw (-1.13,-1.02) rectangle (1.13,1.02);
+    \clip (-1.13,-1.02) rectangle (1.13,1.02);
+    \foreach \i in {-11,...,11}{
+      \draw[red!72!black,thick] (-1.2,\i*.2)--(1.2,\i*.2);
+      \draw[green!50!black,thick] (\i*.2,-1.1)--(\i*.2,1.1);
+      \draw[blue!72!black,thick] (-1.13,\i*.28-1.13)--(1.13,\i*.28+1.13);
+    }
+  \end{scope}
+  \node at (6.41,-1.59) {三色光栅};
+  \draw[->] (7.91,0)--(9.27,0);
+  \foreach \x/\y/\a in {10.37/-.31/0,11.49/-.31/90,10.93/.51/45}{
+    \begin{scope}[shift={(\x,\y)},rotate=\a]
+      \draw (0,0) circle (.65);
+      \clip (0,0) circle (.65);
+      \foreach \i in {-5,...,5} \draw[thick] (-.65,.12*\i)--(.65,.12*\i);
+    \end{scope}
+  }
+  \node at (10.93,-1.59) {黑白编码片};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,142 @@
+% !TeX root = ../main.tex
+\reviewchapter{习题集}{q}{ans}{答案}
+\noindent 点击题号可在题目和解答之间往返. 沿用正文的变换约定，
+\[
+ F(\xi)=\int_{-\infty}^{\infty} f(x)e^{-j2\pi\xi x}\odif x,\qquad
+ \optsinc x=\frac{\sin\pi x}{\pi x},\qquad k=\frac{2\pi}{\lambda}.
+\]
+\noindent $*$ 表示卷积，$\star$ 表示相关，$f\star g=\int_{-\infty}^\infty f^*(u)g(u+x)\odif u$.
+宽度和周期均为正数.
+
+\reviewgroup{fourier}{二维傅立叶分析}
+\begin{reviewlist}
+% 手稿 06--07，广义傅立叶变换
+\reviewitem{sign} 用极限法求 $\operatorname{sgn}(x)$ 的傅立叶变换.
+\reviewitem{inverse-one} 已知 $\optFT[\delta(x)]=1$. 用试验函数验证常数 $1$ 的逆变换.
+\reviewitem{step-comb} 分别求下列函数的傅立叶变换.
+\begin{enumerate}
+\item 阶跃函数 $\operatorname{step}(x)$.
+\item 梳状函数 $\operatorname{comb}(x/a)$，其中 $\operatorname{comb}(x)=\sum_{n\in\mathbb Z}\delta(x-n)$.
+\end{enumerate}
+% 手稿 08，原稿将此题写在卷积性质之后
+\reviewitem{convolution} 用重叠区间法求 $\optrect(x/a)*\optrect(x/a)$.
+% 手稿 09，原稿“等式成立当且仅当”后未续
+\reviewitem{equality} 对两个有限能量函数，何时有 $|R_{fg}(x,y)|^2=R_{ff}(0,0)R_{gg}(0,0)$？
+% 手稿 10，两道相关例题
+\reviewitem{autocorr} 求 $\optrect(x/a)\star\optrect(x/a)$，并与卷积结果比较.
+\reviewitem{crosscorr} 求 $\displaystyle \optrect\!\left(\frac{x+1}{2}\right)\star
+  \optrect\!\left(\frac{x-1}{2}\right)$.
+% 手稿 18
+\reviewitem{wave-one} 平面波的复振幅为 $U=A\exp[j(2x-3y+4z)]$，求 $x,y,z$ 方向的空间频率.
+\reviewitem{wave-two} 单色平面波的复振幅为
+$\displaystyle U=A\exp\!\left[j\frac{x+2y+3z}{\sqrt{14}}\right]$.
+求沿三个坐标轴的空间频率分量和沿传播方向的空间频率.
+\end{reviewlist}
+
+\reviewgroup{diffraction}{标量衍射理论}
+\begin{reviewlist}
+% 第 2 章基尔霍夫衍射理论，未编号方孔例题
+\reviewitem{square-distance} 波长 $5000\,\text{\AA}$ 的平行光照射边长 $0.1\,\mathrm{cm}$ 的方孔.
+按最大二次相位不超过 $\pi/10$ 的判据，孔后多远可以观察到夫琅禾费衍射？
+% 第 2 章孔径对角谱的影响，两道未编号例题
+\reviewitem{screen} 单位振幅单色平面波垂直照射透过率为 $t(x_0,y_0)$ 的衍射屏.
+求入射场和透射场的角谱，并说明孔径对角谱的影响.
+\reviewitem{opaque} 单位振幅单色平面波垂直照射直径为 $d$ 的不透明圆盘.
+写出透过率和透射场角谱.
+% 手稿 25
+\reviewitem{rectangle} 单位振幅平面波垂直照射 $a\times b$ 矩形孔，求距离 $z$ 处的夫琅禾费衍射场.
+若 $b\to\infty$，单缝衍射沿哪个方向展开？
+\reviewitem{circle} 单位振幅平面波垂直照射直径为 $d$ 的圆孔，求距离 $z$ 处的夫琅禾费衍射场和光强.
+\end{reviewlist}
+
+% 手稿 26，按原次序保留填空六题、证明三题、计算三题.
+\Needspace{15\baselineskip}
+\reviewgroup{quiz}{期中小测验}
+\noindent\textbf{填空}\quad 写出各式的值，必要时按广义函数理解.
+\begin{reviewlist}
+\reviewitem{cosine} $\displaystyle\int_{-\infty}^{\infty}\cos(\omega x)\odif\omega=$\enspace\hrulefill
+\reviewitem{exp} $\displaystyle\int_{-\infty}^{\infty}\exp(-j2\pi\xi x)\odif x=$\enspace\hrulefill
+\reviewitem{sifting} $\displaystyle\int_{-\infty}^{\infty}\delta(x)\exp(-j\xi x)\odif x=$\enspace\hrulefill
+\reviewitem{gauss} $\displaystyle\int_{-\infty}^{\infty}\pi x^2\exp(-\pi x^2)\odif x=$\enspace\hrulefill
+\reviewitem{sinc} $\displaystyle\int_{-\infty}^{\infty}\optsinc^4(x)\odif x=$\enspace\hrulefill
+\reviewitem{scaling} $\optFT[\delta(2x)]=$\enspace\hrulefill
+\end{reviewlist}
+
+\noindent\textbf{证明}
+\begin{reviewlist}
+\reviewitem{proof-conj} 证明 $\optFT[f^*(-x)]=F^*(\xi)$.
+\reviewitem{proof-delta} 证明 $\optFT[1]=\delta(\xi)$.
+\reviewitem{proof-shift} 设 $g(x,y)=f(x,y)*h(x,y)$，证明
+\[
+ f(x-x_0,y-y_0)*h(x,y)=g(x-x_0,y-y_0).
+\]
+\end{reviewlist}
+
+\noindent\textbf{计算}
+\begin{reviewlist}
+\reviewitem{square-width} 在不透明屏上开正方形小孔，用 $\lambda=500\,\mathrm{nm}$ 平行光照射，
+在 $40\,\mathrm m$ 外观测到夫琅禾费衍射，求小孔最大边长. 仍采用 $\pi/10$ 判据.
+\reviewitem{trapezoid} 计算 $\displaystyle f(x)=\optrect(x+1)\star\optrect\!\left(\frac{x-1}{2}\right)$.
+\reviewitem{annulus} 用单位振幅单色波垂直照射内、外半径分别为 $b,a$ 的环形光孔，求透射场角谱.
+\end{reviewlist}
+
+% 手稿 30、32--33
+\reviewgroup{transfer}{光学成像系统的传递函数}
+设波长为 $\lambda$，出瞳至像面距离为 $d_i$，系统均受衍射限制.
+正方形光瞳的边平行于坐标轴，分别给出轴向和对角线方向的截止频率.
+\begin{reviewlist}
+\reviewitem{ctf-circle} 出瞳为直径 $D$ 的圆形，求相干传递函数 CTF 及截止频率 $\rho_c$.
+\reviewitem{ctf-square} 出瞳为边长 $a$ 的正方形，求 CTF 及截止频率 $\rho_c$.
+\reviewitem{otf-square} 出瞳为边长 $\ell$ 的正方形，求非相干光学传递函数 OTF 及截止频率 $\rho_c'$.
+\reviewitem{otf-circle} 出瞳为直径 $D$ 的圆形，求 OTF 及截止频率 $\rho_c'$.
+\end{reviewlist}
+
+\Needspace{11\baselineskip}
+\reviewgroup{coherence}{空间相干性和时间相干性}
+\begin{reviewlist}
+% 《时间空间相干》06--12、17、19--24
+\reviewitem{wide-source} 杨氏双缝实验中，加宽光源狭缝为什么会使条纹变模糊？设均匀光源距双缝 $l$，
+缝距 $d$，波长 $\lambda$，求条纹首次消失时的光源宽度.
+\reviewitem{rings} 移动迈克尔逊干涉仪的反射镜时，等倾条纹中心「吞进」或「冒出」的条纹数 $N$
+与镜面位移有什么关系？
+\reviewitem{coherence-length} 为什么 $M_2$ 和 $M_1'$ 的距离超过一定限度后就看不到干涉条纹？
+说明相干长度与相干时间的关系.
+\end{reviewlist}
+
+\reviewgroup{holography}{光学全息}
+\begin{reviewlist}
+% 《第五章 光学全息》23--24，原版例 1
+\reviewitem{conjugate} 单色平面波的传播方向平行于 $xz$ 平面，与 $+z$ 轴成 $\theta$ 角.
+\begin{enumerate}
+\item 写出原始光波和共轭光波的复振幅，说明各自的传播方向.
+\item 分别写出两波在 $z=0$ 平面上的表达式. 只看该平面时，怎样理解共轭波的方向？
+\end{enumerate}
+% 手稿 31--33，依课堂标注的填空题整理
+\reviewitem{fringes} 依次写出四种干涉的峰值强度面形状.
+\begin{enumerate}
+\item 两束不平行的平面波.
+\item 平面波与球面波.
+\item 两个不同点源发出的发散球面波.
+\item 焦点不同的发散球面波与会聚球面波.
+\end{enumerate}
+% 手稿 34--36，原版例 2
+\reviewitem{grating-freq} 两束波长 $632.8\,\mathrm{nm}$ 的平面波在记录面上对称入射，夹角为 $45^\circ$.
+求全息光栅的空间频率.
+% 手稿 37，原版例 3
+\reviewitem{grating-angle} 用波长 $532\,\mathrm{nm}$ 的激光制作空间频率为 $2000\,\mathrm{lp/mm}$
+的全息光栅. 求对称入射时两束光的夹角，并画出光路布置简图.
+% 手稿 38--39，原版例 4
+\reviewitem{sphere-pair} 点光源 $A(0,-40,-150)$ 和 $B(0,30,-100)$ 发出的球面波在 $z=0$ 面上干涉.
+取两源同相，坐标与波长使用同一长度单位.
+\begin{enumerate}
+\item 写出两球面波在记录面上的复振幅分布.
+\item 求干涉条纹的强度分布.
+\end{enumerate}
+\end{reviewlist}
+
+% 第 6 章只收录讲义给出数值的例题，不收实验思考题.
+\reviewgroup{imaging}{阿贝成像与空间滤波}
+\begin{reviewlist}
+\reviewitem{pixel} 用 $\lambda=632.8\,\mathrm{nm}$ 的光照明液晶屏，傅里叶透镜焦距 $f=300\,\mathrm{mm}$.
+后焦面上横、纵相邻谱点间距均为 $10.5\,\mathrm{mm}$，求液晶屏的像素周期 $a,b$.
+\end{reviewlist}

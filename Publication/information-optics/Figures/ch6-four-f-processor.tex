@@ -1,0 +1,27 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[gray,dashed] (-1.4,0)--(12.57,0);
+  \foreach \h in {-.44,0,.44} \draw[->] (-1.97,\h)--(-1.13,\h);
+  \foreach \x/\i in {2.81/1,8.43/2}
+    \draw[thick] (\x,0) ellipse (.18 and 1.2) node[above=35pt] {$L_\i$};
+  \foreach \x/\i/\sx/\sy/\sign in {0/1/x/y/1,5.62/2/u/v/1,11.24/3/\xi/\eta/-1}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[fill=blue!4] (-.54,-1.04)--(.54,-.46)--(.54,1.04)--(-.54,.46)--cycle;
+      \draw[->] (0,-1.23*\sign)--(0,1.23*\sign) node[right] {$\sy$};
+      \draw[->] (-.94*\sign,-.47*\sign)--(.94*\sign,.47*\sign) node[below=2pt] {$\sx$};
+      \node at (0,-2.1) {$P_\i$};
+    \end{scope}
+  }
+  \foreach \x in {0,2.81,5.62,8.43}
+    \draw[<->] (\x,-1.59)--node[fill=white,inner sep=1pt] {$f$}(\x+2.81,-1.59);
+  \node at (0,1.83) {$f(x,y)$};
+  \node at (5.62,1.83) {$F(u,v)\,H(u,v)$};
+  \node at (11.24,1.83) {$g(\xi,\eta)$};
+\end{tikzpicture}
+\end{document}

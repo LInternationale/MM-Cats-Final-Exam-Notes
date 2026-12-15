@@ -1,0 +1,102 @@
+% !TeX root = ../main.tex
+% 据《阿贝成像与空间滤波.pdf》和同名 PPT. 实验讲义只列原理与数据，思考题仅保留在本章.
+% 手稿 01
+\chapter{阿贝成像与空间滤波}
+光波携带信息. 光学信息处理通过改变物光或其频谱，保留所需的图像信息，抑制噪声.
+
+% 手稿 02
+\section{阿贝成像理论}
+物镜孔径越大，能接收的衍射角范围越大，保留的高频信息越多，所能分辨的细节越小.
+% 手稿 03（后焦面标有“傅立叶表象”）
+\subsection{二次成像}
+\begin{center}
+\input{Figures/ch6-abbe-imaging}
+\end{center}
+\begin{enumerate}
+\item \textbf{物面到频谱面.} 物体使入射平面波发生衍射，不同方向的平面波经透镜
+会聚到后焦面的不同位置，形成物的傅里叶频谱.
+\item \textbf{频谱面到像面.} 谱面各点作为次波源，通过物镜的各分量在像面相干叠加，合成物像.
+\end{enumerate}
+
+% 手稿 04
+\subsection{阿贝--波特实验}
+平行单色光照明正交网格，谱面出现点阵. 保持物体不变，只在谱面选择不同的衍射级次，
+可得到完全不同的像.
+% 手稿 05
+\begin{center}
+\input{Figures/ch6-abbe-porter}
+\end{center}
+\textbf{谱点排列方向与条纹垂直.} 水平狭缝保留沿水平方向变化的分量，看到竖条纹.
+竖直狭缝得到横条纹，斜缝得到垂直于缝的斜条纹.
+只留零频时像面亮度均匀，挡住零频时背景变暗，网格细节突出.
+
+% 手稿 06
+\Needspace{12\baselineskip}
+\section{傅里叶处理器}
+透镜前、后焦面的复振幅组成傅里叶变换对. 焦距为 $f$ 时，后焦面上位置 $(x_f,y_f)$
+对应的空间频率为 $(u,v)=(x_f,y_f)/(\lambda f)$.
+% 手稿 07
+两透镜共用一个焦面，构成 $4f$ 系统. $P_1$ 放物，$P_2$ 放滤波器，$P_3$ 观察输出.
+% 校注：原稿 PDF 的输出坐标缺字，依原版第 7、9 页恢复为 ξ、η.
+\begin{center}
+\input{Figures/ch6-four-f-processor}
+\end{center}
+% 手稿 08
+两次正变换产生空间反演. 焦距相同且不滤波时，输出为 $f(-\xi,-\eta)$.
+将输出坐标轴旋转 $180^\circ$ 后，第二次正变换等效于逆变换. 探测器测量光强 $|g|^2$.
+
+% 手稿 09（课堂标星并画线）
+\section{空间滤波}
+\classnote{定义}\quad 改变频谱成分的操作称为\textbf{空间频率滤波}，简称\textbf{空间滤波}.
+% 手稿 10
+记输入频谱 $F=\optFT\{f\}$，滤波器的传递函数为 $H$，脉冲响应为 $h=\optFT^{-1}\{H\}$.
+对旋转后的输出坐标，频域相乘对应空域卷积，
+\[
+ \resultbox{G(u,v)=F(u,v)H(u,v)}\qquad
+ \resultbox{g(x,y)=f(x,y)*h(x,y)}.
+\]
+% 手稿 11
+飞秒脉冲整形利用同一思路. 光栅分开各频率分量，掩模改变振幅或相位，再合成输出脉冲.
+\begin{center}
+\input{Figures/ch6-pulse-shaping}
+\end{center}
+
+% 实验讲义《实验二用衍射理论测量电寻址液晶光阀的微结构.pdf》01（印刷页 27）
+\Needspace{16\baselineskip}
+\section{实验补充}
+\subsection{液晶光阀的像素周期}
+行、列电极形成周期性网格，像素透明面积与总面积之比叫作开口率.
+激光照明时，在透镜后焦面测相邻谱点间距 $u,v$，可反求像素周期 $a,b$.
+% 校注：原稿式 (2-1) 在焦面距离的换算处用等号，依傍轴条件改为近似等号.
+\begin{equation}\label{eq:lcd-pixel}
+ a=\frac{\lambda}{\sin\theta_x}\simeq\frac{\lambda f}{u},\qquad
+ b=\frac{\lambda}{\sin\theta_y}\simeq\frac{\lambda f}{v}.
+\end{equation}
+\begin{center}
+\input{Figures/ch6-lcd-diffraction}
+\end{center}
+\begin{noteexample*}
+给定 $\lambda=632.8\,\mathrm{nm}$，$f=300\,\mathrm{mm}$，$u=v=10.5\,\mathrm{mm}$，
+由式 \eqref{eq:lcd-pixel} 得 $a=b\simeq18.1\,\mu\mathrm m$.
+\end{noteexample*}
+% 实验讲义 02（印刷页 28）
+\par\noindent\textbf{实验思考题}
+\begin{enumerate}
+\item 为什么要全屏显示一张白色图片？不这样做会有什么影响？
+\item 规则亮点周围还有一些较暗的「杂斑」，怎样解释这一现象？
+\end{enumerate}
+
+% 《彩色编码实验-ok.doc》01--03，阿贝成像与 4f 系统见上文.
+\subsection{彩色编码与白光解码}
+% 讲义 04--05（图 4--6）
+\textbf{编码}\quad 三色光栅紧贴全色黑白底片，用不同取向的条纹保存颜色信息.
+红、绿、蓝分别对应水平、竖直、斜向条纹，其他颜色对应条纹的叠加.
+\begin{center}
+\input{Figures/ch6-color-encoding}
+\end{center}
+% 讲义 06
+\textbf{解码}\quad 白光照明编码片，三个方向的一级谱在频谱面分开.
+分别用红、绿、蓝滤色片选通相应的一级谱，遮住其余谱点，再用透镜合成彩色像.
+\begin{center}
+\input{Figures/ch6-color-decoding}
+\end{center}

@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[very thick,->] (0,-.53)--(0,.53) node[above] {$O$};
+  \draw[very thick] (4.96,-.94)--(4.96,.94) node[above] {$H_1$};
+  \foreach \y in {-.53,.53} \foreach \h in {-.81,.81}
+    \draw[->] (0,\y)--(4.96,\h);
+  \draw[blue!60!black,->] (2.25,-1.35) node[left] {$R_1$}--(4.96,-.31);
+  \node at (2.5,-1.91) {记录菲涅耳全息图};
+  \begin{scope}[xshift=7.63cm]
+    \draw[very thick] (.54,-.94)--(.54,.94) node[above] {$H_2$}
+      (4.64,-.94)--(4.64,.94) node[above] {$H_1$}
+      (4.28,-1)--(4.28,-.24) (4.28,.24)--(4.28,1) node[above left] {$S$};
+    \draw[very thick,->] (0,-.53)--(0,.53) node[left] {$O'$};
+    \foreach \y in {-.53,.53} \foreach \h in {-.18,.18}
+      \draw[->] (4.64,{\h+.084*(\h-\y)})--(0,\y);
+    \draw[blue!60!black,->] (6,1.18) node[above] {$R_1^*$}--(4.64,.27);
+    \draw[blue!60!black,->] (1.85,-1.3) node[right] {$R_2$}--(.54,-.13);
+    \node at (2.58,-1.91) {通过狭缝记录彩虹全息图};
+  \end{scope}
+  \foreach \x in {0,7.63}{
+    \begin{scope}[shift={(\x,-4.04)}]
+      \draw[very thick] (0,-1.06)--(0,1.06) node[above] {$H_2$};
+      \draw[->] (-.76,1.22) node[above] {$R_2^*$}--(0,.46);
+    \end{scope}
+  }
+  \begin{scope}[yshift=-4.04cm]
+    \foreach \h in {-.84,.84}
+      \draw[blue!60!black,->] (0,\h)--(5.83,{-\h*.54});
+    \draw[very thick] (3.79,-1.02)--(3.79,-.18) (3.79,.18)--(3.79,1.02) node[above] {$S'$};
+    \node at (2.58,-1.66) {单色光再现};
+  \end{scope}
+  \begin{scope}[shift={(7.63,-4.04)}]
+    \foreach \h/\col/\lab in {.52/red!78!black/红,0/green!50!black/绿,-.52/blue!72!black/蓝}{
+      \foreach \v in {-.81,.81}
+        \draw[\col,->] (0,\v)--(5.25,{1.25*\h-.25*\v});
+      \fill[\col] (4.2,\h) circle (2pt);
+      \node[right,\col] at (5.36,1.25*\h) {\lab};
+    }
+    \node at (4.2,1.18) {缝像};
+    \node at (2.58,-1.66) {白光再现};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

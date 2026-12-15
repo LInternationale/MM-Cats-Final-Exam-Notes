@@ -1,0 +1,104 @@
+% !TeX root = ../main.tex
+% 《时间空间相干-ok.ppt》共 24 页，按课堂略讲范围合并分步出现的光路.
+% 课件 01
+\chapter{空间相干性和时间相干性}
+杨氏双缝实验改变光源的宽度，考察波面上\textbf{不同位置}的相干性.
+迈克尔逊干涉仪改变两臂的光程差，考察同一光源在\textbf{不同时刻}发出的光能否相干.
+
+% 课件 02
+\section{空间相干性}
+\subsection{杨氏双缝的条纹间距}
+窄缝 $S$ 对称照明间距为 $d$ 的双缝 $S_1,S_2$. 屏距为 $D$，观察点 $P$ 离屏中心 $O$ 为 $x$.
+\begin{center}
+\input{Figures/ch4-young-double-slit}
+\end{center}
+% 课件 03
+中央为明纹.
+% 课件 04
+当 $d,|x|\ll D$ 时，光程差 $\delta=r_2-r_1\simeq d\sin\theta\simeq dx/D$.
+取 $m\in\mathbb Z$，
+\[
+ \begin{aligned}
+ \text{明纹}\quad &\delta=m\lambda &&\Longrightarrow\quad x_m=mD\lambda/d,\\
+ \text{暗纹}\quad &\delta=(m+\tfrac12)\lambda &&\Longrightarrow\quad x_m=(m+\tfrac12)D\lambda/d.
+ \end{aligned}
+ \qquad \resultbox{\Delta x=\frac{D\lambda}{d}}.
+\]
+% 课件 05
+测相邻明纹间距可求波长，测条纹位移可研究薄膜厚度、折射率或微小的长度变化.
+
+% 课件 06
+\subsection{加宽光源，为什么条纹会消失？}
+% 课件 07
+把均匀面光源分成许多互不相干的线光源. 每个线光源都能产生一套条纹，
+各套条纹的位置不同，叠加时相加的是\textbf{光强}.
+% 课件 08
+% 校注：原稿把上方光源的中央明纹画在屏上方，依两段光程差相消的条件改在下方.
+光源到双缝的距离为 $l$. 线光源相对中心 $A$ 向上偏移 $s$ 时，
+\[
+ \delta\simeq d\left(\frac{s}{l}+\frac{x}{D}\right),\qquad
+ \delta=0\quad\Longrightarrow\quad x_0=-\frac{D}{l}s.
+\]
+\begin{center}
+\input{Figures/ch4-extended-source}
+\end{center}
+% 课件 09
+若边缘 $B$ 的第一条暗纹落在中央明纹 $A_0$ 上，相距 $b/2$ 的线光源所产生的条纹
+恰好错开半个周期. 把光源的上、下两半逐对叠加，明暗相抵.
+% 课件 10
+使条纹首次消失的\textbf{极限宽度}满足
+\[
+ \frac{db_{\rm lim}}{2l}=\frac{\lambda}{2}
+ \quad\Longrightarrow\quad\resultbox{b_{\rm lim}=\frac{\lambda l}{d}}.
+\]
+% 课件 11
+% 校注：原稿在“两点距离”后仍写 b<lλ/d，依 b 为光源宽度、d 为两缝间距改写为 d<lλ/b.
+以第一次消光为界，双缝间距应满足 $d<\lambda l/b$.
+% 课件 12
+光源越宽，两缝就要靠得越近.
+
+% 课件 13
+\section{时间相干性}
+\subsection{迈克尔逊干涉仪}
+\noindent\begin{minipage}[c]{.48\linewidth}
+\centering\input{Figures/ch4-michelson}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\setlength{\parindent}{2\ccwd}
+% 课件 14
+分光板 $G_1$ 将光分到两臂，$M_1$ 固定，$M_2$ 可移动.
+% 校注：原稿把被补偿的光束写成 2，依图中 G_2 位于 M_1 臂改为光束 1.
+补偿板 $G_2$ 使光束 1 多穿过两次玻璃，两束光各穿过玻璃三次.
+% 课件 15
+
+$G_1$ 使 $M_1$ 成虚像 $M_1'$. 返回光束的干涉等效于 $M_2$ 和 $M_1'$ 之间空气膜的干涉.
+\end{minipage}
+
+% 课件 16
+两镜精确垂直时，$M_2$ 与 $M_1'$ 平行，出现圆形\textbf{等倾条纹}.
+稍偏离垂直时，空气膜成为劈尖，出现近似平直的\textbf{等厚条纹}.
+\begin{center}
+\input{Figures/ch4-michelson-fringes}
+\end{center}
+% 课件 17
+% 辨读存疑：原稿止于“条纹数与移动距离的关系”，依往返光程补出下式.
+等倾干涉时，镜面移动 $|\Delta d|$，往返光程改变 $2|\Delta d|$.
+若中心「吞进」或「冒出」$N$ 条圆环，则
+\[
+ 2|\Delta d|=N\lambda,\qquad \resultbox{|\Delta d|=N\lambda/2}.
+\]
+% 课件 18
+数条纹可测微小位移、波长和折射率.
+
+% 课件 19
+\subsection{增大光程差，为什么会看不到条纹？}
+% 课件 20
+在有限波列模型中，只有来自同一波列的两部分在会合处重叠，才有稳定的相位关系.
+% 课件 21
+光程差小时，同一波列的两部分重叠，条纹清晰.
+% 课件 22
+光程差过大时，不同波列相遇，条纹消失（\hyperref[ans:coherence-length]{见第~\pageref*{ans:coherence-length}~页}）.
+% 课件 23
+波列长度 $L$ 称为\textbf{相干长度}，相应的发光时间 $\Delta t=L/c$ 称为\textbf{相干时间}.
+% 课件 24
+相干时间越长，允许的两臂光程差越大.

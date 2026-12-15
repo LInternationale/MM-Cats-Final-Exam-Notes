@@ -1,0 +1,36 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[thick] (1.85,.85)--(1.85,1.68)--(2.44,1.28)--cycle;
+  \node[above] at (2.04,1.58) {$P$};
+  \draw[->] (-.3,1.28)--(1.85,1.28);
+  \draw[dashed] (2.44,1.28)--(5.12,1.28);
+  \draw[blue!60!black,->] (2.44,1.28)--(5.12,0) node[pos=.65,above right,yshift=6pt,inner sep=1pt] {$R$};
+  \draw (3.26,1.28) arc (0:-25.5:.82);
+  \node at (3.61,1.04) {$\theta$};
+  \foreach \h in {-.55,0,.55}{
+    \draw[->] (-.3,\h)--(1.85,\h);
+    \draw[red!60!black] (1.85,.24)--(5.12,\h);
+    \draw[->] (7.13,\h)--(8.67,\h);
+    \draw[->] (8.67,\h)--(12.98,\h);
+    \draw[blue!60!black,dashed] (6.06,-1.02)--(8.67,\h);
+    \draw[blue!60!black,->] (8.67,\h)--(11.28,{2*\h+1.02});
+    \draw[red!60!black,->] (8.67,\h)--(11.28,-1.16);
+  }
+  \draw[very thick] (1.85,-.75)--(1.85,.69);
+  \node[below] at (1.85,-.75) {物体};
+  \node at (3.78,-.65) {$O$};
+  \foreach \x in {5.12,8.67} \draw[very thick] (\x,-.85)--(\x,.85) node[above] {$H$};
+  \fill (6.06,-1.02) circle (1.5pt) node[below] {虚像};
+  \fill (11.28,-1.16) circle (1.5pt) node[right] {实像};
+  \node[above] at (7.55,.57) {$C$};
+  \node[above] at (12.46,.56) {直射光};
+  \node at (2.69,-1.95) {斜参考光记录};
+  \node at (9.46,-1.95) {垂直入射再现};
+\end{tikzpicture}
+\end{document}

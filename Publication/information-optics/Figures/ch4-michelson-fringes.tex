@@ -1,0 +1,40 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \node[left] at (-1.32,0) {等倾};
+  \node[left] at (-1.32,-3.12) {等厚};
+  \foreach \i in {-2,-1,0,1,2}{
+    \begin{scope}[xshift={(\i+2)*2.45cm}]
+      \draw[fill=black!4] (-1,-1) rectangle (1,1);
+      \begin{scope}
+        \clip (-1,-1) rectangle (1,1);
+        \ifnum\i=0\else
+          \foreach \m in {1,...,15}
+            \draw[line width=1.3pt] (0,0) circle[radius={sqrt((\m-.55)/abs(\i))*.49}];
+        \fi
+      \end{scope}
+      \draw[thick] (-.75,-1.47)--(.75,-1.47);
+      \draw[blue!60!black,thick] (-.75,-1.47-.15*\i)--(.75,-1.47-.15*\i);
+      \begin{scope}[yshift=-3.12cm]
+        \draw[fill=black!4] (-1,-1) rectangle (1,1);
+        \begin{scope}
+          \clip (-1,-1) rectangle (1,1);
+          \ifnum\i<2\ifnum\i>-2
+            \foreach \k in {-6,...,6}
+              \draw[line width=1.7pt,domain=-1:1,variable=\t] plot ({.185*\k+.14*\i*\t*\t},\t);
+          \fi\fi
+        \end{scope}
+        \draw[thick] (-.75,-1.71)--(.75,-1.71);
+        \draw[blue!60!black,thick] (-.75,-1.51-.2*\i)--(.75,-1.91-.2*\i);
+      \end{scope}
+    \end{scope}
+  }
+  \draw[thick] (3,-5.80)--(3.9,-5.80) node[right] {$M_1'$};
+  \draw[blue!60!black,thick] (5.6,-5.80)--(6.5,-5.80) node[right] {$M_2$};
+\end{tikzpicture}
+\end{document}

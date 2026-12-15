@@ -1,0 +1,28 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[densely dashed,gray] (-1.8,0)--(10.88,0);
+  \draw[->,thick] (0,-1.33)--(0,1.5) node[above] {$x_0$};
+  \draw[->,thick] (10.8,1.33)--(10.8,-1.5) node[right] {$x_i$};
+  \draw[dashed,->] (6,-1.2)--(6,1.53) node[above] {$x_f$};
+  \draw[thick] (3.6,0) ellipse (.18 and 1.54) node[above=44pt] {$L$};
+  \foreach \y in {-.32,0,.32} \draw[->] (-1.72,\y)--(-.04,\y);
+  \node at (-.95,.73) {相干光};
+  \foreach \s/\col in {-.27/blue!58!black,0/black,.27/red!63!black}{
+    \foreach \h in {-.32,0,.32}
+      \draw[\col] (0,\h)--(3.6,{\h+3.6*\s})--(6,{2.4*\s})--(10.8,{-2*\h});
+    \fill[\col] (6,{2.4*\s}) circle (1.65pt);
+  }
+  \node at (0,2.22) {物面};
+  \node at (6,2.22) {后焦面（傅里叶表象）};
+  \node at (10.8,2.22) {像面};
+  \draw[<->] (3.6,-1.66)--node[fill=white,inner sep=1pt] {$f$}(6,-1.66);
+  \draw[<->] (0,-2.23)--node[fill=white] {$d_o$}(3.6,-2.23);
+  \draw[<->] (3.6,-2.23)--node[fill=white] {$d_i$}(10.8,-2.23);
+\end{tikzpicture}
+\end{document}

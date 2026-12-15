@@ -1,0 +1,25 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,x=.9cm,y=.9cm]
+  \draw (-1.9,-.36) rectangle (.08,.36) node[midway] {$532\,\mathrm{nm}$};
+  \node at (-.91,.74) {激光器};
+  \draw[->] (.08,0)--(1.18,0);
+  \draw (1.18,0)--(4.33,0)--(4.33,-3.29) (1.57,0)--(1.57,-1.96)--(4.33,-3.29);
+  \draw[very thick] (1.23,.34)--(1.91,-.34) (3.98,.35)--(4.68,-.35)
+    (1.33,-1.57)--(1.81,-2.35);
+  \node at (1.61,.63) {BS};
+  \draw[->] (2.41,0)--(3.24,0);
+  \draw[->] (1.57,-.55)--(1.57,-1.39);
+  \draw[->] (4.33,-.65)--(4.33,-1.56);
+  \draw[->] (1.57,-1.96)--(2.67,-2.49);
+  \draw[dashed] (4.33,-3.29)--++(122.14:2.26);
+  \draw[very thick,blue!60!black] (4.33,-3.29)++(32.14:.88)--++(212.14:1.76) node[right=10pt,below] {干板};
+  \draw (4.33,-2.5) arc (90:154.28:.79);
+  \node[fill=white,inner sep=1pt] at (3.66,-2.23) {$\theta$};
+\end{tikzpicture}
+\end{document}

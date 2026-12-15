@@ -2,6 +2,7 @@
 \documentclass[UTF8,fontset=fandol,11pt,oneside,openany,linespread=1.13]{ctexbook}
 \usepackage{../catstyle}
 \usepackage{bm,mathtools,graphicx,enumitem,tasks,standalone}
+\usepackage{needspace}
 \usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,
   patterns,angles,quotes,intersections,shapes.geometric,fit,backgrounds}
 \newcommand{\notestitle}{信息光学}
@@ -23,12 +24,53 @@
 \newcommand{\optrect}{\operatorname{rect}}
 \newcommand{\optcirc}{\operatorname{circ}}
 \newcommand{\optsinc}{\operatorname{sinc}}
+\newcommand{\classnote}[1]{\textcolor{accent}{\small\bfseries\ensuremath{\bigstar}\,#1}}
+
+% 习题集和参考答案不占课程章号. 两部分按同一题签互链，换题型、跨页时续号.
+\newcounter{reviewnext}
+\newmarks\reviewmarks
+\newcommand{\reviewrange}{第~\firstmarks\reviewmarks
+  \ifnum0\firstmarks\reviewmarks=0\botmarks\reviewmarks\relax
+  \else--\botmarks\reviewmarks\fi~题}
+\newcommand{\reviewchapter}[4]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{}%
+  \fancyhead[R]{\small\color{accent}\reviewrange\qquad\thepage}%
+  \def\reviewprefix{#2}\def\reviewtarget{#3}\def\reviewother{#4}%
+  \setcounter{reviewnext}{1}\setcounter{subsection}{0}%
+  \renewcommand{\theHsubsection}{#2.\arabic{subsection}}%
+  \setlength{\ponderingskip}{6mm}}
+\newcommand{\reviewgroup}[2]{%
+  \Needspace{5\baselineskip}%
+  \pdfbookmark[1]{#2}{review.\reviewprefix.#1}%
+  \subsection[#2]{#2\hfill{\normalfont\small\color{accent}%
+    \hyperref[\reviewtarget:group-#1]{\reviewother 见第~\pageref*{\reviewtarget:group-#1} 页}}}%
+  \label{\reviewprefix:group-#1}}
+\newenvironment{reviewlist}
+  {\begin{enumerate}[start=\value{reviewnext},label=\arabic*.,ref=\arabic*,
+     labelwidth=1.65em,leftmargin=4.2em,itemsep=5pt]
+   \renewcommand{\makelabel}[1]{\hss\hyperref[\reviewtarget:\reviewkey]{%
+     \textcolor{accent}{\bfseries ##1}}}}
+  {\setcounter{reviewnext}{\value{enumi}}\stepcounter{reviewnext}\end{enumerate}}
+\newcommand{\reviewitem}[1]{%
+  \def\reviewkey{#1}\item\label{\reviewprefix:#1}%
+  \marks\reviewmarks{\arabic{enumi}}\ignorespaces}
 
 \begin{document}
 \input{../cover}
-\tableofcontents
+% 目录各节用单倍行距，避免章名与所辖各节分开.
+\begingroup
+  \setlength{\parskip}{0pt}
+  \linespread{1.0}\selectfont
+  \tableofcontents
+\endgroup
 \ctexset{chapter/pagestyle=fancy}
 \input{Chapters/01-fourier-analysis}
 \input{Chapters/02-scalar-diffraction}
 \input{Chapters/03-imaging-transfer}
+\setlength{\ponderingskip}{6mm}
+\input{Chapters/04-coherence}
+\input{Chapters/05-holography}
+\input{Chapters/06-spatial-filtering}
+\input{Chapters/exercises}
+\input{Chapters/answers}
 \end{document}

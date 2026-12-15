@@ -1,0 +1,20 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[fill=blue!4] (0,1.67)--(2.72,.92)--(2.72,-1.6)--(0,-.85)--cycle;
+  \coordinate (O) at (1.36,.035);
+  \draw[->] (1.36,-1.75)--(1.36,1.96) node[above] {$x$};
+  \draw[->] (-1.05,.7)--(3.66,-.6) node[right] {$y$};
+  \draw[dashed,->] (-2.1,-.83)--(3.8,.645) node[right] {$z$};
+  \foreach \p/\x/\y in {A/-4/.23,B/-1.79/-1.62}{
+    \fill (\x,\y) circle (1.65pt) node[left] {$\p$};
+    \foreach \q in {(0,.41),(O),(2.72,-.34)} \draw[->,blue!55!black] (\x,\y)--\q;
+  }
+  \node[above left] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[very thick] (-.85,2.19)--(.85,2.19) node[right] {$M_2$}
+    (3.38,-.77)--(3.38,.77) node[above] {$M_1$};
+  \draw[dashed] (-.85,1.65)--(.85,1.65) node[right] {$M'_1$};
+  \foreach \x/\s in {0/1,1.63/2}{
+    \draw[fill=black!6,rotate around={45:(\x,0)}] (\x-1.1,0) rectangle (\x+1.1,.17);
+    \node[above] at (\x+.7,.88) {$G_\s$};
+  }
+  \draw[very thick] (-.78,-.78)--(.78,.78);
+  \draw[->] (-2.8,0) node[left] {$S$}--(-.7,0);
+  \draw (-.7,0)--(0,0);
+  \draw[blue!60!black,->] (0,0)--(0,1.34) node[pos=.76,left] {$2$};
+  \draw[blue!60!black,->] (0,1.34)--(0,2.19)--(-.13,2.19)--(-.13,-1.86) node[pos=.84,left] {$2'$};
+  \draw[red!60!black,->] (0,0)--(2.9,0) node[midway,above left,yshift=3pt] {$1$};
+  \draw[red!60!black,->] (2.9,0)--(3.38,0)--(3.38,.13)--(.13,.13)--(.13,-1.86) node[pos=.75,right] {$1'$};
+  \draw[very thick] (-.55,-1.9)--(.55,-1.9) node[right] {$E$};
+  \draw[->] (-2,-1.45) node[below] {半透半反膜}--(-.61,-.61);
+\end{tikzpicture}
+\end{document}

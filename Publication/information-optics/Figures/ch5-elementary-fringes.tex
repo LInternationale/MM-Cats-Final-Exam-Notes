@@ -1,0 +1,44 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \begin{scope}
+    \foreach \x in {-2,-1.5,...,2} \draw[blue!60!black] (\x,-1.19)--(\x,1.19);
+    \foreach \d in {1,-1} \foreach \x in {-1.25,0,1.25}
+      \draw[->] (\x-.9*\d,-1.27)--(\x+.9*\d,1.27);
+    \node[align=center] at (0,-1.88) {平面波与平面波\\平行等间距平面};
+  \end{scope}
+  \begin{scope}[xshift=7cm]
+    \foreach \p in {.24,.49,...,2.24}{
+      \draw[blue!60!black,domain=-1.21:1.21,variable=\t,samples=51]
+        plot ({\t*\t/(4*\p)-\p},\t);
+    }
+    \foreach \y in {-.95,0,.95} \draw[->] (-2.95,\y)--(-2.24,\y);
+    \node[left] at (-2.82,.46) {$R$};
+    \fill (0,0) circle (1.3pt) node[right] {$O$};
+    \node[align=center] at (0,-1.88) {平面波与球面波\\一簇旋转抛物面};
+  \end{scope}
+  \begin{scope}[yshift=-4.16cm]
+    \draw[gray] (-2.6,0)--(2.6,0);
+    \foreach \a in {.09,.18,...,.54} \foreach \d in {1,-1}
+      \draw[blue!60!black,domain=-2.45:2.45,variable=\t,samples=55]
+        plot (\t,{\d*\a*sqrt(1+\t*\t/(1.44-\a*\a))});
+    \fill (0,1.2) circle (1.45pt) node[above right] {$R$};
+    \fill (0,-1.2) circle (1.45pt) node[below right,inner sep=1pt] {$O$};
+    \node[align=center] at (0,-2.18) {两发散球面波\\一簇旋转双曲面};
+  \end{scope}
+  \begin{scope}[xshift=7cm,yshift=-4.16cm]
+    \foreach \a in {1.89,1.96,...,2.38}
+      \draw[blue!60!black] (0,0) ellipse[x radius=\a,y radius={sqrt(\a*\a-1.85*1.85)}];
+    \fill (-1.85,0) circle (1.5pt) node[right] {$O$};
+    \fill (1.85,0) circle (1.5pt) node[left] {$R$};
+    \draw (-1.85,0)--(0,1.45) node[pos=.61,right,fill=white,inner sep=1pt] {$r_1$} node[above,inner sep=1pt] {$P$}
+        --(1.85,0) node[pos=.41,left,fill=white,inner sep=1pt] {$r_2$};
+    \node[align=center] at (0,-2.18) {发散球面波与会聚球面波\\一簇旋转椭球面};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

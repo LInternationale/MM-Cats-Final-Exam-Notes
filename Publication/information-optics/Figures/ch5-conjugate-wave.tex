@@ -1,0 +1,26 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \foreach \x/\lab in {0/原始波,4.8/共轭波,9.6/平面上的等效波}{
+    \begin{scope}[xshift=\x cm]
+      \draw[->] (-1.62,0)--(1.8,0) node[right] {$z$};
+      \draw[->] (0,-1.13)--(0,1.12) node[above] {$x$};
+      \node at (0,-1.57) {\lab};
+    \end{scope}
+  }
+  \draw[thick,->] (-1.42,-.82)--(1.45,.84) node[above] {$\mathbf k$};
+  \draw[thick,->] (6.25,.84)--(3.35,-.84) node[below] {$-\mathbf k$};
+  \draw[thick,->] (8.15,.84)--(11.05,-.84);
+  \draw[->] (.8,0) arc (0:30:.8);
+  \node at (1.13,.27) {$\theta$};
+  \draw[->] (5.47,0) arc (0:210:.67);
+  \node at (3.72,.84) {$\pi+\theta$};
+  \draw[->] (10.4,0) arc (0:-30:.8);
+  \node at (10.82,-.26) {$-\theta$};
+\end{tikzpicture}
+\end{document}

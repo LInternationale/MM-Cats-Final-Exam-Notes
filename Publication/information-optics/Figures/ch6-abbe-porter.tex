@@ -1,0 +1,52 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \foreach \k/\lab in {0/不滤波,1/水平狭缝,2/竖直狭缝,3/中心小孔,4/中心挡斑,5/斜狭缝}{
+    \begin{scope}[shift={(2.19*\k,0)}]
+      \node at (0,1.27) {\lab};
+      \draw[fill=black!6] (-.85,-.81) rectangle (.85,.81);
+      \ifcase\k
+      \or
+        \fill[black!78] (-.85,-.81) rectangle (.85,-.11) (-.85,.11) rectangle (.85,.81);
+      \or
+        \fill[black!78] (-.85,-.81) rectangle (-.11,.81) (.11,-.81) rectangle (.85,.81);
+      \or
+        \fill[black!78,even odd rule] (-.85,-.81) rectangle (.85,.81) (0,0) circle (.18);
+      \or
+        \fill[black!78] (0,0) circle (.15);
+      \or
+        \fill[black!78] (-.85,-.81)--(-.85,.66)--(.62,-.81)--cycle
+          (.85,.81)--(.85,-.66)--(-.62,.81)--cycle;
+      \fi
+      \foreach \u in {-2,...,2} \foreach \v in {-2,...,2}{
+        \pgfmathtruncatemacro{\pass}{(\k==0)||(\k==1&&\v==0)||(\k==2&&\u==0)||
+          (\k==3&&\u==0&&\v==0)||(\k==4&&abs(\u)+abs(\v)>0)||(\k==5&&\u==-1*\v)}
+        \ifnum\pass=1 \fill[blue!55!black] (.31*\u,.31*\v) circle (1.55pt); \fi
+      }
+      \draw[->] (0,-.96)--(0,-1.5);
+      \begin{scope}[yshift=-2.45cm]
+        \draw (-.85,-.81) rectangle (.85,.81);
+        \clip (-.85,-.81) rectangle (.85,.81);
+        \foreach \j in {-4,...,4}{
+          \ifnum\k<2 \draw[thick] (.27*\j,-.81)--(.27*\j,.81); \fi
+          \ifnum\k=0 \draw[thick] (-.85,.27*\j)--(.85,.27*\j); \fi
+          \ifnum\k=2 \draw[thick] (-.85,.27*\j)--(.85,.27*\j); \fi
+          \ifnum\k=5 \draw[thick] (-.85,{-.85+.27*\j})--(.85,{.85+.27*\j}); \fi
+        }
+        \ifnum\k=4
+          \fill[black!87] (-.85,-.81) rectangle (.85,.81);
+          \foreach \j in {-3,...,3}
+            \draw[white] (.27*\j,-.81)--(.27*\j,.81) (-.85,.27*\j)--(.85,.27*\j);
+        \fi
+      \end{scope}
+    \end{scope}
+  }
+  \node[left] at (-.99,0) {谱面};
+  \node[left] at (-.99,-2.45) {像面};
+\end{tikzpicture}
+\end{document}

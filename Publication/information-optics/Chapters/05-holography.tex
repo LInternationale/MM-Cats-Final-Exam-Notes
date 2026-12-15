@@ -1,0 +1,278 @@
+% !TeX root = ../main.tex
+% 《第五章 光学全息-use-ok.pdf》与原版 PPT 页码相同. 星号依课堂批注，分步动画合排.
+% 手稿 01
+\chapter{光学全息}
+% 手稿 02
+\section{光学全息概述}
+% 校注：原稿写“强度（即振幅）”，依 I=UU^* 改为强度与振幅的平方成正比.
+普通照相记录光强，丢失相位. 全息照相把物光的振幅和相位都保存在干涉条纹中，
+移去物体后仍可从不同角度看到有视差的立体像.
+% 手稿 03
+\textbf{记录靠干涉，再现靠衍射.}
+% 手稿 04
+% 手稿 05
+% 手稿 06（略去人物照）
+盖伯提出两步成像法，先记录波前，再用光照明全息图恢复波前.
+% 手稿 07
+早期的同轴全息图有孪生像问题.
+% 手稿 08
+% 手稿 09（略去人物照）
+% 手稿 10（略去人物照）
+离轴全息用倾斜参考波把原始像、共轭像与零级光分开.
+% 手稿 11
+激光记录的反射全息、像全息和彩虹全息可用白光再现.
+% 手稿 12
+% 手稿 13
+计算全息则直接由物波的数学描述合成全息图.
+
+% 手稿 14
+\section{全息照相的基本原理}
+\begin{center}
+\input{Figures/ch5-record-reconstruct}
+\end{center}
+% 手稿 15
+\classnote{波前记录}\quad 先在同一干板 $H$ 上写出物光 $O=O_0e^{j\phi_o}$ 和参考光 $R=R_0e^{j\phi_r}$.
+% 手稿 16
+\begin{align*}
+ I&=(O+R)(O^*+R^*)=|O|^2+|R|^2+OR^*+O^*R\\
+  &=I_o+I_r+2\sqrt{I_oI_r}\cos(\phi_o-\phi_r).
+\end{align*}
+% 校注：原版“调制度 <1”，依两束等强时取等号改为 ≤.
+相对相位决定亮纹的位置，调制度 $V=2\sqrt{I_oI_r}/(I_o+I_r)\leq1$，两束等强时最大.
+% 手稿 17
+在线性记录范围内，振幅透过率 $t=t_0+\beta I$. 记 $t_b=t_0+\beta(|O|^2+|R|^2)$，则
+\[
+ \resultbox{t=t_b+\beta R^*O+\beta RO^*}.
+\]
+% 手稿 18
+\textbf{波前再现}\quad 将照明波乘入 $t$，看哪个交叉项消去了参考波的相位.
+\[
+ \begin{aligned}
+ Rt&=Rt_b+\beta |R|^2O+\beta R^2O^*,\\
+% 手稿 19
+ R^*t&=R^*t_b+\beta(R^*)^2O+\beta |R|^2O^*.
+ \end{aligned}
+\]
+第一项均为零级. 用原参考波照明，第二项再现原物光，得到虚像.
+用共轭参考波照明，第三项沿原光路反向会聚，得到实像.
+
+% 手稿 20
+\textbf{分类}\quad 按光路分同轴与离轴、透射与反射，按调制方式分振幅型与相位型，
+按介质厚度分平面与体积全息图.
+% 手稿 21
+% 手稿 22
+漫反射物体的每个物点都可照到整张干板，因此一小片仍可再现全物，但亮度和清晰度下降.
+同一底片可用不同参考角记录多个波前.
+
+% 手稿 23（原版例题 1）
+\Needspace{10\baselineskip}
+\begin{noteexample}
+\classnote{共轭波的方向}\quad 单色平面波在 $xz$ 面内与 $+z$ 轴成 $\theta$ 角.
+写出原波和共轭波的复振幅，比较它们的传播方向及在 $z=0$ 面上的相位.
+\begin{center}
+\input{Figures/ch5-conjugate-wave}
+\end{center}
+% 手稿 24
+\examplesolution 取 $A$ 为实振幅，$U=Ae^{jk(x\sin\theta+z\cos\theta)}$，$U_c=U^*$.
+共轭使波矢反向，方向角变为 $\pi+\theta$. 在 $z=0$ 面上，$U_c=Ae^{jkx\sin(-\theta)}$，
+也能由沿 $-\theta$ 方向前进的平面波产生. 单一平面上的分布只能确定横向波矢.
+\end{noteexample}
+
+% 手稿 25
+\section{同轴、离轴全息图}
+% 手稿 26
+\textbf{同轴}\quad 高透射率物体的透过率 $t_0+\Delta t$ 中，直透强光作参考波，
+弱散射光作物波.
+% 手稿 27
+垂直照明时，直射光、原物波和共轭波沿同一轴线传播，形成相互干扰的孪生像.
+
+% 手稿 28
+\textbf{离轴}\quad 让一部分准直光经棱镜偏折，以 $\theta$ 角入射干板.
+\begin{center}
+\input{Figures/ch5-off-axis-hologram}
+\end{center}
+% 手稿 29
+% 校注：原稿以 O 同时表示复振幅及其模，依第 15 页记号将实振幅写为 O_0.
+\classnote{斜入射参考波}\quad 若参考波沿 $-y$ 方向有横向分量，取 $\alpha=\sin\theta/\lambda$，
+$R=Ae^{-j2\pi\alpha y}$，按本页约定写 $O=O_0e^{-j\phi}$，则
+\[
+ I=A^2+O_0^2+2AO_0\cos(2\pi\alpha y-\phi).
+\]
+% 手稿 30
+$O_0$ 调制条纹振幅，$\phi$ 改变条纹位置. 垂直再现时，两交叉项分别正比于
+$Oe^{j2\pi\alpha y}$ 和 $O^*e^{-j2\pi\alpha y}$，载频符号相反，故分居零级两侧.
+
+% 手稿 31
+\Needspace{18\baselineskip}
+\section{基元全息图分析}
+\classnote{填空}\quad 干涉条纹是两波相位差为常量的点的轨迹.
+% 手稿 32
+从空域分解，点源球面波与参考波形成\textbf{基元波带片}.
+从频域分解，每个平面波与参考平面波形成\textbf{基元光栅}.
+% 手稿 33
+下面四图给出峰值强度面的截面. 两发散波看距离差 $r_1-r_2$，一发散一会聚看距离和 $r_1+r_2$.
+\begin{center}
+\input{Figures/ch5-elementary-fringes}
+\end{center}
+
+% 手稿 34（原版例 2）
+\Needspace{8\baselineskip}
+\begin{noteexample}
+\classnote{全息光栅}\quad 两束波长 $632.8\,\mathrm{nm}$ 的平面波对称入射干板，
+夹角 $\theta=45^\circ$. 求光栅的空间频率.
+% 手稿 35
+% 校注：手写推导用 θ 表示单束入射角，依第 37 页改记 φ=θ/2，题干的 θ 仍表示两束光夹角.
+
+\examplesolution 每束的入射角为 $\varphi=\theta/2$. 取单位振幅，令 $q=kx\sin\varphi$，
+则 $O=e^{jq}, R=e^{-jq}$，光强为 $I=|O+R|^2=2+2\cos(2q)$.
+% 手稿 36
+与 $\cos(2\pi f x)$ 比较，
+\begin{equation}\label{eq:holographic-grating}
+ \resultbox{f=\frac{2\sin(\theta/2)}{\lambda}}
+ =\frac{2\sin22.5^\circ}{6.328\times10^{-4}\,\mathrm{mm}}
+ \simeq1209.5\,\mathrm{lp/mm}.
+\end{equation}
+\end{noteexample}
+
+% 手稿 37（原版例 3，光路与解法据课堂手写，详图见书末）
+\begin{noteexample}
+\classnote{反求夹角}\quad 用 $532\,\mathrm{nm}$ 激光制作 $2000\,\mathrm{lp/mm}$ 的光栅，
+求两束光对称入射的夹角并画光路.
+
+由式 \eqref{eq:holographic-grating}，$\theta=2\arcsin(f\lambda/2)=2\arcsin(0.532)\simeq64.28^\circ$.
+分束后用两反射镜使两束光关于干板法线对称，光路见\hyperref[ans:grating-angle]{第~\pageref*{ans:grating-angle} 页}.
+\end{noteexample}
+
+% 手稿 38（原版例 4）
+\Needspace{7\baselineskip}
+\begin{noteexample}
+点源 $A(0,-40,-150)$ 和 $B(0,30,-100)$ 的球面波在 $z=0$ 面干涉.
+求两波的复振幅和条纹强度分布.
+% 手稿 39
+% 校注：原稿把源的负坐标直接代作传播距离，依第 1 章的正向传播约定改用 d_s=0-z_s.
+
+\examplesolution 取 $d_A=150,\ d_B=100$，$y_A=-40,\ y_B=30$.
+在傍轴近似下，对 $s=A,B$，
+\[
+ U_s=a_se^{j\Phi_s},\qquad
+ \Phi_s=k\left[d_s+\frac{x^2+(y-y_s)^2}{2d_s}\right].
+\]
+% 辨读存疑：手写余弦内仅有短线，依原版第 39 页的共轭项补为相位差.
+相干叠加得 $I=a_A^2+a_B^2+2a_Aa_B\cos(\Phi_B-\Phi_A)$.
+\end{noteexample}
+
+% 手稿 40
+\Needspace{13\baselineskip}
+\section{菲涅耳全息图}
+干板处在物体的菲涅耳衍射区. 以干板为 $xy$ 面，$o,R,p$ 分别表示物点、参考点、照明点.
+约定发散球面波的 $z>0$，会聚球面波的 $z<0$.
+% 手稿 41
+记 $Q_s=(x-x_s)^2+(y-y_s)^2$，记录和再现的波数分别为 $k_1,k_2$.
+% 手稿 42
+原始项和共轭项的相位互为相反数. 乘上再现光波后，略去常相位，得
+\[
+ \frac{k_2 Q_p}{2z_p}\pm\frac{k_1}{2}
+ \left(\frac{Q_o}{z_o}-\frac{Q_R}{z_R}\right).
+\]
+% 手稿 43
+与像点球面波的相位 $k_2Q_i/(2z_i)$ 比较二次项和一次项，记
+$\mu=k_1/k_2=\lambda_2/\lambda_1$，$\bm r_s=(x_s,y_s)$，得
+\begin{equation}\label{eq:fresnel-image}
+ \resultbox{\begin{aligned}
+ \frac1{z_i}&=\frac1{z_p}\pm\mu\left(\frac1{z_o}-\frac1{z_R}\right),\\
+ \frac{\bm r_i}{z_i}&=\frac{\bm r_p}{z_p}\pm\mu\left(\frac{\bm r_o}{z_o}-\frac{\bm r_R}{z_R}\right).
+ \end{aligned}}
+\end{equation}
+上号对应 $R^*O$，下号对应 $RO^*$. $z_i>0$ 成虚像，$z_i<0$ 成实像.
+% 手稿 44
+\textbf{全息透镜}\quad 由式 \eqref{eq:fresnel-image}，全息图能改变波前曲率，自行成像.
+% 校注：原稿焦距式分子写 z_R z'_o，依物像关系通分改为 z_R z_o.
+\[
+ f'=\pm\frac{z_Rz_o}{\mu(z_R-z_o)},\qquad
+ M=\mu\left|\frac{z_i}{z_o}\right|,\qquad \alpha=\frac{M^2}{\mu}.
+\]
+$M$ 和 $\alpha$ 分别为横向和纵向放大率. 同波长再现时，
+% 手稿 45
+用 $R$ 照明，原始虚像与物重合.
+% 手稿 46
+用 $R^*$ 照明，共轭实像与物关于干板镜面对称，凹凸互易.
+% 手稿 47
+物点和参考点都在轴上时，轴上照明得到两个轴上像点.
+% 手稿 48
+轴外照明则有 $\bm r_i=(z_i/z_p)\bm r_p$，两个像点与照明点共线.
+
+% 手稿 49
+% 校注：原稿记录介质和菲涅耳全息图均标为 5.5，依后续 5.6、5.7 将实验条件并入本节.
+\textbf{记录条件}\quad 两臂光程差在相干长度内，光束有足够大的相干面积.
+% 手稿 50
+曝光期间，光程差的变化量不超过 $\lambda/10$.
+% 手稿 51
+物光与参考光的光强比通常取 $1:4$ 至 $1:10$，干板分辨本领须高于最高条纹频率.
+
+% 手稿 52
+\section{傅里叶变换全息图}
+物体放在前焦面，干板放在后焦面，记录的是\textbf{物光的频谱}.
+\begin{center}
+\input{Figures/ch5-fourier-hologram}
+\end{center}
+% 手稿 53
+参考点源 $R_0\delta(x_o,y_o+b)$ 在后焦面产生 $R_0e^{j2\pi f_y b}$.
+记物光频谱为 $\widehat O$，$f_x=x_f/(\lambda f)$，$f_y=y_f/(\lambda f)$.
+% 手稿 54
+略去公共因子，曝光光强为
+\[
+ I=|\widehat O|^2+R_0^2+R_0\widehat Oe^{-j2\pi f_y b}+R_0\widehat O^*e^{j2\pi f_y b}.
+\]
+% 手稿 55
+平面波垂直照明，反向取输出坐标，用逆变换分别看四项.
+% 手稿 56
+前两项产生物的自相关晕轮和零级亮点.
+% 手稿 57
+% 校注：原稿第三项漏写 R_0，依曝光光强式保留.
+% 手稿 58
+% 校注：原图标 (±b,0)，依参考点 δ(x_o,y_o+b) 和移位定理改为 (0,±b).
+后两项分别给出
+\[
+ \underbrace{R_0 O(x',y'-b)}_{\text{原始像，中心 }(0,b)},\qquad
+ \underbrace{R_0 O^*(-x',-y'-b)}_{\text{共轭像，中心 }(0,-b)}.
+\]
+物宽为 $W_y$ 时，晕轮半宽 $W_y$，物像半宽 $W_y/2$，要分离就需 $b\geq 3W_y/2$.
+
+% 手稿 59
+球面波照明时在点源的共轭像面记录.
+% 手稿 60
+准傅里叶变换全息用参考波的二次相位抵消物光的相位弯曲.
+% 手稿 61
+% 手稿 62
+无透镜记录时，物体与参考点源共面，公共二次相位在交叉项中抵消.
+
+% 手稿 63
+\Needspace{22\baselineskip}
+\section{像全息图与彩虹全息图}
+\textbf{像全息}\quad 用透镜将物体成像到干板附近，
+% 手稿 64
+也可把另一张全息图的再现像作为物. 理想情况下记录物距和再现像距都为零，可用白光再现.
+
+% 手稿 65
+\textbf{彩虹全息}\quad 像全息加狭缝. 沿缝方向保留视差，垂直于缝的方向失去视差.
+% 手稿 66
+二步法先以 $R_1$ 为参考光制作菲涅耳全息图 $H_1$，
+% 手稿 67
+再用 $R_1^*$ 照明，以共轭实像为物，经狭缝 $S$ 与 $R_2$ 干涉，记录 $H_2$.
+% 手稿 68
+% 手稿 69
+单色光再现一条缝像，白光再现时各色缝像位置不同，改变观察位置就会看到不同颜色.
+\begin{center}
+\input{Figures/ch5-rainbow-two-step}
+\end{center}
+% 手稿 70
+二步法视场大，但两次记录会加重散斑噪声.
+% 手稿 71
+% 手稿 72
+一步法用透镜直接成像，通过狭缝一次记录.
+% 手稿 73
+全息术可用于显示、存储、制作光学元件和干涉计量.
+
+% 手稿 74
+\classnote{记录与再现}\quad 先写同一平面上的 $O,R$，再展开 $|O+R|^2$，取 $R^*O$ 和 $RO^*$ 乘以照明波.
+变波长再现时，先用 $k_1/k_2$ 把记录相位换成再现波数的形式，再比较系数.

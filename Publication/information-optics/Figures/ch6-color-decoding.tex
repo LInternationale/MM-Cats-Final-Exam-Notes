@@ -1,0 +1,42 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[gray,dashed] (-1.67,0)--(12.84,0);
+  \foreach \x/\lab in {0/P_1,5.62/P_2,11.24/P_3}{
+    \draw[thin] (\x-1.28,-1.25) rectangle (\x+1.28,1.25);
+    \node at (\x,1.64) {$\lab$};
+  }
+  \foreach \x/\y/\a in {-.43/-.29/0,.43/-.29/90,0/.45/45}{
+    \begin{scope}[shift={(\x,\y)},rotate=\a]
+      \draw (0,0) circle (.49);
+      \clip (0,0) circle (.49);
+      \foreach \i in {-4,...,4} \draw (-.5,.11*\i)--(.5,.11*\i);
+    \end{scope}
+  }
+  \foreach \x/\i in {2.81/1,8.43/2}{
+    \draw[thick] (\x,0) ellipse (.15 and 1.02) node[above=30pt] {$L_\i$};
+    \draw[->] (\x-.99,0)--(\x-.3,0);
+    \draw[->] (\x+.3,0)--(\x+.99,0);
+  }
+  \begin{scope}[xshift=5.62cm]
+    \draw[->] (-1.09,0)--(1.09,0);
+    \draw[->] (0,-1.08)--(0,1.08);
+    \fill (0,0) circle (2.7pt);
+    \foreach \x/\y in {0/-.75,-.75/0,-.55/.55} \fill (\x,\y) circle (1.6pt);
+    \fill[red!85!black] (0,.75) circle (3.2pt) node[right] {R};
+    \fill[green!50!black] (.75,0) circle (3.2pt) node[above] {G};
+    \fill[blue!72!black] (.55,-.55) circle (3.2pt) node[right] {B};
+  \end{scope}
+  \fill[red!80] (11.67,.29) circle (.49);
+  \fill[green!57!black] (10.81,.29) circle (.49);
+  \fill[blue!77] (11.24,-.45) circle (.49);
+  \node at (0,-1.79) {编码片};
+  \node at (5.62,-1.79) {选取各色一级谱};
+  \node at (11.24,-1.79) {解码彩色像};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,313 @@
+% !TeX root = ../main.tex
+\reviewchapter{参考答案}{ans}{q}{题目}
+
+\reviewgroup{fourier}{二维傅立叶分析}
+\begin{reviewlist}
+% 手稿 06--07
+\reviewitem{sign} 令 $f_n(x)=e^{-|x|/n}\operatorname{sgn}(x)$. 在原点两侧分别积分，
+\[
+ F_n(\xi)=\frac{1}{1/n+j2\pi\xi}-\frac{1}{1/n-j2\pi\xi}
+         =\frac{-j4\pi\xi}{1/n^2+(2\pi\xi)^2}.
+\]
+令 $n\to\infty$，得 $\displaystyle\optFT[\operatorname{sgn}(x)]=-\frac j\pi
+\operatorname{pv}\frac1\xi$，其中 $\operatorname{pv}$ 表示柯西主值.
+\reviewitem{inverse-one} 设试验函数 $\varphi$ 的傅立叶变换为 $\widehat\varphi$. 由反演公式，
+\[
+ \big\langle\optFT^{-1}[1],\varphi\big\rangle
+ =\int_{-\infty}^\infty\widehat\varphi(-\xi)\odif\xi
+ =\varphi(0)=\langle\delta,\varphi\rangle.
+ \qquad\therefore\quad\optFT^{-1}[1]=\delta(x).
+\]
+\reviewitem{step-comb}
+\begin{enumerate}
+\item 由 $\operatorname{step}(x)=[1+\operatorname{sgn}(x)]/2$，得
+$\displaystyle\optFT[\operatorname{step}(x)]=\tfrac12\delta(\xi)-\frac{j}{2\pi}\operatorname{pv}\frac1\xi$.
+\item $\operatorname{comb}(x/a)=a\sum_n\delta(x-na)$ 的周期为 $a$，各阶傅立叶级数系数均为 $1$，故
+\[
+ \optFT\!\left[\operatorname{comb}\!\left(\frac xa\right)\right]
+ =\optFT\!\left[\sum_{n\in\mathbb Z}e^{j2\pi nx/a}\right]
+ =\sum_{n\in\mathbb Z}\delta\!\left(\xi-\frac na\right)
+ =a\operatorname{comb}(a\xi).
+\]
+\end{enumerate}
+% 手稿 08--10
+\reviewitem{convolution} 两矩形的非零区间为 $[-a/2,a/2]$ 和 $[x-a/2,x+a/2]$.
+卷积等于交叠长度 $\max(a-|x|,0)=a\Lambda(x/a)$.
+% 辨读存疑：手稿 09 在“当且仅当”之后留空，依柯西--施瓦茨不等式补解.
+\reviewitem{equality} 相关是 $f(u-x,v-y)$ 与 $g(u,v)$ 的内积. 由柯西--施瓦茨不等式，
+等号成立当且仅当两者线性相关. 若两者能量均非零，则存在复常数 $c$，使
+$g(u,v)=c f(u-x,v-y)$ 几乎处处成立. 任一函数能量为零时等号也成立.
+\reviewitem{autocorr} 矩形函数为实偶函数，翻转并取共轭后不变，故自相关与自卷积相等，
+均为 $a\Lambda(x/a)$.
+\reviewitem{crosscorr} 按 $\int f^*(u-x)g(u)\odif u$，求 $[x-2,x]$ 与 $[0,2]$ 的交叠长度.
+两区间等宽，在 $x=2$ 时完全重合，故结果为 $2\Lambda\bigl((x-2)/2\bigr)$.
+% 手稿 18
+\reviewitem{wave-one} 与 $Ae^{j2\pi(\xi x+\eta y+\zeta z)}$ 比较，得
+$(\xi,\eta,\zeta)=(2,-3,4)/(2\pi)$，相应波长 $\lambda=2\pi/\sqrt{29}$.
+\reviewitem{wave-two} 三个分量为 $(\xi,\eta,\zeta)=(1,2,3)/(2\pi\sqrt{14})$.
+沿传播方向的空间频率为 $\sqrt{\xi^2+\eta^2+\zeta^2}=1/(2\pi)$.
+\end{reviewlist}
+
+\reviewgroup{diffraction}{标量衍射理论}
+\begin{reviewlist}
+\reviewitem{square-distance} 设边长为 $s$. 孔的四个顶点离中心最远，$r_{\max}^2=2(s/2)^2$，故
+\[
+ \frac{\pi s^2}{2\lambda z}\leq\frac{\pi}{10}
+ \quad\Longrightarrow\quad z\geq\frac{5s^2}{\lambda}
+ =\frac{5(10^{-3}\,\mathrm m)^2}{5\times10^{-7}\,\mathrm m}=10\,\mathrm m.
+\]
+\reviewitem{screen} 屏前 $U_i=1$，故 $A_i=\delta(\xi,\eta)$. 屏后 $U_0=U_i t$，故
+$A_0=A_i*T=T$，其中 $T=\optFT[t]$. 孔径使每个入射平面波的角谱按 $T$ 展开.
+\reviewitem{opaque} 令 $R=d/2$，$r=\sqrt{x_0^2+y_0^2}$，$\rho=\sqrt{\xi^2+\eta^2}$.
+圆盘挡去圆孔所透过的光，故 $t=1-\optcirc(r/R)$. 半径为 $R$ 的圆孔的频谱为
+\[
+ B_R(\rho)=2\pi\int_0^R rJ_0(2\pi\rho r)\odif r
+ =\frac{R J_1(2\pi R\rho)}{\rho},\qquad B_R(0)=\pi R^2.
+\]
+透射场角谱为 $\delta(\xi,\eta)-B_R(\rho)$，原点的直透分量要保留.
+% 手稿 25
+\reviewitem{rectangle} 夫琅禾费衍射场等于孔径频谱乘以传播因子. 令
+\[
+ (\xi,\eta)=\left(\frac{x}{\lambda z},\frac{y}{\lambda z}\right),\qquad
+ C(x,y)=\frac{e^{jkz}}{j\lambda z}\exp\!\left[\frac{jk}{2z}(x^2+y^2)\right].
+\]
+两方向分别变换，得 $U=C(x,y)\,ab\,\optsinc(a\xi)\optsinc(b\eta)$.
+当 $b\to\infty$，$b\,\optsinc(b\eta)\to\delta(\eta)$，远场角谱沿 $x$ 方向展开，垂直于长缝.
+\reviewitem{circle} 取 $R=d/2$，将圆孔频谱 $B_R$ 乘以上题的 $C(x,y)$.
+令 $s=\pi d\sqrt{x^2+y^2}/(\lambda z)$，得
+\[
+ U=C(x,y)\frac{\pi d^2}{4}\frac{2J_1(s)}s,\qquad
+ I=|U|^2=\left(\frac{\pi d^2}{4\lambda z}\right)^2
+          \left[\frac{2J_1(s)}s\right]^2.
+\]
+在中心 $s=0$，按极限取 $2J_1(s)/s=1$.
+\end{reviewlist}
+
+% 手稿 26，原稿只录题目. 下列填空、证明和计算均按正文记号补解.
+\reviewgroup{quiz}{期中小测验}
+\noindent\textbf{填空}
+\begin{reviewlist}
+\reviewitem{cosine} $\boldsymbol{2\pi\delta(x)}$.
+令 $\omega=2\pi\xi$，$\odif\omega=2\pi\odif\xi$，再取
+$\int_{-\infty}^{\infty}e^{j2\pi\xi x}\odif\xi=\delta(x)$ 的实部.
+\reviewitem{exp} $\boldsymbol{\delta(\xi)}$.
+这是常数 $1$ 的傅立叶变换. 指数中已含 $2\pi$，没有额外系数.
+\reviewitem{sifting} $\boldsymbol{1}$. 由抽样性质，只需取 $e^{-j\xi x}$ 在 $x=0$ 处的值.
+\reviewitem{gauss} $\boldsymbol{1/2}$. 令 $t>0$，
+$J(t)=\int_{-\infty}^{\infty} e^{-\pi tx^2}\odif x=t^{-1/2}$.
+对 $t$ 求导，原积分等于 $-J'(1)=1/2$.
+\reviewitem{sinc} $\boldsymbol{2/3}$. 由 $\optFT[\optsinc^2(x)]=\optrect*\optrect=\Lambda$ 和帕塞瓦尔定理，
+\[
+ \int_{-\infty}^\infty\optsinc^4(x)\odif x=
+ \int_{-\infty}^\infty|\Lambda(\xi)|^2\odif\xi=2\int_0^1(1-\xi)^2\odif\xi=\frac23.
+\]
+\reviewitem{scaling} $\boldsymbol{1/2}$. 由 $\delta(2x)=\delta(x)/2$ 和 $\optFT[\delta(x)]=1$ 即得.
+\end{reviewlist}
+
+\Needspace{5\baselineskip}
+\noindent\textbf{证明}
+\begin{reviewlist}
+\reviewitem{proof-conj} 令 $u=-x$，交换积分上下限后，
+\[
+ \optFT[f^*(-x)]=\int_{-\infty}^\infty f^*(u)e^{j2\pi\xi u}\odif u
+ =\left[\int_{-\infty}^\infty f(u)e^{-j2\pi\xi u}\odif u\right]^*=F^*(\xi).
+\]
+\reviewitem{proof-delta} 对任意快速下降的光滑试验函数 $\varphi$，由广义傅立叶变换的定义，
+\[
+ \langle\optFT[1],\varphi\rangle=\langle 1,\widehat\varphi\rangle
+ =\int_{-\infty}^\infty\widehat\varphi(x)\odif x
+ =\varphi(0)=\langle\delta,\varphi\rangle.
+\]
+倒数第二步用反演公式并取 $\xi=0$，所以 $\optFT[1]=\delta(\xi)$.
+\reviewitem{proof-shift} 依卷积定义展开，再令 $u=\alpha-x_0,\ v=\beta-y_0$，积分域不变，
+\[
+ \begin{aligned}
+ &f(x-x_0,y-y_0)*h(x,y)\\
+ &\quad=\optint f(\alpha-x_0,\beta-y_0)h(x-\alpha,y-\beta)\odif\alpha\odif\beta\\
+ &\quad=\optint f(u,v)h((x-x_0)-u,(y-y_0)-v)\odif u\odif v\\
+ &\quad=g(x-x_0,y-y_0).
+ \end{aligned}
+\]
+\end{reviewlist}
+
+\Needspace{7\baselineskip}
+\noindent\textbf{计算}
+\begin{reviewlist}
+\reviewitem{square-width} 设方孔边长为 $s$，顶点到中心的距离为 $s/\sqrt2$. 由最大二次相位判据，
+\[
+ \frac{\pi}{\lambda z}\left(\frac{s}{\sqrt2}\right)^2\leq\frac{\pi}{10}
+ \quad\Longrightarrow\quad
+ s_{\max}=\sqrt{\frac{\lambda z}{5}}
+ =\sqrt{\frac{500\times10^{-9}\times40}{5}}\,\mathrm m
+ =\resultbox{2\,\mathrm{mm}}.
+\]
+\reviewitem{trapezoid} 相关积分为
+$\displaystyle\int_{-\infty}^{\infty}\optrect(u-x+1)\optrect\!\left(\frac{u-1}{2}\right)\odif u$.
+求区间 $[x-\tfrac32,x-\tfrac12]$ 与 $[0,2]$ 的交叠长度. 两者宽度分别为 $1,2$，
+中心距为 $t=|x-2|$. 短区间完全落在长区间内时得到平顶.
+\par\noindent\begin{minipage}[c]{.48\linewidth}
+\[
+ f(x)=\begin{cases}
+ 1,&0\leq t\leq\tfrac12,\\
+ \tfrac32-t,&\tfrac12<t<\tfrac32,\\
+ 0,&t\geq\tfrac32.
+ \end{cases}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.50\linewidth}
+\centering\input{Figures/quiz-rectangle-correlation}
+\end{minipage}
+\reviewitem{annulus} 记 $r=\sqrt{x_0^2+y_0^2}$，$\rho=\sqrt{\xi^2+\eta^2}$.
+环形孔的透射场为 $\optcirc(r/a)-\optcirc(r/b)$. 利用圆孔的径向变换，
+\[
+ A(\rho)=2\pi\int_b^a rJ_0(2\pi\rho r)\odif r
+ =\begin{cases}
+ \dfrac{aJ_1(2\pi a\rho)-bJ_1(2\pi b\rho)}{\rho},&\rho>0,\\[4pt]
+ \pi(a^2-b^2),&\rho=0.
+ \end{cases}
+\]
+在零频处，变换核等于 $1$，角谱值恰为环形孔的面积.
+\end{reviewlist}
+
+% 手稿 30、32--33
+\reviewgroup{transfer}{光学成像系统的传递函数}
+\begin{reviewlist}
+\reviewitem{ctf-circle} 相干系统直接对出瞳函数作坐标缩放. 记 $\rho=\sqrt{\xi^2+\eta^2}$，则
+\[
+ H(\xi,\eta)=P(-\lambda d_i\xi,-\lambda d_i\eta)
+ =\optcirc\!\left(\frac{2\lambda d_i\rho}{D}\right),\qquad
+ \rho_c=\frac{D}{2\lambda d_i}.
+\]
+\reviewitem{ctf-square} 频域通带是以原点为中心、边长为 $a/(\lambda d_i)$ 的正方形，故
+\[
+ H(\xi,\eta)=\optrect\!\left(\frac{\lambda d_i\xi}{a}\right)
+ \optrect\!\left(\frac{\lambda d_i\eta}{a}\right),\quad
+ \rho_{c,\text{轴}}=\frac{a}{2\lambda d_i},\quad
+ \rho_{c,\text{对角}}=\frac{\sqrt2\,a}{2\lambda d_i}.
+\]
+\reviewitem{otf-square} 非相干系统取出瞳的归一化自相关. 两方孔相对平移
+$(\lambda d_i\xi,\lambda d_i\eta)$ 后，交叠矩形两边长为
+$\max(\ell-\lambda d_i|\xi|,0)$ 和 $\max(\ell-\lambda d_i|\eta|,0)$.
+将交叠面积除以 $\ell^2$，得
+\[
+ \mathcal H(\xi,\eta)=\Lambda\!\left(\frac{\lambda d_i\xi}{\ell}\right)
+ \Lambda\!\left(\frac{\lambda d_i\eta}{\ell}\right),\quad
+ \rho'_{c,\text{轴}}=\frac{\ell}{\lambda d_i},\quad
+ \rho'_{c,\text{对角}}=\frac{\sqrt2\,\ell}{\lambda d_i}.
+\]
+\reviewitem{otf-circle} 两圆心相距 $\lambda d_i\rho$. 令 $u=\lambda d_i\rho/D$.
+当 $0\leq u\leq1$ 时，两圆交叠部分由两块相同的弓形组成，每块是圆心角为
+$2\arccos u$ 的扇形减去相应的三角形. 将交叠面积除以 $\pi D^2/4$，得
+\[
+ \mathcal H(\rho)=\begin{cases}
+ \dfrac2\pi\bigl(\arccos u-u\sqrt{1-u^2}\bigr),&0\leq u\leq1,\\[3pt]
+ 0,&u>1,
+ \end{cases}
+ \qquad \rho'_c=\frac{D}{\lambda d_i}.
+\]
+同一出瞳沿同一方向的非相干截止频率是相干截止频率的两倍.
+\end{reviewlist}
+
+% 课件 06--12、17、19--24
+\Needspace{21\baselineskip}
+\reviewgroup{coherence}{空间相干性和时间相干性}
+\begin{reviewlist}
+\reviewitem{wide-source} 设双缝到屏的距离为 $D$. 光源上偏离中心 $s$ 的线光源产生的中央明纹位于
+$x_0=-Ds/l$. 各线光源互不相干，光强相加，错开的亮暗条纹使对比度下降.
+当宽度 $b$ 对应的条纹位移范围恰为一个周期时，上下两半光源的条纹逐对错开半个周期，
+\[
+ \frac{Db}{l}=\frac{D\lambda}{d}\quad\Longrightarrow\quad b_{\rm lim}=\frac{\lambda l}{d}.
+\]
+\reviewitem{rings} 光在镜臂上往返一次. 镜面移动 $|\Delta d|$，中心光程差改变 $2|\Delta d|$.
+每改变一个波长就数到一条，故 $N=2|\Delta d|/\lambda$，即 $|\Delta d|=N\lambda/2$.
+\Needspace{12\baselineskip}
+\reviewitem{coherence-length} 设两镜等效间距为 $h$，中心光程差为 $2h$，时间差为 $2h/c$.
+在有限波列模型中，当 $2h$ 达到波列长度 $L$ 时，同一波列的两部分不再重叠.
+不同波列间相位差随机，平均后条纹消失. 相干时间 $\Delta t=L/c$.
+\begin{center}
+\input{Figures/ch4-wave-trains}
+\end{center}
+\end{reviewlist}
+
+\reviewgroup{holography}{光学全息}
+\begin{reviewlist}
+% 手稿 23--24
+\reviewitem{conjugate}
+\begin{enumerate}
+\item 取 $A$ 为实振幅，$\bm k=k(\sin\theta,0,\cos\theta)$. 原波与共轭波分别为
+\[
+ U=Ae^{jk(x\sin\theta+z\cos\theta)},\qquad
+ U_c=U^*=Ae^{-jk(x\sin\theta+z\cos\theta)}.
+\]
+共轭使波矢从 $\bm k$ 变为 $-\bm k$，方向角由 $\theta$ 变为 $\theta+\pi$.
+\item 在 $z=0$ 面上，$U=Ae^{jkx\sin\theta}$，$U_c=Ae^{-jkx\sin\theta}$.
+后者也可写成 $Ae^{jkx\sin(-\theta)}$. 若限定波向 $+z$ 侧传播，等效方向为 $-\theta$.
+单凭这个平面上的相位不能确定 $k_z$ 的符号.
+\end{enumerate}
+% 手稿 31--33
+\reviewitem{fringes} 峰值强度面满足两束光的相位差为 $2m\pi$.
+\begin{enumerate}
+\item 两平面波的相位差为位置的线性函数，得到一组等间距平行平面.
+\item 到点源的距离与沿平面波传播方向的坐标之差为常数，得到一簇旋转抛物面.
+\item 两个发散波满足 $r_1-r_2=\text{常数}$，得到一簇旋转双曲面. 距离差为零时是中垂面.
+\item 一发散一会聚满足 $r_1+r_2=\text{常数}$，得到一簇旋转椭球面.
+\end{enumerate}
+% 手稿 34--36
+\reviewitem{grating-freq} 对称入射时，单束与法线夹角为 $\theta/2$. 取两束振幅均为 $1$，
+令 $q=kx\sin(\theta/2)$，则 $I=|e^{jq}+e^{-jq}|^2=2+2\cos(2q)$.
+比较 $2q$ 与 $2\pi f x$，得
+\[
+ f=\frac{2\sin(\theta/2)}{\lambda}
+ =\frac{2\sin22.5^\circ}{6.328\times10^{-4}\,\mathrm{mm}}
+ \simeq\resultbox{1209.5\,\mathrm{lp/mm}}.
+\]
+% 手稿 37，补画光路
+\Needspace{10\baselineskip}
+\reviewitem{grating-angle} 统一长度单位，$\lambda=5.32\times10^{-4}\,\mathrm{mm}$.
+\par\noindent\begin{minipage}[c]{.52\linewidth}
+由上题反求单束入射角，
+\[
+ \sin\frac{\theta}{2}=\frac{\lambda f}{2}=0.532.
+\]
+故两束光的夹角为 $\theta\simeq64.28^\circ$.
+激光经分束器 BS 分成两束，调节两面反射镜，使两束光在干板上重合，各与法线成 $32.14^\circ$.
+\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}
+\centering\input{Figures/ch5-grating-setup}
+\end{minipage}
+% 手稿 38--39，补出距离和相位差
+\Needspace{12\baselineskip}
+\reviewitem{sphere-pair} 以记录面为 $z=0$ 平面，两点源都在 $z<0$ 的一侧.
+\begin{center}
+\input{Figures/ch5-two-point-sources}
+\end{center}
+\begin{enumerate}
+\item 记录面上 $P(x,y,0)$ 到两源的距离为
+\[
+ r_A=\sqrt{150^2+x^2+(y+40)^2},\qquad
+ r_B=\sqrt{100^2+x^2+(y-30)^2}.
+\]
+取相同的初相位为零，球面波为 $U_A=C_Ae^{jkr_A}/r_A$、$U_B=C_Be^{jkr_B}/r_B$，
+其中 $C_A,C_B$ 是实振幅常数.
+\item 令 $a_A=C_A/r_A$，$a_B=C_B/r_B$，两波相干叠加，
+\[
+ I=|U_A+U_B|^2=a_A^2+a_B^2+2a_Aa_B\cos[k(r_A-r_B)].
+\]
+按课件的傍轴近似，振幅分母分别取 $150$、$100$，相位中的光程差保留到二次项，
+\[
+ r_A-r_B\simeq50+\frac{x^2+(y+40)^2}{300}-\frac{x^2+(y-30)^2}{200}
+ =\frac{305}{6}+\frac{17y}{30}-\frac{x^2+y^2}{600}.
+\]
+\end{enumerate}
+\end{reviewlist}
+
+% 第 6 章，液晶屏像素周期例题
+\reviewgroup{imaging}{阿贝成像与空间滤波}
+\begin{reviewlist}
+\reviewitem{pixel} 一级谱与零级谱的间距满足 $u\simeq\lambda f/a$，$v\simeq\lambda f/b$.
+两方向间距相等，故
+\[
+ a=b\simeq\frac{0.6328\,\mu\mathrm m\times300\,\mathrm{mm}}{10.5\,\mathrm{mm}}
+ \simeq\resultbox{18.1\,\mu\mathrm m}.
+\]
+\end{reviewlist}

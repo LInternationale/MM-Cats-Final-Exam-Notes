@@ -1,0 +1,37 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \foreach \x/\sign in {0/1,10/-1}{
+    \begin{scope}[shift={(\x,0)},xscale=\sign]
+      \draw[thick] (-.54,.54)--(.54,-.54);
+      \foreach \i in {-4,...,4} \draw (.12*\i,-.12*\i)--++(-.1,-.1);
+      \node at (0,1.48) {光栅};
+      \draw[thick] (2.5,0) ellipse (.13 and 1.02);
+      \node at (2.5,1.48) {透镜};
+    \end{scope}
+  }
+  \foreach \h/\col in {-.72/red!70!black,0/green!45!black,.72/blue!60!black}
+    \draw[thick,\col,->] (0,0)--(2.5,\h)--(7.5,\h)--(10,0);
+  \draw[thick,fill=white] (4.78,-1.02) rectangle (5.22,1.02);
+  \foreach \h in {-.92,-.41,.1,.61} \fill (4.78,\h) rectangle (5.22,\h+.21);
+  \node at (5,1.48) {掩模};
+  \draw[thick,->] (9.57,-3.46)--(0,0);
+  \draw[thick,->] (10,0)--(.43,-3.46);
+  \node at (8.32,-2.24) {输入脉冲};
+  \node at (1.71,-2.24) {输出脉冲};
+  \begin{scope}[shift={(8.3,-4.01)}]
+    \draw[->] (-1.45,0)--(1.45,0) node[right] {$t$};
+    \draw[domain=-1.29:1.29,samples=121,thick,variable=\t] plot (\t,{.74*exp(-32*\t*\t)});
+  \end{scope}
+  \begin{scope}[shift={(1.71,-4.01)}]
+    \draw[->] (-1.45,0)--(1.45,0) node[right] {$t$};
+    \draw[domain=-1.29:1.29,samples=151,thick,variable=\t]
+      plot (\t,{.42*exp(-72*(\t+.74)^2)+.57*exp(-64*\t*\t)+.42*exp(-72*(\t-.74)^2)});
+  \end{scope}
+\end{tikzpicture}
+\end{document}
