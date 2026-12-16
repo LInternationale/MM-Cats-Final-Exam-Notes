@@ -1,0 +1,18 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,curve/.style={very thick,teal!75!black},guide/.style={thin,black!50,densely dashed},highlight/.style={thick,orange!75!black}]
+  \draw[->] (0,0)--(11.45,0) node[right] {$t$};
+  \draw[->] (0,0)--(0,2.55) node[left] {$I$};
+  \draw[guide] (0,2) node[left,black] {$49 I_0$}--(9.58,2);
+  \foreach \x in {1.7,9.58} \draw[guide] (\x,2.48)--(\x,2);
+  \draw[<->] (1.7,2.39)--node[midway,fill=white,inner sep=2pt] {$T_0=2L'/c$} (9.58,2.39);
+  \draw[curve] plot[domain=0.03:11.2,samples=290] (\x,{2*((1+2*cos(360*(\x-1.7)/7.88)+2*cos(720*(\x-1.7)/7.88)+2*cos(1080*(\x-1.7)/7.88))/7)^2});
+  \foreach \i in {1,...,6}
+     \fill[orange!75!black] ({1.7+\i*7.88/7},0) circle (1.25pt);
+  \node[below] at (5.65,-.08) {七个等幅纵模锁定，同一周期内有六个零点、五个次峰};
+\end{tikzpicture}
+\end{document}

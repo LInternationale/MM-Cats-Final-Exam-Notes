@@ -1,0 +1,28 @@
+% !TeX program = xelatex
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round]
+\foreach \s/\t in {0/00,3.4/21,6.8/00,10.2/21}{
+ \begin{scope}[xshift=\s cm]
+  \ifdim\s pt<6pt
+    \draw[accent,thick,fill=accent!8] (-1,-1) rectangle (1,1);
+    \ifnum\t>0
+      \draw (-.33,-1)--(-.33,1) (.33,-1)--(.33,1) (-1,0)--(1,0);
+    \fi
+    \node[below] at (0,-1.08){方形 $\mathrm{TEM}_{\t}$};
+  \else
+    \draw[accent,thick,fill=accent!8] (0,0) circle(1);
+    \ifnum\t>0
+      \draw (0,0) circle(.57) (0,-1)--(0,1) (-1,0)--(1,0);
+    \fi
+    \node[below] at (0,-1.08){圆形 $\mathrm{TEM}_{\t}$};
+  \fi
+ \end{scope}
+}
+\node[above] at (5.1,1.08){节线示意（黑线为暗线）};
+\end{tikzpicture}
+\end{document}

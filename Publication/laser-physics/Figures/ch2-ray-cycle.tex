@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round]
+\draw[dashed] (-.24,0)--(4.64,0);
+\draw[thick] (.19,.96) to[bend right=21] (.19,-.96)
+ (4.21,.96) to[bend left=21] (4.21,-.96);
+\draw[accent,thick] (.081,.61)--(4.38,.25)--(.022,-.35);
+\draw[accent,thick,->] (.081,.61)--(2.35,.42);
+\draw[accent,thick,->] (4.38,.25)--(2.04,-.07);
+\node[above] at (.19,.97){$R_1$};
+\node[above] at (4.21,.97){$R_2$};
+\draw[<->] (0,-1.12)--node[below]{$L$}(4.4,-1.12);
+\draw[->] (4.98,0)--(5.94,0);
+\node[above] at (5.46,.03){展开};
+\begin{scope}[xshift=6.6cm]
+\draw[dashed] (-.23,0)--(6.0,0);
+\foreach \x/\n in {0/1,2.88/2,5.76/1}{
+ \draw[thick,<->] (\x,-.96)--(\x,.96)node[above]{$R_\n/2$};
+}
+\draw[accent,thick] (0,.61)--(2.88,.25)--(5.76,-.35);
+\draw[accent,thick,->] (0,.61)--(1.44,.43);
+\draw[accent,thick,->] (2.88,.25)--(4.32,-.05);
+\draw[<->] (0,-1.12)--node[below]{$L$}(2.88,-1.12);
+\draw[<->] (2.88,-1.12)--node[below]{$L$}(5.76,-1.12);
+\end{scope}
+\end{tikzpicture}
+\end{document}

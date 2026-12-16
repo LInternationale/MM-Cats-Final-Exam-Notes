@@ -1,0 +1,506 @@
+% !TeX root = ../main.tex
+\reviewchapter{习题集}{q}{ans}{答案}
+\noindent 点击蓝色题号可往返题目和答案.
+未特别说明时，取 $c=3.00\times10^8\,\mathrm{m/s}$，$h=6.626\times10^{-34}\,\mathrm{J\,s}$，
+$k_{\mathrm B}=1.38\times10^{-23}\,\mathrm{J/K}$. 反射率和透过率均指光强比.
+
+\reviewgroup{mid}{期中小测}
+\input{Chapters/quiz-mid}
+
+\reviewgroup{test}{第三、四章小测}
+\input{Chapters/quiz-34}
+
+\reviewgroup{ch1}{激光的基本原理}
+\quiztype{模式计数与相干性}
+\begin{reviewlist}
+% 课件 1.1 第 27 页
+\reviewitem{ch1-cavity} 真空腔体积为 $1\,\mathrm{cm^3}$，中心波长 $60\,\mathrm{nm}$，谱线宽度 $10\,\mathrm{nm}$.
+估计该频带内的模式数，计入两种偏振.
+% 课件 1.2 第 17 页与 1.3 第 2 页的数值比较
+\reviewitem{ch1-balance} 在 $1500\,\mathrm K$ 的热平衡空腔内，波长 $500\,\mathrm{nm}$ 处受激辐射和自发辐射的强度比是多少？
+\reviewitem{ch1-thermal} 求 $300\,\mathrm K$ 热辐射在波长 $30\,\mathrm{cm}$、$60\,\mu\mathrm m$、$0.6\,\mu\mathrm m$
+处的光子简并度. 波长 $1\,\mu\mathrm m$ 处要达到 $\bar n=1$，温度应为多少？
+% 课件 1.4--1.5 第 15 页，按常用红光线明示波长
+\reviewitem{ch1-length} 稳频 He--Ne 激光器的中心波长取 $632.8\,\mathrm{nm}$，谱宽为
+$10^{-9}\,\mathrm{nm}$. 按倒数带宽约定估算相干长度.
+\end{reviewlist}
+\quiztype{受激辐射与光放大}
+\begin{reviewlist}
+% 课件 1.4--1.5 第 19 页
+\reviewitem{ch1-thermal-stim} 热平衡下，两种受激跃迁过程哪个为主？为什么？
+\reviewitem{ch1-dominance} 说明每个模式中的平均光子数大于 1 时，辐射光中受激辐射占优势.
+\reviewitem{ch1-pop} 什么是集居数反转？若上下能级简并度不同，条件如何写？
+\reviewitem{ch1-sat} 什么是增益饱和效应？对于均匀加宽的单频稳态放大，饱和光强如何定义？
+\reviewitem{ch1-photon} 什么是光子简并度？有哪几种相同的含义？它与激光源的相干性有什么联系？
+% 课件 1.4--1.5 第 20 页
+\reviewitem{ch1-single} 从爱因斯坦关系说明，分配到一个模式中的自发辐射跃迁几率，等于该模式中的一个光子引起的受激辐射跃迁几率. 取带内各模耦合相同的近似.
+\reviewitem{ch1-width} 一光子波长为 $5\times10^{-1}\,\mu\mathrm m$，单色性
+$\Delta\lambda/\lambda=10^{-7}$. 按课件的相格估算法，求沿传播方向的位置不确定量 $\Delta x$.
+\reviewitem{ch1-uv} 某远紫外跃迁的真空波长为 $100\,\mathrm{nm}$，自发跃迁几率 $A_{10}=10^6\,\mathrm{s^{-1}}$.
+\begin{enumerate}
+\item 求受激辐射爱因斯坦系数 $B_{10}$.
+\item 要使受激辐射跃迁几率「比自发跃迁几率大 3 倍」，腔内单色能量密度 $\rho_\nu$ 应满足什么条件？
+\end{enumerate}
+\end{reviewlist}
+
+\reviewgroup{ch2}{开放式光腔}
+\noindent 除另有说明，腔内为空气，忽略色散和镜面附加相移. 发散角取 $1/e^2$ 强度边界的全角.
+\quiztype{光腔损耗与稳定性}
+\begin{reviewlist}
+% 课件 2.1 第 16、19–20、22–25 页
+\reviewitem{ch2-loss} 两镜反射率为 $r_1,r_2$，其余损耗忽略. 求平均单程指数损耗因子.
+若镜片无吸收、散射且透射率 $t_1,t_2\ll1$，结果如何简化？
+\reviewitem{ch2-lifetime} 无源腔光子数密度 $N=N_0e^{-t/\tau_R}$，证明 $\tau_R$ 即光子平均寿命.
+\reviewitem{ch2-he-ne} 氦氖激光器的腔长 $1\,\mathrm m$，波长 $632.8\,\mathrm{nm}$，
+两镜反射率为 $1$ 和 $0.98$. 只计镜面损耗，求 $\delta,\tau_R,Q$ 和无源腔谐振线宽 $\Delta\nu_c$.
+\reviewitem{ch2-tilt} 长 $L$、直径 $D$ 的平面腔一镜倾斜小角 $\beta$.
+按每次往返走离量依次为 $2\beta L,6\beta L,10\beta L,\ldots$，累计走离 $D$ 即逸出的模型，
+估计往返次数、光子寿命和平均单程损耗因子.
+\reviewitem{ch2-diffraction} 圆形镜半径 $a$，腔长 $L$，波长 $\lambda$.
+假定能量均匀分布于衍射中央亮斑内，第一暗环半角约 $0.61\lambda/a$.
+用边缘展宽估计小损耗时单程衍射损耗与菲涅耳数 $N$ 的关系.
+% 课件 2.2 第 5、7、12、20、21、23 页
+\reviewitem{ch2-prop} 光线先在均匀介质中传播 $d$，再通过焦距 $F$ 的薄透镜.
+求传输矩阵和出射光线的高度、倾角. 入射光线坐标为 $(r_0,\theta_0)$.
+\reviewitem{ch2-reverse} 在同一参考面，互易光腔正向往返矩阵 $T=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$，
+$\det T=1$. 反向也以传播方向为正轴，保持横向坐标正向不变，求反向往返矩阵.
+\reviewitem{ch2-slab} 将厚 $d$、折射率 $\eta_2$ 的平行平板放在折射率 $\eta_1$ 的介质中，板面垂直于轴.
+推导两端面外侧之间的传输矩阵，并求此板等效于多长的外部介质.
+\reviewitem{ch2-stability} 两镜曲率半径大小分别为 $2\,\mathrm m$（凸镜）和 $3\,\mathrm m$（凹镜），腔长 $1\,\mathrm m$.
+判断空腔及插入厚 $0.5\,\mathrm m$、折射率 $2$ 的平行平板后腔的稳定性. 板面垂直于轴.
+\reviewitem{ch2-symmetric} 制作腔长为 $L$ 的对称稳定腔，镜面曲率半径 $R$ 的取值范围如何？
+\Needspace{10\baselineskip}
+\reviewitem{ch2-paths} 左图为对称双凹腔，正薄透镜在腔中心. 右图为三块平面镜构成的环形腔.
+分别画出一个周期的展开光路，写出往返矩阵. 左图能否直接用 $0<(1-L/R)^2<1$ 判稳？
+\par\nobreak\centerline{\input{Figures/ch2-paths}}
+\end{reviewlist}
+
+% 课件 2.3、2.4 第 21–25 页
+\quiztype{自再现模与迭代法\quad 判断}
+\begin{reviewlist}
+\reviewitem{ch2-j1} 开腔的衍射损耗是非选择性损耗，只会使场同比例衰减，不改变横向分布.（\quad）
+\reviewitem{ch2-j2} 自再现模往返一次后，场分布形状不变，只有整体振幅衰减和相位滞后.（\quad）
+\reviewitem{ch2-j3} 有限镜面的平行平面腔可以直接得到严格解析形式的自再现模解.（\quad）
+\reviewitem{ch2-j4} 复本征值 $\gamma$ 的相位反映几何传播和衍射附加相移.（\quad）
+\reviewitem{ch2-j5} 激光良好的空间相干性与开腔内多次衍射、自再现筛选过程有关.（\quad）
+\end{reviewlist}
+\quiztype{填空}
+\begin{reviewlist}
+\reviewitem{ch2-b1} 在自再现模积分方程 $u=\gamma\mathcal Ku$ 中，\blank[6em] 给出镜面上光场的振幅和相位分布，
+即横模. 课件把复常数 $\gamma$ 称为\blank[6em].
+\reviewitem{ch2-b2} 自再现模谐振时，光往返一次的总相移为\blank[7em].
+\reviewitem{ch2-b3} 孔阑传输线中孔径外的光被吸收屏吸收，对应开腔的\blank 损耗.
+\reviewitem{ch2-b4} 方形镜对称共焦腔的严格解为长椭球函数，低阶近似为\blank[7em] 函数.
+圆形镜共焦腔低阶近似为\blank[8em] 函数.
+\end{reviewlist}
+\quiztype{单项选择}
+\begin{reviewlist}
+\reviewitem{ch2-c1} 下列哪项不属于迭代法求解自再现模的特点？（\quad）
+\twochoices{可验证开腔自再现模存在}{适用于各种结构的光腔}{计算量小，可直接给出简单解析式}{模拟多次往返衍射过程}
+\reviewitem{ch2-c2} 自再现模的往返总相移包含哪些部分？（\quad）
+\twochoices{仅几何传播相移}{仅衍射附加相移}{几何相移和衍射附加相移}{两种相移都不含}
+\reviewitem{ch2-c3} 在本课衍射模型下，哪种光腔可求出自再现模的严格解析解？（\quad）
+\fourchoices{平行平面腔}{对称共焦腔}{一般非对称球面腔}{任意稳定腔}
+\reviewitem{ch2-c4} 非选择性损耗有什么特点？（\quad）
+\twochoices{改变镜面上光场的横向分布}{各点同比例衰减，分布形状不变}{就是衍射损耗}{只发生在镜面边缘}
+\end{reviewlist}
+
+% 课件 2.5、2.7 第 34–35 页，2.6 第 16 页
+\quiztype{共焦腔的自再现模与行波场\quad 选择}
+\begin{reviewlist}
+\reviewitem{ch2-m1} 在大孔径近似下，方形共焦腔基模镜面光斑尺寸取决于什么？（\quad）
+\twochoices{反射镜边长 $2a$}{反射镜曲率半径与波长}{腔长 $L$ 和波长}{菲涅耳数 $N$ 和镜面尺寸}
+\reviewitem{ch2-m2} 同一菲涅耳数 $N$ 下，横模阶次 $m,n$ 越大，衍射损耗如何变化？（\quad）
+\fourchoices{越小}{越大}{不变}{无法确定}
+\reviewitem{ch2-m3} 关于对称共焦腔反射镜面，正确的是哪项？（\quad）
+\twochoices{镜面是等相位面}{镜面是等振幅面}{镜面是波前的一部分且相位线性变化}{镜面不是等相位面}
+\reviewitem{ch2-m4} 圆形镜 $\mathrm{TEM}_{mn}$ 模中，$n$ 代表什么？（\quad）
+\fourchoices{$x$ 方向暗区数}{$y$ 方向暗区数}{暗直径数}{暗环数}
+\reviewitem{ch2-m5} 按课件的选项，关于模简并哪一项最接近其物理含义？（\quad）
+\twochoices{简并模损耗相同}{简并模频率相同但损耗不同}{只有方形腔才有简并}{简并模偏振相同}
+\reviewitem{ch2-m6} 对称共焦腔长 $L$，其焦距 $f$ 为多少？（\quad）
+\fourchoices{$L$}{$L/2$}{$2L$}{$\sqrt2\,L$}
+\reviewitem{ch2-m7} 对称共焦腔中基模高斯光束的束腰在哪里？（\quad）
+\fourchoices{反射镜面处}{腔中心}{离镜面 $f$ 处}{无穷远处}
+\reviewitem{ch2-m8} 共焦腔基模在哪些位置的等相位面为平面（含极限情形）？（\quad）
+\fourchoices{镜面上}{束腰处和无穷远处}{离镜面 $f$ 处}{共焦点处}
+\end{reviewlist}
+
+% 课件 2.6 第 17 页
+\quiztype{判断}
+\begin{reviewlist}
+\reviewitem{ch2-w1} 在大孔径低阶近似下，共焦腔自再现模形成的行波场就是高斯光束.（\quad）
+\reviewitem{ch2-w2} 高阶横模模体积比基模大，因此输出功率更高.（\quad）
+\reviewitem{ch2-w3} 相同腔长和波长下，圆形镜共焦腔和方形镜共焦腔的基模光斑尺寸不同.（\quad）
+\reviewitem{ch2-w4} 波长相同，基模高斯光束的束腰越小，远场发散角越大.（\quad）
+\reviewitem{ch2-w5} 模体积越大，能够提取的激活介质能量越多.（\quad）
+\reviewitem{ch2-w6} 共焦腔的两个反射镜面正好与基模高斯光束的两个等相位面重合.（\quad）
+\reviewitem{ch2-w7} 基模高斯光束的波面都是球面，且曲率中心固定在光轴上某一点.（\quad）
+\end{reviewlist}
+
+\quiztype{共焦腔与一般稳定球面腔\quad 简答、证明与计算}
+\begin{reviewlist}
+% 课件 2.5、2.7 第 18、26、36–38 页；2.6 第 12 页
+\reviewitem{ch2-co2} 二氧化碳激光器采用对称共焦腔，$L=1\,\mathrm m$，$\lambda=10.6\,\mathrm{\mu m}$.
+求基模镜面光斑半径和远场发散角.
+\reviewitem{ch2-hene} 氦氖激光器采用对称共焦腔，$L=30\,\mathrm{cm}$，$\lambda=632.8\,\mathrm{nm}$.
+求基模镜面光斑半径和远场发散角.
+\reviewitem{ch2-fsr} 方形、圆形镜共焦腔的腔长均为 $L$，均匀介质折射率 $\eta$.
+各将纵模序数 $q$ 或横模下标 $m,n$ 中的一个加 $1$，求频率的变化，并说明简并条件.
+\reviewitem{ch2-highest} 氦氖方形镜共焦腔的 $L=30\,\mathrm{cm}$，镜面边长 $2a=0.2\,\mathrm{cm}$，
+$\lambda=632.8\,\mathrm{nm}$. 按光斑半径小于镜面半边长估算最高横模阶次 $m$ 或 $n$.
+\reviewitem{ch2-select} 为什么同一 $N$ 下横模阶次越高，衍射损耗越大？如何据此选横模？
+\reviewitem{ch2-nodes} 比较方形和圆形镜共焦腔的本征函数和节线分布.
+% 课件 2.6 第 5、10–11 页
+\reviewitem{ch2-vol} 波长 $10.6\,\mathrm{\mu m}$ 的对称共焦腔长 $1\,\mathrm m$，圆柱形工作区直径 $20\,\mathrm{mm}$.
+按课件的腰斑截面积估算法，求基模模体积和它所占的体积分数.
+\reviewitem{ch2-curvature} 证明对称共焦腔的两镜面是基模曲率半径绝对值最小的等相位面，并概括行波场自中心向两侧的变化.
+% 课件 2.8 第 18–21、30–32 页
+\reviewitem{ch2-equivalent} 在高斯光束的两个不同等相位面上放置与之吻合的球面镜，证明所得腔的傍轴光线有界.
+反之，说明严格稳定的双凹腔如何唯一确定等价共焦腔.
+\reviewitem{ch2-symm-spot} 对称双凹腔的腔长为 $L$，反射镜曲率半径 $R=2.5L$，波长 $\lambda$.
+不用一般腔的 $f^2$ 通式求基模镜面光斑半径.
+\reviewitem{ch2-plano} 二氧化碳激光器波长 $10.6\,\mathrm{\mu m}$，采用平凹腔，$R=2\,\mathrm m$，$L=1\,\mathrm m$.
+求束腰位置、腰斑半径、共焦参数 $f$ 和发散角 $\theta_0$.
+\reviewitem{ch2-asym} 球面腔的 $R_1=1\,\mathrm m$，$R_2=2\,\mathrm m$，$L=50\,\mathrm{cm}$，
+$\lambda=10.6\,\mathrm{\mu m}$，镜二在右，出射不引入额外聚焦.
+\begin{enumerate}
+\item 证明腔稳定.
+\item 求基模的腰斑半径.
+\item 求两镜面的基模光斑半径.
+\item 求镜二右侧 $1\,\mathrm m$ 处的光斑半径和波面曲率半径.\reviewfinish
+\end{enumerate}
+\end{reviewlist}
+
+\quiztype{高斯光束的传输与自再现}
+\begin{reviewlist}
+% 课件 2.9 第 17 页
+\reviewitem{ch2-two-waists} 方形镜稳定腔由两平面镜和一薄透镜组成，已知图中距离 $d_1,d_2$
+及透镜两侧高斯束的共焦参数 $f_1,f_2$. 求同一纵模序数下 $\mathrm{TEM}_{mnq}$ 与 $\mathrm{TEM}_{00q}$ 的频率差.
+\par\nobreak\centerline{\input{Figures/ch2-two-waists}}
+% 课件 2.10 第 25–34、36 页
+\reviewitem{ch2-lens} 波长 $\lambda$、腰斑半径 $w_0$ 的基模高斯光束，束腰在焦距 $F>0$ 的薄透镜前 $\ell$ 处.
+求（1）镜后像腰位置 $\ell'$ 和半径 $w'_0$，（2）后焦平面光斑半径，（3）$\ell=F$ 及 $\ell<F$ 时像腰的位置特点.
+\reviewitem{ch2-div} 基模高斯光束从空气正入射到长 $\ell_2$、折射率 $n_1$ 的平行平板，前表面距入射束腰 $\ell_1$.
+出射回空气后，远场发散角是否变化？忽略多重反射.
+% 课件 2.12 第 38–45 页
+\reviewitem{ch2-match} 共焦参数为 $f$ 的高斯光束，束腰在薄透镜前 $\ell>0$ 处.
+求使像腰与物腰大小相等、相对透镜对称的焦距 $F$. 若换成球面反射镜，镜面应满足什么条件？
+\reviewitem{ch2-fixed} 给定往返矩阵 $\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$，$AD-BC=1$.
+从 $q$ 参数自再现条件推导严格稳定腔参考面上的基模光斑半径、波面曲率，并解释与几何稳定判据的联系. 波长为 $\lambda$.
+\reviewitem{ch2-anyq} 用复参数 $q$ 证明，理想对称共焦腔内任意傍轴高斯光束的 $q$ 往返一次即可再现.
+% 课件 2.12 第 46 页
+\Needspace{12\baselineskip}
+\reviewitem{ch2-nd} 钕玻璃激光器的真空波长为 $1.06\,\mathrm{\mu m}$，全反射凹镜的 $R=1\,\mathrm m$.
+距镜 $a=0.44\,\mathrm m$ 处放置长 $b=0.1\,\mathrm m$、折射率 $1.7$ 的钕玻璃棒，
+棒两端面均垂直于轴，右端镀半反射膜作为输出端. 忽略热透镜效应.
+\begin{enumerate}
+\item 判别腔的稳定性.
+\item 求输出端的基模光斑半径.
+\item 若输出端位于焦距 $F=0.1\,\mathrm m$ 的薄透镜前焦平面，求聚焦后的腰斑半径和位置.
+\end{enumerate}
+\par\nobreak\centerline{\input{Figures/ch2-nd-glass}}
+\end{reviewlist}
+
+\reviewgroup{ch3}{场和物质的共振相互作用}
+\quiztype{填空}
+\begin{reviewlist}
+% 课件 3.2 第 41 页
+\reviewitem{ch3-normalize} 线型函数 $\tilde g(\nu,\nu_0)$ 描述自发辐射功率的频率分布，积分为 $1$ 是其\blank 条件. 通常以\blank 表示谱线宽度.
+\reviewitem{ch3-types} 均匀加宽的三种类型为\blank、\blank 和晶格振动加宽.
+\reviewitem{ch3-finite} 自然加宽来自激发态原子具有\blank，可用\blank[8em]关系解释能级展宽.
+\reviewitem{ch3-shapes} 自然加宽、碰撞加宽都呈\blank 型，多普勒加宽呈\blank 型.
+\reviewitem{ch3-crystal} 固体中，均匀加宽主要来自\blank[7em]，非均匀加宽来自\blank[7em].
+% 课件 3.3 第 24 页
+\reviewitem{ch3-variables} 激光器速率方程描述腔内\blank 与各能级上\blank 的时间演化.
+\reviewitem{ch3-single} 一个模式内一个光子引起的受激辐射几率等于分配到同一模式的\blank[7em].
+\reviewitem{ch3-empty} 四能级系统的 $S_{10}$ 是下能级\blank 速率，应尽可能\blank（大或小）.
+\reviewitem{ch3-rectangle} 多模方程用等效矩形代替谱线，\blank 不变，高度取\blank 处的值.
+% 课件 3.4 第 16--17、23 页. 第 23 页第 5 小题与第 17 页课堂练习 3 同题.
+\reviewitem{ch3-wing} 均匀加宽介质中，强光频率 $\nu_1=\nu_0-\Delta\nu_H/2$、光强 $I_{\nu_1}=I_s$，其中 $I_s$ 为中心饱和光强. 在此固定强光作用下，弱光增益曲线整体降为原来的\blank 倍.
+\reviewitem{ch3-sqrt-two} 均匀加宽介质小信号增益线宽为 $\delta\nu$，固定入射光强 $I=I_s$ 扫频时，大信号增益线宽为\blank，即小信号线宽的\blank 倍.
+\reviewitem{ch3-gain-shape} 均匀加宽介质小信号增益曲线的形状由\blank[8em]决定.
+\reviewitem{ch3-gain-width} 均匀加宽介质的小信号增益线宽等于\blank[9em].
+\reviewitem{ch3-sat} 增益饱和是指增益系数随\blank 增大而\blank 的现象.
+\reviewitem{ch3-intensity} 判断增益介质是否饱和的重要参量是\blank. 入射光强等于它时，受激辐射与其他弛豫过程引起的上能级衰减率相当.
+% 课件 3.5 第 2、17 页
+\reviewitem{ch3-gaussian} 多普勒加宽占主导时，小信号增益曲线呈\blank 型，宽度等于\blank.
+\reviewitem{ch3-relative} 多普勒加宽占主导，饱和后的单组线宽仍远小于总线宽时，同一强度的入射光自身的相对饱和程度与频率\blank（有关或无关）.
+\reviewitem{ch3-hole} 非均匀加宽介质中，强光在反转集居数的频率分布上打出一个孔，称为\blank 效应.
+\reviewitem{ch3-holes} 非均匀加宽时，孔宽主要由\blank 线宽决定. 多普勒加宽驻波腔中，一个偏离中心的振荡模通常在增益曲线上烧出\blank 个孔.
+\reviewitem{ch3-probe} 非均匀加宽行波放大器中，远离强光频率的弱光增益近似\blank 小信号增益，孔内弱光增益\blank 小信号增益（填「等于」或「小于」）.
+\end{reviewlist}
+
+\quiztype{单项选择}
+\begin{reviewlist}
+% 课件 3.2 第 38--40 页
+\reviewitem{ch3-not-h} 下列哪项不属于均匀加宽（\quad ）？
+\fourchoices{自然加宽}{碰撞加宽}{多普勒加宽}{晶格振动加宽}
+\reviewitem{ch3-homogeneous} 关于均匀加宽，正确的是（\quad ）.
+\twochoices{各原子只贡献某一小段谱线}{各原子等同，贡献整条谱线}{多普勒加宽是典型的均匀加宽}{均匀加宽对应高斯线型}
+\reviewitem{ch3-gas} 气压不极低时，气体激光器的均匀加宽主要来自（\quad ）.
+\fourchoices{自然加宽}{碰撞加宽}{晶格振动加宽}{晶格缺陷加宽}
+\reviewitem{ch3-doppler} 关于多普勒加宽，正确的是（\quad ）.
+\twochoices{使每个原子自身的谱线变宽}{使各原子谱线中心移动，自身线宽不变}{在固体激光介质中十分显著}{温度越低，加宽越显著}
+\reviewitem{ch3-peak} 关于归一化线型的半高全宽与峰值，正确的是（\quad ）.
+\twochoices{洛伦兹型越宽，峰值越大}{高斯型越宽，峰值越大}{同宽时高斯型峰值高于洛伦兹型}{同宽时两种线型峰值相等}
+\reviewitem{ch3-pressure} 气体激光器中，气压从低压升至中等气压，总线型通常如何变化（\quad ）？
+\twochoices{始终为纯高斯型}{从洛伦兹型趋向高斯型}{从高斯型逐渐趋向洛伦兹型}{与气压无关}
+\reviewitem{ch3-temperature} 同一气体的温度从 $T$ 升至 $4T$，多普勒线宽变为原来的（\quad ）.
+\fourchoices{$4$ 倍}{$2$ 倍}{$\sqrt2$ 倍}{不变}
+% 课件 3.3 第 25--26 页
+\reviewitem{ch3-resonant} 同一光强下，关于谱线加宽后的受激跃迁，正确的是（\quad ）.
+\twochoices{只有 $\nu=\nu_0$ 才有受激辐射}{$\nu_0$ 附近均可受激跃迁，中心几率最大}{偏离中心时受激跃迁几率增大}{谱线加宽改变总自发辐射几率 $A_{21}$}
+\reviewitem{ch3-ruby-model} 按课件中的典型模型，下列哪种激光器属于三能级系统（\quad ）？
+\fourchoices{Nd:YAG}{He--Ne}{红宝石}{掺铒光纤}
+\reviewitem{ch3-easier} 四能级系统较易实现粒子数反转的主要原因是（\quad ）.
+\twochoices{抽运功率更大}{下能级高于基态，热平衡时几乎空置}{上能级寿命更长}{所有无辐射跃迁速率都大}
+\reviewitem{ch3-narrow} 关于准单色光与原子相互作用，错误的是（\quad ）.
+\twochoices{激光可视为准单色光}{场带宽远小于原子谱宽}{受激跃迁几率与线型函数有关}{准单色场就是连续谱黑体辐射场}
+% 课件 3.4 第 25--26 页
+\reviewitem{ch3-lorentz} 均匀加宽工作物质的小信号增益曲线呈（\quad ）.
+\fourchoices{高斯型}{洛伦兹型}{抛物线型}{指数型}
+\reviewitem{ch3-pump} 四能级小信号模型中，其他条件不变，增大 $W_{03}$，$\Delta n^0$ 将（\quad ）.
+\fourchoices{增大}{减小}{不变}{先增后减}
+\reviewitem{ch3-role} 下列哪一项不属于饱和光强的作用（\quad ）？
+\twochoices{判断介质是否饱和}{影响稳态腔内光强}{参与决定激光输出功率}{直接改变泵浦激发几率}
+\reviewitem{ch3-quarter} 均匀加宽介质，入射光强 $I=3I_s$，中心频率处的大信号增益系数为（\quad ）.
+\fourchoices{$g^0(\nu_0)/2$}{$g^0(\nu_0)/4$}{$g^0(\nu_0)$}{$g^0(\nu_0)/3$}
+\reviewitem{ch3-off} 强光在均匀加宽谱线内偏离中心入射，正确的是（\quad ）.
+\twochoices{完全不饱和}{仍有饱和，但弱于同强度中心入射}{比中心入射饱和更强}{反转集居数完全不下降}
+% 课件 3.5 第 18 页
+\reviewitem{ch3-select} 非均匀加宽中，强光主要消耗哪部分粒子（\quad ）？
+\twochoices{全部反转粒子}{表观中心频率接近强光的粒子}{所有速度的粒子}{全部高能级粒子}
+\reviewitem{ch3-far} 在多普勒加宽占主导的行波放大器中，正确的是（\quad ）.
+\twochoices{强光自身相对饱和程度强烈依赖频率}{远处的弱光增益几乎不变}{弱光增益曲线整体均匀下降}{不存在烧孔效应}
+\reviewitem{ch3-hole-width} 给定相对光强 $I/I_s$ 时，非均匀加宽中的孔宽由哪种线宽决定（\quad ）？
+\fourchoices{多普勒线宽}{均匀加宽线宽}{谐振腔线宽}{无固定线宽}
+\end{reviewlist}
+
+\quiztype{判断}
+\begin{reviewlist}
+% 课件 3.2 第 42 页
+\reviewitem{ch3-collide} 定温时气压升高，碰撞线宽增大.（\quad ）
+\reviewitem{ch3-lifetime} 原子能级寿命越长，自然线宽越大.（\quad ）
+\reviewitem{ch3-solid} 固体激光介质中不存在气体原子自由热运动引起的多普勒加宽.（\quad ）
+\reviewitem{ch3-speed} 多普勒加宽时，不同轴向热运动速度的原子各自主要对谱线的一部分作贡献.（\quad ）
+\reviewitem{ch3-thermal} 晶格振动加宽属于非均匀加宽，温度越高谱线越宽.（\quad ）
+\reviewitem{ch3-voigt} 只要均匀和非均匀加宽并存，总线型就一定是高斯与洛伦兹线型的卷积.（\quad ）
+\reviewitem{ch3-fixed-density} 升温使多普勒加宽增大. 在气体分子数密度不变时，温度对自然加宽与碰撞加宽均无直接影响.（\quad ）
+% 课件 3.4 第 24 页
+\reviewitem{ch3-all} 均匀加宽中，一束强光会影响不同频率的弱光所能利用的反转粒子数.（\quad ）
+\reviewitem{ch3-detune} 均匀加宽中，入射光偏离中心时，即使 $I=I_s$，反转集居数下降也比同强度的中心入射少.（\quad ）
+\reviewitem{ch3-broad} 均匀加宽介质大信号增益曲线不再是洛伦兹型.（\quad ）
+\reviewitem{ch3-weak} 小信号近似下，均匀加宽介质的增益系数与入射光强无关.（\quad ）
+\reviewitem{ch3-shallower} 均匀加宽介质在相同入射频率下，入射光越强，反转集居数饱和程度越浅.（\quad ）
+\end{reviewlist}
+
+\quiztype{简答与计算}
+\begin{reviewlist}
+% 课件 3.2 第 43 页，依两能级寿命、压强及多普勒公式补解.
+\reviewitem{ch3-neon} 氦氖激光器中，\( {}^{20}\mathrm{Ne} \) 的 $632.8\,\mathrm{nm}$ 跃迁上、下能级 $3S_2$、$2P_4$ 的自发辐射寿命均为 $2\times10^{-8}\,\mathrm s$，放电管气压 $266\,\mathrm{Pa}$，温度 $350\,\mathrm K$，$\alpha=750\,\mathrm{kHz/Pa}$，$M=20$.（1）求均匀线宽.（2）分别以 $\mathrm{GHz}$、$\mathrm{nm}$ 和 $\mathrm{cm}^{-1}$ 表示多普勒线宽.（3）判断哪种加宽占优势.
+% 课件 3.3 第 18 页，比较两种写法. 依各跃迁流量补解.
+\reviewitem{ch3-compare} 四能级系统中，以抽运率和能级寿命表示的速率方程与逐项列出跃迁通道的方程有什么区别？写出激光上、下能级的对应关系.
+% 课件 3.3 第 27 页
+\reviewitem{ch3-rate} 四能级系统介质充满腔，$n_3$ 很小，$S_{30}\ll S_{32}$，下能级迅速抽空，忽略自发辐射进入激光模式. 已知上能级有效抽运率 $R$、发射截面 $\sigma_{21}$、上能级寿命 $\tau_2$ 及光子寿命 $\tau_R$. 写出上能级粒子数密度 $n_2$ 和腔内总光子数密度 $N$ 的简化速率方程.
+% 课件 3.4 第 4、16、20--22 页
+\reviewitem{ch3-small} 如何判断入射光是否为小信号？在下能级快速抽空、泵浦效率近于 $1$ 的四能级系统中，求小信号稳态反转密度.
+\reviewitem{ch3-width} 均匀加宽的洛伦兹型介质，小信号线宽 $\Delta\nu_H$，中心饱和光强 $I_s$. 固定强度 $I$ 扫描入射光自身的频率，推导大信号增益曲线的半高全宽.
+\reviewitem{ch3-weak-gain} 均匀加宽介质中已有一束频率 $\nu_1$、强度 $I_{\nu_1}$ 的强光. 另一束频率 $\nu$ 的弱光同时入射，求强光对弱光增益曲线的影响.
+% 课件 3.4 第 27 页，原题无解，依强光稳态增益式补解.
+\reviewitem{ch3-number} 均匀加宽四能级介质中 $g_H^0(\nu_0)=0.2\,\mathrm{cm}^{-1}$，$\Delta\nu_H=100\,\mathrm{MHz}$，$I_s=20\,\mathrm{W/cm^2}$. 入射光强为 $20\,\mathrm{W/cm^2}$，求（1）$\nu=\nu_0$ 和（2）$\nu-\nu_0=50\,\mathrm{MHz}$ 时该光束的大信号增益系数.
+% 课件 3.5 第 19--21 页，本章重点掌握内容. 按课件 3.2--3.5 补解.
+\reviewitem{ch3-mechanism} 均匀加宽和非均匀加宽有何本质区别？举例说明机理和基本线型.
+\reviewitem{ch3-levels} 三能级与四能级系统的本质区别是什么？为什么三能级系统更难实现反转？
+\reviewitem{ch3-saturate} 比较均匀加宽与非均匀加宽介质的增益饱和，区分强光自身和探测弱光的增益.
+\reviewitem{ch3-burn} 简述非均匀加宽介质的频率烧孔，写出反转集居数的孔深与孔宽，并说明驻波腔中孔的位置.
+\reviewitem{ch3-minimum} 均匀加宽时，为什么中心频率处饱和光强最小，而同一入射强度下的饱和效应最强？
+% 课件 3.5 第 22--24 页. 校注：原稿称「自发辐射吸收」，依 A₂₁ 定义改为「自发辐射系数」. 第四问原稿未指定强度，保留一般式并按课件解取 I=I_s.
+\reviewfinish\Needspace{6\baselineskip}
+\reviewitem{ch3-ruby} 红宝石激光器中，$\mathrm{Cr}^{3+}$ 的 $n_1+n_2=10^{17}\,\mathrm{cm}^{-3}$，小信号时 $n_2/n_1=4$，$f_1=f_2=1$. 真空波长 $\lambda_0=694.3\,\mathrm{nm}$，自发辐射寿命 $\tau_s=3\,\mathrm{ms}$，折射率 $\eta=1.76$. 下能级稳定，只计自然加宽. 求（1）自发辐射系数 $A_{21}$，（2）线型峰值，（3）中心小信号增益系数，（4）中心饱和增益系数，并给出 $I=I_s$ 时的值.
+\end{reviewlist}
+
+\reviewgroup{ch4}{激光的振荡特性}
+\quiztype{填空}
+\begin{reviewlist}
+% 课件 4.1 第 29 页
+\reviewitem{ch4-pump-type} 激光器按泵浦工作方式分为\blank 和\blank 激光器.
+\reviewitem{ch4-pump-time} 脉冲泵浦时，若脉宽 $t_0\gg\tau_2$，可按\blank 处理. 若 $t_0<\tau_2$ 且未平衡，系统处于\blank 状态.
+\reviewitem{ch4-pump-win} 激光自激振荡需要 $\Delta n>0$，且介质的单程\blank 大于谐振腔的\blank.
+\reviewitem{ch4-pump-gt} 工作物质长度固定时，阈值增益系数 $g_t$ 只由腔内\blank 决定.
+\reviewitem{ch4-pump-center} 等损耗的不同频率纵模所需的阈值反转密度一般\blank，增益曲线的\blank 处阈值反转最低.
+% 课件 4.2 第 22 页
+\reviewitem{ch4-modes-h} 理想均匀加宽介质无空间烧孔时，由于\blank 效应，稳态通常输出\blank 纵模.
+\reviewitem{ch4-modes-holes} 均匀加宽固体激光器出现多纵模常源于\blank 效应. 此效应有轴向和\blank 两类.
+\reviewitem{ch4-modes-speed} 形成轴向空间烧孔的两个必要条件是存在驻波以及\blank[10em].
+\reviewitem{ch4-modes-closest} 等损耗、无空间烧孔的理想均匀加宽介质中，最接近增益曲线\blank 的纵模一般能稳定振荡.
+\reviewitem{ch4-modes-pump} 泵浦增强，小信号增益增加，非均匀加宽激光器能起振的纵模数通常会\blank.
+% 课件 4.3 第 21--23 页
+\reviewitem{ch4-power-lamp} 氪灯激励的连续 Nd:YAG 激光器阈值输入功率 $2\,\mathrm{kW}$，斜率效率 $0.015$，输入 $10\,\mathrm{kW}$ 时输出为\blank.
+\reviewitem{ch4-power-equilibrium} 光强从微弱信号增长，需 $g^0$ \blank $g_t$. 稳态时大信号增益 $g$ \blank $g_t$（填 $>$、$=$ 或 $<$）.
+\reviewitem{ch4-power-increase} 在稳定工作区增强激励，小信号增益\blank，稳态输出功率\blank，新的稳态大信号增益仍\blank 阈值增益.
+\reviewitem{ch4-power-lamb} 多普勒加宽的\blank 腔内，连续单模输出功率随\blank 的变化曲线在\blank 频率处出现兰姆凹陷. 功率正比于\blank 面积.
+\reviewitem{ch4-power-near} 连续均匀加宽激光器有两模 $\nu_1,\nu_2$ 振荡，$\lvert\nu_1-\nu_0\rvert>\lvert\nu_2-\nu_0\rvert$. 各模损耗相同且无空间烧孔，最终稳定的频率为\blank.
+\reviewitem{ch4-power-depth} 非均匀加宽气体激光器 $g_m=10^{-4}\,\mathrm{mm^{-1}}$，单程总损耗 $\delta=0.02$，$l=L=0.4\,\mathrm m$. 中心频率稳态振荡时的增益烧孔深度为\blank $\mathrm{mm^{-1}}$.
+% 课件 4.4 和 4.5 第 16--17 页
+\reviewitem{ch4-spikes} 固体激光器输出一串微秒量级尖峰的现象称为\blank. 泵浦越强，尖峰间隔通常越\blank.
+\reviewitem{ch4-spont} 稳态有源腔中，未被受激辐射抵消的净损耗由\blank 辐射补偿.
+\reviewitem{ch4-passive} 无源腔损耗越低，光子寿命越\blank，模式线宽越\blank.
+\reviewitem{ch4-pulse-tech} 弛豫振荡把能量分散到多个尖峰，造成\blank 功率低. 常用调 $Q$ 和\blank 技术获得高峰值脉冲.
+\reviewitem{ch4-limit-p} 单模输出功率加倍，其他条件不变时线宽极限为原来的\blank 倍.
+\reviewitem{ch4-limit-l} 腔长加倍，折射率、损耗、输出功率等其余参数不变，线宽极限为原来的\blank 倍.
+\reviewitem{ch4-limit-drift} He--Ne 激光器微小温度变化会带来显著的\blank，需用\blank 技术改善单色性.
+\end{reviewlist}
+
+\quiztype{单项选择}
+\begin{reviewlist}
+% 课件 4.1 第 30--31 页
+\reviewitem{ch4-start} 激光器刚好达到起振阈值的条件是（\quad ）.
+\twochoices{只要 $\Delta n>0$ 就一定起振}{小信号单程增益等于单程损耗}{增益小于单程损耗}{只由泵浦功率决定，与损耗无关}
+\reviewitem{ch4-four-level} 四能级系统阈值泵浦功率通常较低的根本原因是（\quad ）.
+\twochoices{上能级寿命特别长}{激光下能级几乎没有粒子布居}{不存在无辐射跃迁}{泵浦光能量更高}
+\reviewitem{ch4-spectra} 起振模谱由哪两者共同决定（\quad ）？
+\twochoices{泵浦光谱、荧光光谱}{介质增益曲线、谐振腔纵模谱}{仅增益曲线}{仅谐振腔模式}
+\reviewitem{ch4-pump-limit} 其他条件可比时，关于阈值泵浦功率的描述正确的是（\quad ）.
+\twochoices{三能级通常高于四能级}{阈值泵浦功率越大性能越好}{与系统量子效率无关}{专用于短脉冲激光器分析}
+% 课件 4.2 第 23--25 页
+\reviewitem{ch4-antinodes} 驻波腔内波腹位置的特点是（\quad ）.
+\twochoices{光强最大，反转最小}{光强最大，反转最大}{光强最小，反转最小}{光强最小，反转最大}
+\reviewitem{ch4-transverse} 横向空间烧孔的根源是（\quad ）.
+\twochoices{沿 $z$ 方向的驻波分布}{光束横截面上的光场分布不均匀}{多普勒频移}{增益整体饱和}
+\reviewitem{ch4-competition} 关于模竞争的描述正确的是（\quad ）.
+\twochoices{理想均匀加宽中强模通过整体饱和抑制弱模}{非均匀加宽一定完全没有模竞争}{空间烧孔不会引发模式间的竞争}{模竞争只发生在均匀加宽介质中}
+\reviewitem{ch4-ring} 下列说法错误的是（\quad ）.
+\twochoices{固体驻波腔中空间烧孔可造成多纵模}{理想均匀加宽若无空间烧孔通常为单纵模}{单向行波环形腔会加剧轴向烧孔}{非均匀加宽的烧孔重叠会产生竞争}
+\reviewitem{ch4-more-pump} 非均匀加宽激光器泵浦增大，下列描述错误的是（\quad ）.
+\twochoices{高于阈值增益的频带变宽}{可起振纵模数增加}{烧孔可能相互重叠}{必然自动转变为单纵模输出}
+\reviewitem{ch4-scale} 横向空间烧孔的典型尺度以及能否被气体热运动消除是（\quad ）.
+\twochoices{毫米量级，通常不能}{波长量级，可以}{毫米量级，可以}{波长量级，通常不能}
+% 课件 4.3 第 24--25 页
+\reviewitem{ch4-steady} 恒定激发下稳态输出功率保持不变的根本原因是（\quad ）.
+\twochoices{泵浦作用已经停止}{增益饱和使增益和损耗平衡}{反转粒子数达到最大值}{输出透过率为零}
+\reviewitem{ch4-no-output} 在其他参数固定且有无用损耗时，不能靠哪项提高连续均匀加宽激光器的输出功率（\quad ）？
+\twochoices{提高泵浦功率}{增加工作物质长度}{减小腔内无用损耗}{把输出镜透过率减至接近零}
+\reviewitem{ch4-pressure} 充气压升高到以均匀加宽为主时，兰姆凹陷将（\quad ）.
+\fourchoices{变深}{变窄}{消失}{向高频方向移动}
+% 校注：原稿课件 4.3 第 25 页第二道选择标 D，依 P=I_+AT 和 2δ≈a+T 改为 B.
+\reviewitem{ch4-best-t} 存在最佳输出透过率的根本原因是（\quad ）.
+\twochoices{增益曲线有一定线宽}{透过率同时影响输出耦合比和腔内损耗}{激光上能级寿命有限}{烧孔面积随频率变化}
+% 课件 4.4 和 4.5 第 18--19 页
+\reviewitem{ch4-cw-spike} 关于弛豫振荡，下列说法错误的是（\quad ）.
+\twochoices{新平衡建立过程中可能出现}{脉冲固体激光器的尖峰间隔随泵浦增强而减小}{连续激光器完全不会发生}{尖峰序列源于反转和光子数的动态往复变化}
+\reviewitem{ch4-noise} 讨论单模激光器线宽极限时必须计入的噪声过程是（\quad ）.
+\fourchoices{受激吸收}{自发辐射}{无辐射跃迁}{泵浦激励}
+\reviewitem{ch4-decay} 弛豫振荡中反转密度降到 $\Delta n<\Delta n_t$ 时，腔内会发生（\quad ）.
+\twochoices{增益大于损耗，光子数继续增大}{增益小于损耗，光子数下降}{反转粒子数不再变化}{立刻停止泵浦}
+\reviewitem{ch4-active} 比较同一腔的有源和无源线宽，正确的是（\quad ）.
+\twochoices{有源腔线宽大于无源腔}{有源腔线宽小于无源腔}{两者永远相等}{有源腔不存在线宽}
+\end{reviewlist}
+
+\quiztype{简答与推导}
+\begin{reviewlist}
+% 课件 4.1 第 11、32 页，4.2 第 2、7、11 页，4.3 第 2、15、26--27 页，4.4 和 4.5 第 20--22 页，按章末提问合并重复题.
+\reviewitem{ch4-balance} 激光器起振与稳定工作的条件各是什么？为什么阈值用小信号增益？说明连续激光器从起振到稳态的过程.
+\reviewitem{ch4-loss-modes} 为什么同一横模的各纵模通常有相同的阈值增益，而不同横模的阈值增益却不同？
+\reviewitem{ch4-pump-compare} 比较三、四能级系统的阈值泵浦功率，解释差异并指出影响阈值泵浦功率的物理因素.
+\reviewitem{ch4-band} 什么是振荡带宽？它总等于小信号增益曲线的半高全宽吗？
+\reviewitem{ch4-uniform} 均匀加宽中多个模满足起振条件，能否均维持稳态？说明模竞争、轴向空间烧孔的影响和抑制办法.
+\reviewitem{ch4-inhomo} 为何非均匀加宽激光器一般有多纵模振荡？何时出现烧孔重叠和模竞争？
+\reviewitem{ch4-opt} 设均匀加宽单模激光器在谱线中心工作，介质长 $l$，小信号峰值增益 $g_m$，饱和光强 $I_s$，有效面积 $A$，往返无用损耗 $0<a<2g_ml$. 忽略空间烧孔，按小损耗近似解释并求最佳透过率和相应功率.
+% 课件 4.3 第 12 页，补解依据为中心两行波共同饱和、固定小信号增益.
+% 校注：原稿分母写 α−T_m，依 2δ=a+T 及求导结果改为 a−T_m.
+\reviewitem{ch4-opt-d} 多普勒加宽的单模驻波激光器在中心工作，$g_m$ 为峰值小信号增益，介质长 $l$，饱和光强 $I_s$，光斑面积 $A$，往返无用损耗 $0<a<2g_ml$. 固定泵浦，按小损耗近似，证明最佳透过率 $T_m$ 对应的功率为 $AI_s T_m^2/(a-T_m)$.
+\reviewitem{ch4-lamb} 何为兰姆凹陷？说明其成因及充气压从低到高时凹陷的宽度、深度和存在性如何变化. 怎样获得窄而对称的凹陷？
+\reviewitem{ch4-relax} 简述弛豫振荡的物理本质. 反转粒子数和光子数的峰值是否同时出现？
+\reviewitem{ch4-linewidth} 何为单模激光器线宽极限？为何只考虑受激辐射会得零线宽？为什么提高输出功率有助于改善单色性？
+\end{reviewlist}
+
+\quiztype{计算}
+\begin{reviewlist}
+% 课件 4.1 第 3、16、28 页，损耗题补解据往返光强倍数.
+\reviewitem{ch4-pump-rate} 红宝石中总粒子数密度为 $n$，初始粒子全在基态 $E_1$.
+施加矩形泵浦，$0\le t\le t_0$ 时激励速率为常数 $W_{13}$，其余时间为零.
+若 $E_3$ 很快弛豫，忽略受激跃迁，求激光上能级的粒子数密度 $n_2(t)$.
+\reviewitem{ch4-single-pass} 均匀加宽介质的中心发射截面为 $10^{-16}\,\mathrm{cm^2}$，
+$l=50\,\mathrm{cm}$，腔长 $L=100\,\mathrm{cm}$，$\eta=1$.
+$\Delta n^0=10^{14}\,\mathrm{cm^{-3}}$，$r_1=1$，$r_2=0.94$，往返其他损耗率为 $2\%$.
+求单程损耗因子、阈值增益系数和 $\Delta n^0/\Delta n_t$.
+\reviewitem{ch4-ruby} 红宝石中 $\mathrm{Cr}^{3+}$ 密度为 $10^{19}\,\mathrm{cm^{-3}}$，
+$\tau_2=3.0\,\mathrm{ms}$，以 $0.51\,\mathrm{\mu m}$ 光泵浦. 估算单位体积的阈值抽运功率.
+% 课件 4.2 第 16--21 页，气体取 L'≈L. 原稿 4.2 第 19 页「中心波长」依单位改作频率.
+\reviewitem{ch4-he-ne} $632.8\,\mathrm{nm}$ 的 He--Ne 激光器多普勒线宽为 $1500\,\mathrm{MHz}$，
+$g_m=1.2\times10^{-3}\,\mathrm{cm^{-1}}$，两镜反射率为 $100\%$ 和 $97\%$，
+忽略其他损耗. $L=108\,\mathrm{cm}$，$l=100\,\mathrm{cm}$，估算纵模数.
+\reviewitem{ch4-count-max} $632.8\,\mathrm{nm}$ 的 He--Ne 激光器线宽为 $1.5\,\mathrm{GHz}$，
+腔长分别为 $10\,\mathrm{cm}$ 和 $30\,\mathrm{cm}$，最多各有几个纵模？
+\reviewitem{ch4-center-q} He--Ne 激光器 $\nu_0=4.74\times10^{14}\,\mathrm{Hz}$，$\Delta\nu_F=1.5\,\mathrm{GHz}$，
+$L=1\,\mathrm m$. 若一纵模在中心，问可输出几个纵模、对应的纵模序数各是多少.
+欲使中心频率单模输出，腔长应满足什么条件？
+\reviewitem{ch4-co2} 低气压 $\mathrm{CO_2}$ 激光器均匀加宽线宽为 $50\,\mathrm{MHz}$，
+泵浦功率为阈值的两倍. 设各模损耗相等，一纵模在中心，求使它单模工作的腔长条件.
+% 课件 4.3 第 18--20 页
+\reviewitem{ch4-lamb-calc} 非均匀加宽 He--Ne 激光器 $l=L=1\,\mathrm m$，放电管直径 $d=2\,\mathrm{mm}$，
+两镜反射率 $100\%$、$98\%$，单程衍射损耗率 $0.04$，
+$I_s=0.1\,\mathrm{W/mm^2}$，$g_m=3\times10^{-4}/d$.
+取管截面为有效面积，分别求（1）$\nu_q=\nu_0$、（2）$\nu_q=\nu_0+\Delta\nu_D/2$ 时的单模输出功率.
+% 课件 4.4 和 4.5 第 7、15、23--24 页
+\reviewitem{ch4-energy} 一光泵固体激光器的弛豫振荡周期 $T=10^{-6}\,\mathrm s$，每个尖峰脉宽为 $T/2$，
+振荡持续 $0.5\,\mathrm{ms}$. 泵浦能量 $200\,\mathrm J$，效率 $0.5\%$，求各尖峰的平均能量和脉内平均功率.
+\reviewitem{ch4-he-ne-width} He--Ne 激光器 $\nu_0=5\times10^{14}\,\mathrm{Hz}$，
+$L=0.8\,\mathrm m$，两镜透过率为 $0$ 和 $0.08$，中心模式输出功率为 $50\,\mathrm{mW}$.
+忽略其他损耗，估算该模式的线宽极限.
+\reviewitem{ch4-transparent} 三能级红宝石中 $S_{32}=0.5\times10^7\,\mathrm{s^{-1}}$，
+$A_{31}=3\times10^5\,\mathrm{s^{-1}}$，$A_{21}=0.3\times10^3\,\mathrm{s^{-1}}$.
+忽略其他衰减和简并度，求晶体对 $0.6943\,\mathrm{\mu m}$ 光透明时的稳态抽运几率 $W_{13}$.
+\end{reviewlist}
+
+\reviewgroup{ch6}{激光特性的控制}
+\quiztype{单项选择}
+\begin{reviewlist}
+% 课件 6.4 第 7 页
+\reviewitem{ch6-q-off} 调 $Q$ 激光器中，$Q$ 开关关闭时的作用是什么（\quad ）？
+\twochoices{释放能量，形成激光脉冲}{储存能量，积累反转粒子数}{降低损耗，提高功率}{调节激光颜色}
+\reviewitem{ch6-q-peak} 调 $Q$ 激光脉冲功率极高的关键原因是（\quad ）.
+\twochoices{储能少，释放时间长}{储能多，释放时间极短}{储能少，释放时间极短}{储能多，释放时间长}
+\end{reviewlist}
+
+\quiztype{简答与推导}
+\begin{reviewlist}
+% 课件 6.2 第 2--3 页
+\reviewitem{ch6-select} 横模与纵模的数目分别怎样影响应用？怎样才能选出基横模？
+% 课件 6.4 第 2--6、8、19--24、27--28、31、33 页
+\reviewitem{ch6-q-switch} 调 $Q$ 改变了什么量？何时打开开关、何时光子数达峰？比较反射式调 $Q$ 与透射式调 $Q$.
+\reviewitem{ch6-q-types} 常用的主动和被动调 $Q$ 方法有哪些？说明饱和吸收调 $Q$ 的工作原理和对吸收体的要求.
+% 课件 6.4 第 15 页，补解依据为电光晶体改变线偏振方向所需的总延迟.
+\reviewitem{ch6-q-plate} 纵向退压式电光调 $Q$ 中，晶体主轴与入射线偏振成 $45^\circ$. 若晶体位于偏振器与全反镜之间，同一光束往返两次通过晶体，需使晶体相当于什么波片？若改用晶体两侧各一片透振方向平行的偏振器呢？说明两种开关过程.
+\reviewitem{ch6-q-inversion} 为什么分析四能级调 $Q$ 激光器的巨脉冲时有时可用三能级速率方程？推导最大光子数密度，说明提高峰值功率的方法. 设两能级简并度相同，介质充满腔，开关理想、初始光子数密度很小.
+% 课件 6.5 第 1、5--13、15--20、23 页
+\reviewitem{ch6-unlocked} 多个纵模频率不同且相位差不固定时，叠加有何特点？怎样实现主动和被动锁模？
+\reviewitem{ch6-mode-sum} $M=2N+1$ 个等振幅纵模，角频率间隔 $\Omega$、相邻相位差 $\beta$ 均为常数，求叠加场的包络、脉冲间隔及主峰到第一零点的时间差. 相邻主峰间有几个零点和次峰？
+\reviewitem{ch6-more-modes} 平均输出功率固定、各模等幅时，为什么加长腔或选用荧光线宽更大的工作物质能提高锁模峰值功率？
+\reviewitem{ch6-chirp} 何为频率啁啾？幅度调制锁模激光器的高斯脉冲带有啁啾时，脉宽与谱宽的乘积大于还是小于 $0.4412$？
+\reviewitem{ch6-compare} 比较调 $Q$ 和锁模产生短脉冲的工作原理.
+\end{reviewlist}
+
+\quiztype{计算}
+\begin{reviewlist}
+% 课件 6.2 第 8、11、12 页. He--Ne 光阑题原题未给波长，取 632.8 nm.
+\reviewitem{ch6-aperture} 平凹 He--Ne 激光器 $L=0.5\,\mathrm m$，凹面镜曲率半径 $R=2\,\mathrm m$.
+取 $\lambda=632.8\,\mathrm{nm}$，光阑直径约为当地基模半径的 $3.3$ 倍.
+求光阑紧靠平面镜和紧靠凹面镜时的直径.
+\reviewitem{ch6-short} He--Ne 激光器 $\Delta\nu_{\mathrm{osc}}=1500\,\mathrm{MHz}$，$\eta=1$，$L=1\,\mathrm m$.
+仅靠短腔法能否实现单纵模？
+% 校注：课件原稿写 Δν_F=24.0 nm，依量纲改为 Δλ_F.
+\reviewitem{ch6-glass} 钕玻璃充满腔，真空波长 $\lambda_0=1.06\,\mathrm{\mu m}$，荧光线宽
+$\Delta\lambda_F=24.0\,\mathrm{nm}$，折射率 $\eta=1.50$. 用短腔法选单纵模是否可行？
+% 课件 6.4 第 32 页，补解据双向光场峰值功率.
+\reviewitem{ch6-q-calc} 调 $Q$ 激光器 $\lambda_0=1.06\,\mathrm{\mu m}$，$N_m=10^{18}\,\mathrm{cm^{-3}}$，
+$\eta=1$，$A=0.1\,\mathrm{cm^2}$.
+求 $T=0.01$ 时的峰值功率. 若其余参数不变而 $T=0.02$，峰值功率如何变化？怎样提高峰值功率？
+% 课件 6.5 第 3--5、21--22 页.
+\reviewitem{ch6-three} 三个等振幅、初相位为零的模，频率分别为 $\nu_1,2\nu_1,3\nu_1$，求叠加的电场及其周期.
+\reviewitem{ch6-he-ne} 幅度调制锁模 He--Ne 激光器的光谱近似高斯型，谱宽为 $600\,\mathrm{MHz}$，
+按变换极限求脉冲宽度.
+\reviewitem{ch6-argon} 一锁模氩离子激光器腔长 $1\,\mathrm m$，多普勒线宽 $6000\,\mathrm{MHz}$，
+未锁模时平均输出功率为 $3\,\mathrm W$. 粗估锁模后的峰值功率、脉宽和脉冲间隔.
+\end{reviewlist}

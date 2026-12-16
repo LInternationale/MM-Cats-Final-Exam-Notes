@@ -1,10 +1,103 @@
 % !TeX program = xelatex
 \documentclass[UTF8,fontset=fandol,11pt,oneside,openany,linespread=1.13]{ctexbook}
 \usepackage{../catstyle}
+\usepackage{bm,mathtools,graphicx,enumitem,tasks,standalone}
+\usepackage{needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,
+  patterns,angles,quotes,intersections,shapes.geometric,fit,backgrounds}
 \newcommand{\notestitle}{激光原理}
+\numberwithin{equation}{section}
+% 公式按节计数，跨节引用保留节号.
+\ctexset{chapter={afterskip=5mm},
+         section={beforeskip=4mm},subsection/format+=\normalsize}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=1pt,align=left}
+\setlist[enumerate,1]{label=\arabic*.,labelindent=2\ccwd,labelsep=.55em,leftmargin=*}
+\setlist[enumerate,2]{label=(\arabic*),labelindent=.6em,labelsep=.55em,leftmargin=*}
+\settasks{label=\arabic*.,label-width=1.4em,label-offset=.55em,
+  item-indent=3.95em,column-sep=1em,after-item-skip=3pt}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={激光原理},pdfauthor={M. M. Cat},bookmarksnumbered=true}
+\newcommand{\odif}{\mathop{}\!\mathrm d}
+\newcommand{\dd}{\odif}
+\newcommand{\classnote}[1]{\textcolor{accent}{\small\bfseries\ensuremath{\bigstar}\,#1}}
+\newcommand{\blank}[1][4em]{\leavevmode\hbox{\rule[-.2ex]{#1}{.4pt}}}
+\setlength{\ponderingskip}{4.5mm}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=7500
+\newcommand{\quiztype}[1]{\par\Needspace{4\baselineskip}\noindent
+  \textbf{#1}\par\nobreak}
+\newcommand{\fourchoices}[4]{\par\nobreak
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+    A.\ #1 & B.\ #2 & C.\ #3 & D.\ #4
+  \end{tabular*}\par}
+\newcommand{\twochoices}[4]{\par\nobreak
+  \begin{tabular}{@{}p{.485\linewidth}@{\hspace{.02\linewidth}}p{.485\linewidth}@{}}
+    A.\ #1 & B.\ #2\\ C.\ #3 & D.\ #4
+  \end{tabular}\par}
 
+% 习题和答案由同名题签配对. 分别追踪本页最后开题及上页最后完成的题，计入跨页续答.
+\newcounter{reviewnext}
+\newmarks\reviewmarks
+\newmarks\reviewendsq
+\newmarks\reviewendsans
+\newcommand{\reviewfirst}{\number\numexpr0\topmarks\reviewends+1\relax}
+\newcommand{\reviewrange}{第~\reviewfirst
+  \ifnum\reviewfirst=0\botmarks\reviewmarks\relax
+  \else--\botmarks\reviewmarks\fi~题}
+\newcommand{\reviewchapter}[4]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{}%
+  \expandafter\let\expandafter\reviewends\csname reviewends#2\endcsname
+  \fancyhead[R]{\small\color{accent}\reviewrange\qquad\thepage}%
+  \def\reviewprefix{#2}\def\reviewtarget{#3}\def\reviewother{#4}%
+  \setcounter{reviewnext}{1}\setcounter{subsection}{0}%
+  \renewcommand{\theHsubsection}{#2.\arabic{subsection}}%
+  \setlength{\ponderingskip}{5mm}}
+\newcommand{\reviewgroup}[2]{%
+  \Needspace{6\baselineskip}%
+  \pdfbookmark[1]{#2}{review.\reviewprefix.#1}%
+  \subsection[#2]{#2\hfill{\normalfont\small\color{accent}%
+    \hyperref[\reviewtarget:group-#1]{\reviewother 见第~\pageref*{\reviewtarget:group-#1} 页}}}%
+  \label{\reviewprefix:group-#1}}
+\newcommand{\reviewfinish}{\ifdefined\reviewkey\marks\reviewends{\arabic{enumi}}\fi}
+\newenvironment{reviewlist}
+  {\begin{enumerate}[start=\value{reviewnext},label=\arabic*.,ref=\arabic*,
+     labelwidth=2.1em,leftmargin=4.6em,itemsep=5pt,beginpenalty=10000]
+   \renewcommand{\makelabel}[1]{\hss\hyperref[\reviewtarget:\reviewkey]{%
+     \textcolor{accent}{\bfseries ##1}}}}
+  {\reviewfinish\setcounter{reviewnext}{\value{enumi}}\stepcounter{reviewnext}\end{enumerate}}
+\newcommand{\reviewitem}[1]{%
+  \reviewfinish\def\reviewkey{#1}\item\leavevmode\label{\reviewprefix:#1}%
+  \marks\reviewmarks{\arabic{enumi}}\ignorespaces}
+
+% 两次排印共享题干. 正文沿用试卷的局部编号，不插入答案链接和书末题签.
+\newcommand{\quizpaper}[2]{%
+  \Needspace{32\baselineskip}%
+  \section*{#2}\addcontentsline{toc}{section}{#2}\markright{#2}%
+  \begingroup
+  \renewenvironment{reviewlist}{\begin{enumerate}[beginpenalty=10000,itemsep=5pt]}{\end{enumerate}}%
+  \renewcommand{\reviewitem}[1]{\item\ignorespaces}%
+  \input{Chapters/quiz-#1}%
+  \endgroup}
 \begin{document}
 \input{../cover}
-\tableofcontents
+\begingroup
+  \setlength{\parskip}{0pt}
+  \linespread{1.0}\selectfont
+  \tableofcontents
+\endgroup
+\ctexset{chapter/pagestyle=fancy}
 \input{Chapters/01}
+\input{Chapters/02}
+\quizpaper{mid}{期中小测}
+\input{Chapters/03}
+\input{Chapters/04}
+\quizpaper{34}{第三、四章小测}
+% 《激光概述》第 2 页明确第五章不安排讲授，保留课件的原始章号.
+\stepcounter{chapter}
+\input{Chapters/06}
+\input{Chapters/exercises}
+\input{Chapters/answers}
 \end{document}

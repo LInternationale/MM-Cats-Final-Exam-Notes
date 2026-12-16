@@ -1,0 +1,29 @@
+% !TeX program = xelatex
+\documentclass[border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \x/\title/\rate in {0/自发辐射/{A_{21}n_2},4.55/受激吸收/{B_{12}\rho_\nu n_1},9.1/受激辐射/{B_{21}\rho_\nu n_2}}{
+\begin{scope}[shift={(\x,0)}]
+\draw[thick] (-1.23,1.47) node[left] {$E_2$}--(1.23,1.47)
+             (-1.23,0) node[left] {$E_1$}--(1.23,0);
+\node at (0,1.94) {\title};
+\node at (0,-.48) {$\rate$};
+\ifdim\x pt=4.55pt
+ \draw[very thick,->,accent] (0,0)--(0,1.45);
+\else
+ \draw[very thick,->,accent] (0,1.47)--(0,.02);
+ \draw[accent,->] plot[domain=.12:1.47,samples=75] (\x,{.87+.11*sin(990*\x)});
+\fi
+\ifdim\x pt>0pt
+ \draw[accent,->] plot[domain=-1.48:-.15,samples=75] (\x,{.87+.11*sin(990*\x)});
+\fi
+\ifdim\x pt>6pt
+ \draw[accent,->] plot[domain=.12:1.47,samples=75] (\x,{.45+.11*sin(990*\x)});
+\fi
+\end{scope}}
+\end{tikzpicture}
+\end{document}

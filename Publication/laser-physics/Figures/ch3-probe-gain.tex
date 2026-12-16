@@ -1,0 +1,34 @@
+% !TeX program = xelatex
+% 手稿 22，课件 3.5，第 13--16 页. 固定强光扫弱光，非均匀加宽的凹陷作示意.
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,
+    ref/.style={thick,gray,densely dashed},probe/.style={very thick,blue!55!black}]
+  \foreach \i/\t in {0/均匀加宽,1/多普勒加宽（行波）,2/多普勒加宽（驻波）}{
+    \begin{scope}[xshift=\i*5.25cm]
+      \draw[->] (-2.05,0)--(2.17,0) node[right] {$\nu$};
+      \draw[->] (-2.05,0)--(-2.05,2.54) node[above] {$g$};
+      \node at (.17,2.75) {\t};
+      \draw[gray,densely dotted] (0,0) node[below,black] {$\nu_0$}--(0,2.35);
+      \draw[orange!65!black,densely dotted] (.89,0) node[below] {$\nu_1$}--(.89,1.9);
+      \ifnum\i=0
+        \draw[ref,domain=-2:2,samples=101] plot (\x,{2.35/(1+1.2625*\x*\x)});
+        \draw[probe,domain=-2:2,samples=101] plot (\x,{.94/(1+1.2625*\x*\x)});
+      \else
+        \draw[ref,domain=-2:2,samples=101] plot (\x,{2.35*exp(-.62*\x*\x)});
+        \ifnum\i=1
+          \draw[probe,domain=-2:2,samples=201] plot (\x,{2.35*exp(-.62*\x*\x)*(1-.5/(1+60*(\x-.89)*(\x-.89)))});
+        \else
+          \draw[orange!65!black,densely dotted] (-.89,0) node[below left,xshift=5pt] {$2\nu_0-\nu_1$}--(-.89,1.9);
+          \draw[probe,domain=-2:2,samples=201] plot (\x,{2.35*exp(-.62*\x*\x)*(1-.5/(1+60*(abs(\x)-.89)*(abs(\x)-.89)))});
+        \fi
+      \fi
+    \end{scope}
+  }
+  \draw[ref] (1.1,-.91)--(2.1,-.91) node[right,black] {无强光时的小信号增益};
+  \draw[probe] (7.1,-.91)--(8.1,-.91) node[right,black] {固定强光后的弱光增益};
+\end{tikzpicture}
+\end{document}

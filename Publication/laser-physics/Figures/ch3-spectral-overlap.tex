@@ -1,0 +1,28 @@
+% !TeX program = xelatex
+% 手稿 18 的准单色场示意图及课件 3.3，第 5--6 页的宽带极限. 各曲线单独缩放.
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \foreach \x/\t in {0/宽带连续谱,7.35/准单色场}{
+    \begin{scope}[xshift=\x cm]
+      \draw[->] (-3,0)--(3,0) node[right] {$\nu'$};
+      \draw[gray,densely dashed] (0,0) node[below,black] {$\nu_0$}--(0,2.1);
+      \node at (0,2.62) {\t};
+    \end{scope}
+  }
+  \draw[thick,orange!65!black,domain=-2.95:2.95,samples=91] plot (\x,{1.4*exp(-.1*\x*\x)});
+  \draw[very thick,blue!55!black,domain=-2.95:2.95,samples=141] plot (\x,{2.1/(1+8*\x*\x)});
+  \draw[blue!55!black] (-.13,1.85)--(-.6,2.04) node[left] {原子谱线};
+  \node[orange!65!black] at (1.87,1.44) {光场 $\rho_{\nu'}$};
+  \begin{scope}[xshift=7.35cm]
+    \draw[very thick,blue!55!black,domain=-2.95:2.95,samples=91] plot (\x,{2.1*exp(-.4*\x*\x)});
+    \draw[gray,densely dashed] (1,0) node[below,black] {$\nu$}--(1,1.65);
+    \draw[thick,orange!65!black,domain=.1:1.9,samples=91] plot (\x,{1.65*exp(-13*(\x-1)*(\x-1))});
+    \draw[blue!55!black] (-1,1.41)--(-1.57,1.91) node[left] {原子谱线};
+    \draw[orange!65!black] (1.11,1.43)--(1.55,1.98) node[right] {光场 $\rho_{\nu'}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

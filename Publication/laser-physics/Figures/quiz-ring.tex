@@ -1,0 +1,23 @@
+% !TeX program = xelatex
+\documentclass[border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\coordinate (A) at (-1.92,0);
+\coordinate (B) at (1.92,0);
+\coordinate (C) at (0,2.44);
+\draw[thick,accent] (A)-- node[above,pos=.24] {$d$} node[above,pos=.76] {$d$} (B)
+  --node[above right] {$2d$} (C)--node[above left] {$2d$} cycle;
+\foreach \pt/\ang/\num in {A/-61/1,B/61/2,C/180/3}{
+  \begin{scope}[shift={(\pt)},rotate=\ang]
+  \fill[pattern=north east lines] (-.48,-.13) rectangle (.48,0);
+  \draw[very thick] (-.48,0)--(.48,0);
+  \node at (0,-.36) {\num};
+  \end{scope}}
+\draw[<->,very thick] (0,-.53)--(0,.53);
+\node[right] at (0,-.39) {$F$};
+\end{tikzpicture}
+\end{document}

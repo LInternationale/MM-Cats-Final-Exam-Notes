@@ -1,0 +1,18 @@
+% !TeX program = xelatex
+\documentclass[border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+% 手稿 03，能态示意. 圆圈仅区分示意能层，不表示粒子的实际轨道.
+\draw[accent,thick] (0,0) circle (.13);
+\draw[accent] (-.08,0)--(.08,0) (0,-.08)--(0,.08);
+\foreach \r/\a/\t in {.44/-40/基态,.81/5/亚稳态,1.16/47/激发态}{
+  \draw[densely dashed,black!58] (0,0) circle (\r);
+  \fill[accent] (\a:\r) circle (1.8pt);
+  \draw[accent] (\a:\r)--(1.38,{\r*sin(\a)}) node[right,black]{\t};
+}
+\end{tikzpicture}
+\end{document}

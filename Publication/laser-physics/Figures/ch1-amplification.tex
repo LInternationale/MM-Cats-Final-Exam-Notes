@@ -1,0 +1,16 @@
+% !TeX program = xelatex
+\documentclass[border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+% 手稿 06，小信号放大. 纵坐标从 I(0) 开始增长.
+\draw[->] (0,0)--(3.66,0) node[right] {$z$};
+\draw[->] (0,0)--(0,2.0) node[above] {$I(z)$};
+\draw[thick,accent] plot[domain=0:3.30,samples=55] (\x,{.29*exp(.545*\x)});
+\draw (-.07,.29)--(.07,.29) node[left=3pt] {$I_0$};
+\node at (1.42,1.43) {$I_0 e^{g^0z}$};
+\end{tikzpicture}
+\end{document}

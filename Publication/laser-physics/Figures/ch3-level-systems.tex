@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+% 手稿 19，课件 3.3，第 12、15 页. 加粗着色的跃迁为泵浦和激光受激跃迁.
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[font=\small,>=Stealth,
+     pump/.style={->,very thick,orange!70!black},
+     stim/.style={->,very thick,blue!55!black},
+     lab/.style={pos=.5,fill=white,inner sep=1pt}]
+  \foreach \x/\b/\d/\t in {0/1/0/三能级,7.9/0/1.08/四能级}{
+    \begin{scope}[xshift=\x cm]
+      \node at (3,4.62) {\t};
+      \draw[thick] (0,4.05) node[left] {$E_3$}--(6.12,4.05)
+             (0,0) node[left] {$E_{\b}$}--(6.12,0)
+             (2.59,2.86) node[left] {$E_2$}--(6.12,2.86);
+      \ifnum\b=0
+        \draw[thick] (2.59,\d) node[left] {$E_1$}--(6.12,\d);
+        \draw[->] (3.6,\d)--(3.6,0) node[lab] {$S_{10}$};
+      \fi
+      \draw[pump] (.05,0)--(.05,4.05) node[lab] {$W_{\b3}$};
+      \draw[->] (.865,4.05)--(.865,0) node[lab] {$A_{3\b}$};
+      \draw[->] (1.68,4.05)--(1.68,0) node[lab] {$S_{3\b}$};
+      \draw[->] (3.25,4.05)--(4.25,2.86) node[lab] {$S_{32}$};
+      \draw[->] (2.87,2.86)--(2.68,\d) node[lab] {$A_{21}$};
+      \draw[->] (3.84,2.86)--(3.65,\d) node[lab] {$S_{21}$};
+      \draw[stim] (4.85,2.86)--(4.66,\d) node[lab] {$W_{21}$};
+      \draw[stim] (5.66,\d)--(5.85,2.86) node[lab] {$W_{12}$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{document}

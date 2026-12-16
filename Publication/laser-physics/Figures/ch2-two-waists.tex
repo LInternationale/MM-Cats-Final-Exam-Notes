@@ -1,0 +1,21 @@
+% !TeX program = xelatex
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round]
+\draw[dashed] (-.4,0)--(8.9,0);
+\draw[thick] (0,-.87)--(0,.87) (8.5,-.87)--(8.5,.87);
+\foreach \i in {-4,...,3} \draw (0,.2*\i)--(-.16,.2*\i+.16) (8.5,.2*\i)--(8.66,.2*\i+.16);
+\draw[accent,thick] (4,0) ellipse (.21 and .92);
+\node[below] at (4,-.92){$F$};
+\draw[<->] (0,1.08)--node[above]{$d_1$}(4,1.08);
+\draw[<->] (4,1.08)--node[above]{$d_2$}(8.5,1.08);
+\node[below] at (0,-.92){$R_1=\infty$};
+\node[below] at (8.5,-.92){$R_2=\infty$};
+\node[above] at (2,.15){$f_1$};
+\node[above] at (6.25,.15){$f_2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,curve/.style={very thick,teal!75!black},guide/.style={thin,black!50,densely dashed},highlight/.style={thick,orange!75!black}]
+  \foreach \y/\lab in {0/{\Delta n},2.3/{N}}{
+    \draw[->] (0,\y)--(11.4,\y) node[right] {$t$};
+    \draw[->] (0,\y)--(0,\y+1.95) node[left] {$\lab$};
+  }
+  \draw[highlight,dashed] (0,1) node[left] {$\Delta n_t$}--(11,1);
+  \foreach \x/\i in {1.7/1,2.95/2,3.85/3,4.67/4,5.65/5}
+    \draw[guide] (\x,4.06)--(\x,0) node[below,black] {$t_{\i}$};
+  \draw[curve] (0,0) .. controls (1,.52) and (1.33,.74).. (1.7,1) .. controls (2.07,1.26) and (2.42,1.75).. (2.95,1.75)
+    .. controls (3.45,1.75) and (3.61,1.35)..(3.85,1)
+    .. controls (4.1,.55) and (4.34,.37)..(4.67,.37)
+    .. controls (5.1,.37) and (5.9,1.5)..(6.55,1.5)
+    .. controls (7.2,1.5) and (7.18,.65)..(7.95,.65)
+    .. controls (8.57,.65) and (8.89,1.25)..(9.66,1.25)
+    .. controls (10.1,1.25) and (10.55,.83)..(11,.83);
+  \draw[curve] (0,2.34)--(1.7,2.34)
+    .. controls (3.5,2.34) and (3.28,3.99).. (3.85,3.99)
+    .. controls (4.38,3.99) and (4.14,2.5).. (5.65,2.5)
+    .. controls (6.55,2.5) and (6.55,3.68).. (7.24,3.68)
+    .. controls (7.94,3.68) and (7.93,2.76).. (8.64,2.76)
+    .. controls (9.5,2.76) and (9.49,3.4).. (10.24,3.4)
+    .. controls (10.63,3.4) and (10.86,3.12).. (11,3.01);
+\end{tikzpicture}
+\end{document}

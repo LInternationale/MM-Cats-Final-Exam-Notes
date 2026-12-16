@@ -1,0 +1,509 @@
+% !TeX root = ../main.tex
+% 手稿 08
+\chapter{开放式光腔}
+\section{光腔概述}
+\subsection{光腔的分类}
+\begin{enumerate}
+\item 按结构分，闭腔、开腔、气体波导腔、折叠腔、环形腔等.
+开腔可忽略侧壁的影响，波导腔不可忽略.
+\item 按几何逸出特性分，稳定腔、非稳定腔、临界腔.
+% 课件 2.1 第 6--9 页
+\item 光腔的作用.
+\begin{enumerate}
+\item 正反馈，使光多次通过增益介质.
+\item 选模，控制横向分布、光斑大小、谐振频率及发散角等.
+\end{enumerate}
+\item 不计激活介质的影响，称为无源腔. 介质主要起补偿损耗的作用时，可用无源腔的模式近似有源腔的模式.
+\end{enumerate}
+
+\subsection{纵模谐振条件}
+\begin{enumerate}
+\item 平行平面腔的轴向驻波，往返相移为 $2\pi$ 的整数倍.
+\[
+ \frac{2\pi}{\lambda_0}\cdot 2L'=2q\pi
+ \quad\Longrightarrow\quad L'=q\frac{\lambda_0}{2},\qquad
+ \nu_q=\frac{qc}{2L'} .
+\]
+$L$ 为几何长度，$L'=\sum_i\eta_iL_i$ 为光学长度，$\eta_i$ 为折射率.
+真空中 $\lambda_0=c/\nu$，介质中 $c'=c/\eta$，$\lambda=c'/\nu$，$k=2\pi/\lambda$.
+\item 纵模间隔 $\displaystyle\Delta\nu_q=\nu_{q+1}-\nu_q=\frac{c}{2L'}$，
+均匀介质中即 $\displaystyle\frac{c'}{2L}$. 忽略色散时与 $q$ 无关.
+同一横模的各纵模横向花样相同.
+\par 纵模谱线宽 $\displaystyle\Delta\nu_c=\frac1{2\pi\tau_R}$，$\tau_R$ 为光子平均寿命.
+\end{enumerate}
+
+\subsection{光腔的损耗}
+\begin{enumerate}
+\item 选择性损耗（与模式有关），如几何偏折损耗、衍射损耗.
+\par 非选择性损耗，如均匀的镜面透射、介质吸收及散射损耗.
+\item 平均单程损耗因子 $\delta$. 若往返一次后，光强衰减为 $I_1=I_0e^{-2\delta}$，则
+\[
+ \delta=\frac12\ln\frac{I_0}{I_1}=\sum_i\delta_i,\qquad
+ \delta'=\frac{I_0-I_1}{2I_0}=\frac{1-e^{-2\delta}}{2}\simeq\delta
+ \quad(\delta\ll1).
+\]
+% 校注：原稿写 δ=αL'，依损耗系数的长度单位补明按光程或几何路程计.
+$\delta$ 为指数损耗，$\delta'$ 为百分比损耗. 分布损耗按单位光程计，$\delta=\alpha L'$，按单位几何长度计，$\delta=\alpha_{\rm g}L$.
+\par\noindent\begin{minipage}[c]{.69\linewidth}
+\begin{noteexample*}
+腔镜反射不完全引起的损耗. 两镜强度反射率 $r_1,r_2$，
+\[
+ I_1=I_0r_1r_2,\qquad \delta_r=-\tfrac12\ln(r_1r_2).
+\]
+忽略镜片吸收、散射，若 $t_i=1-r_i\ll1$，则
+\[
+ \delta_r=-\tfrac12\ln[(1-t_1)(1-t_2)]\simeq\tfrac12(t_1+t_2).
+\]
+\end{noteexample*}
+\end{minipage}\hfill\begin{minipage}[c]{.30\linewidth}\centering\input{Figures/ch2-reflections}\end{minipage}
+% 手稿 09
+\item 光子平均寿命 $\tau_R$. 往返 $m$ 次后，$I_m=I_0(e^{-2\delta})^m$.
+\[
+ m=\frac{t}{2L'/c}
+ \quad\Longrightarrow\quad I_m=I_0e^{-t/\tau_R},\qquad
+ \resultbox{\tau_R=\frac{L'}{c\delta}}.
+\]
+均匀介质中 $\tau_R=L/(c'\delta)$. 光子数密度 $N=N_0e^{-t/\tau_R}$，故
+\[
+ \bar t=\frac1{N_0}\int_0^\infty t(-\dd N)
+       =\int_0^\infty\frac{t}{\tau_R}e^{-t/\tau_R}\dd t=\tau_R.
+\]
+\item 无源谐振腔的 $Q$ 值（品质因数）.
+\[
+ Q=2\pi\nu\frac{\text{腔内储能 }\xi}{\text{损耗功率 }P},\qquad
+ \xi=NVh\nu,\qquad P=-Vh\nu\frac{\dd N}{\dd t}=\frac{\xi}{\tau_R}.
+\]
+代入得 $Q=\omega\tau_R=\nu/\Delta\nu_c$.
+腔长、频率一定时，$\delta$ 越小，$\tau_R$ 越长，$Q$ 越高，谱线越窄.
+\end{enumerate}
+% 课件 2.1 第 22 页
+\begin{noteexample*}
+氦氖激光器 $L=1\,\mathrm m$，$\lambda=632.8\,\mathrm{nm}$，$r_1=1,\ r_2=0.98$.
+只计镜面输出损耗，求 $\delta,\tau_R,Q,\Delta\nu_c$.
+\par\examplesolution 取 $L'\simeq L$，用小损耗近似，
+\[
+ \delta\simeq0.01,\quad \tau_R\simeq3.33\times10^{-7}\,\mathrm s,\quad
+ Q\simeq9.93\times10^8,\quad \Delta\nu_c\simeq4.77\times10^5\,\mathrm{Hz}.
+\]
+\end{noteexample*}
+% 课件 2.1 第 23--26 页
+\begin{enumerate}[resume]
+\item 平面腔一镜倾斜小角 $\beta$，横向走离一个镜面直径 $D$ 时逸出.
+\[
+ 2\beta L(1+3+\cdots+2m-1)\simeq D
+ \ \Longrightarrow\ m\simeq\sqrt{\frac D{2\beta L}},\quad \delta_\beta\simeq\frac1{2m}.
+\]
+\item 圆孔半径 $a$，第一暗环半角 $\theta\simeq0.61\lambda/a$.
+按中央亮斑内光强均匀估计，$L\theta\ll a$ 时，单程衍射损耗约为
+$2L\theta/a\sim1/N$，$N=a^2/(L\lambda)$ 为菲涅耳数.
+\end{enumerate}
+
+\section{共轴球面腔的稳定条件}
+\subsection{几何光学的光线传输矩阵}
+\begin{enumerate}
+\item 光线由离轴高度 $r$ 和与光轴的夹角 $\theta$ 确定，记为 $\binom r\theta$.
+\item 光线从 $P$ 传到 $Q$，$\displaystyle\binom{r'}{\theta'}=
+ \begin{pmatrix}A&B\\C&D\end{pmatrix}\binom r\theta$.
+先经过的元件，矩阵写在右边.
+\par\centerline{\input{Figures/ch2-rays}}
+\item 自由空间中传输距离 $d$，$r'=r+d\theta$，$\theta'=\theta$，
+$\displaystyle P(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix}$.
+\item 平面界面折射，由 $\eta_1$ 射入 $\eta_2$，$\eta_1\theta=\eta_2\theta'$，
+$\displaystyle S_{12}=\begin{pmatrix}1&0\\0&\eta_1/\eta_2\end{pmatrix}$.
+\item 球面镜反射，展开光路后 $\theta'=\theta-2r/R$. 等效为焦距 $F=R/2$ 的薄透镜.
+\[
+ M(R)=\begin{pmatrix}1&0\\-2/R&1\end{pmatrix},\qquad
+ H(F)=\begin{pmatrix}1&0\\-1/F&1\end{pmatrix}.
+\]
+% 手稿 10
+\item 球面镜腔的往返矩阵. 从镜一反射后出发，往返一次，
+\[
+ T=M(R_1)P(L)M(R_2)P(L)=\begin{pmatrix}A&B\\C&D\end{pmatrix},\qquad \det T=1.
+\]
+\Needspace{6\baselineskip}
+等效透镜波导，即把焦距 $R_1/2$、$R_2/2$ 的透镜间隔 $L$ 周期排列.
+\par\centerline{\input{Figures/ch2-ray-cycle}}
+% 校注：原稿称换起点后 A、D 一定相同，课件 2.2 第 10 页称往返矩阵与出发位置无关，依相似变换改为迹和行列式不变.
+换起点，设两点间矩阵为 $U$，则 $T'=UTU^{-1}$. 矩阵元可变，迹 $A+D$ 和行列式不变.
+\item 有源腔等效为无源腔. 厚 $d$、折射率 $\eta_2$ 的平行平板垂直于光轴，外部折射率 $\eta_1$，
+\[
+ S_{21}P(d)S_{12}=P(d\eta_1/\eta_2).
+\]
+在空气腔内插入平板，判稳定性用 $L_{\rm eff}=L-d+d/\eta_2$，求纵模间隔用 $L'=L-d+\eta_2d$.
+% 校注：原稿写凹镜 R>1、凸镜 R<1，依反射矩阵及课件 2.2 第 14 页改为以 0 分界.
+\item 平面镜 $R=\infty$，凹面镜 $R>0$，凸面镜 $R<0$.
+\item 往返 $p$ 次用 $T^p$. 令 $u=(A+D)/2$，由 $T^2-2uT+\mathbf I=0$，当 $u=\cos\phi$、$\sin\phi\ne0$ 时，
+\[
+ T^p=\frac{\sin p\phi}{\sin\phi}\,T-\frac{\sin[(p-1)\phi]}{\sin\phi}\,\mathbf I.
+\]
+\begin{enumerate}
+\item $|u|>1$，非稳定腔. 一般傍轴光线的偏离随往返次数指数增大.
+\item $|u|<1$，稳定腔. $T^p$ 各矩阵元有界.
+\item $|u|=1$，临界腔. 如平行平面腔 $T^p=P(2pL)$，共心腔 $R_1+R_2=L$.
+\par 对称共焦腔虽在边界上，但 $R_1=R_2=L$ 时 $T=-\mathbf I$，两次往返自行闭合，按光线有界归入稳定腔.
+\end{enumerate}
+\item 稳定判据的另一写法，只适用于简单共轴球面镜直腔. 令 $g_j=1-L/R_j$，则
+\[
+ u=1-\frac{2L}{R_1}-\frac{2L}{R_2}+\frac{2L^2}{R_1R_2}=2g_1g_2-1,
+ \qquad \resultbox{0<g_1g_2<1}.
+\]
+两凹镜 $0<R_1<R_2$ 时，稳定腔长为 $0<L<R_1$ 或 $R_2<L<R_1+R_2$.
+\end{enumerate}
+
+\section{开腔模式的物理概念和衍射分析}
+\subsection{自再现概念}
+\begin{enumerate}
+\item 反射镜大小有限，镜面边缘发生衍射.
+\item 衍射损耗为选择性损耗，与横模有关.
+\end{enumerate}
+
+\subsection{孔阑传输线}
+\begin{enumerate}
+\item 展开反射光路，视为光在一系列开孔的理想吸收屏间传输. 相邻孔阑间距为腔长 $L$.
+\item 自再现模（横模）. 往返一次，各点相位滞后相同，振幅同比例衰减，横向分布不变.
+\par 多次衍射筛选有利于形成良好的空间相干性.
+\end{enumerate}
+
+\subsection{开腔模式的求解}
+\begin{enumerate}
+\item 基尔霍夫衍射方程. 取时间因子 $e^{i\omega t}$，两点间距 $\rho$，连线与源面法线夹角 $\theta$，
+\[
+ u_{j+1}(x,y)=\frac{ik}{4\pi}\iint_S u_j(x',y')
+              \frac{e^{-ik\rho}}{\rho}(1+\cos\theta)\,\dd S'.
+\]
+% 手稿 11
+\item 考虑相距 $L$ 的两镜间的傍轴光线，$\rho\simeq L$，$\theta\simeq0$. 相位中保留光程差，
+\[
+ u_{j+1}(x,y)\simeq\frac{ik}{2\pi L}\iint_S u_j(x',y')e^{-ik\rho}\dd S'.
+\]
+\item 自再现条件. 对称腔可按单程写 $u_{j+1}=u_j/\gamma$，$\gamma=e^{\alpha+i\beta}$.
+令 $K(x,y;x',y')=\dfrac{i}{\lambda L}e^{-ik\rho}$ 为核，得
+\[
+ u(x,y)=\gamma\iint_S K(x,y;x',y')u(x',y')\,\dd S'.
+\]
+非对称腔须按往返一次写自再现条件.
+本课讨论的腔型中，方形镜、圆形镜对称共焦腔有解析解.
+% 校注：原稿先用 γ 又在本征方程中写 λ，依前式统一为 1/γ，λ 留给波长.
+\item 写成 $\mathcal Ku=u/\gamma$，即本征方程.
+\begin{enumerate}
+\item 本征函数 $u_{mn}=A_{mn}(x,y)e^{i\varphi_{mn}(x,y)}$，给出镜面上场的振幅和相位.
+\item 课件称 $\gamma$ 为复本征值，实际传输因子为 $1/\gamma$.
+\par 单程相对功率损耗 $\displaystyle\delta_{mn}=1-\left|\frac1\gamma\right|^2=1-e^{-2\alpha}$.
+\item 单程相移 $\displaystyle\delta\varphi=\arg\frac1\gamma=-\beta=-kL+\Delta\varphi$，
+$\Delta\varphi$ 为衍射附加相移.
+% 校注：原稿把单程谐振相移写为 π，依往返相移为 2π 的整数倍补全纵模序数及传播符号.
+\par 谐振时 $2\delta\varphi=-2q\pi$，即 $kL-\Delta\varphi=q\pi$.
+\end{enumerate}
+\end{enumerate}
+
+% 课件 2.3、2.4 第 12--15 页
+\section{平行平面腔的迭代法}
+\begin{enumerate}
+\item 给定初场 $u_0$. 如孔内振幅、相位均匀，孔外为零.
+\item 逐次计算 $\widetilde u_{j+1}=\mathcal Ku_j$，保留孔内的场，归一化后再传到下一孔.
+\item 非零场各点的 $\widetilde u_{j+1}/u_j$ 趋于同一复常数时，即得到自再现模.
+求损耗时用归一化前的场.
+\item 初场中若含有唯一的最低损耗模，该模通常逐渐占优. 平行平面腔基模关于中心对称，振幅中心最大，向边缘降低.
+\end{enumerate}
+
+% 手稿 11「四、方形镜」单列为课件 2.5，保留手稿条目次序.
+\section{方形镜对称共焦腔的自再现模}
+\begin{enumerate}
+\item 单程相移 $\displaystyle\arg\frac1{\gamma_{mn}}=
+ \underbrace{-kL}_{\text{几何相移}}+\underbrace{(m+n+1)\frac\pi2}_{\text{附加相移}}$.
+\item 近似解，厄米--高斯函数. 设边长 $2a$，$L\gg a\gg\lambda$.
+% 课件 2.5 第 7--15 页，补分离变量的依据.
+\begin{enumerate}
+\item 两球面镜间傍轴距离
+\[
+ \rho\simeq L+\frac{(x-x')^2+(y-y')^2}{2L}
+              -\frac{x^2+y^2}{2R_2}-\frac{x'^2+y'^2}{2R_1}.
+\]
+共焦时 $R_1=R_2=L$，平方项相消，$\rho\simeq L-(xx'+yy')/L$.
+\item 代入自再现条件，
+\[
+ \frac{u(x,y)}{\gamma}=\frac{i e^{-ikL}}{\lambda L}
+ \int_{-a}^{a}\int_{-a}^{a}u(x',y')e^{ikxx'/L}e^{ikyy'/L}\dd x'\dd y'.
+\]
+令 $u_{mn}=F_m(x)G_n(y)$，可分为两个一维有限傅立叶积分问题. 精确解为长椭球函数.
+\item $2\pi N\gg1$，模场集中在镜面中心附近时，低阶模近似为
+\[
+ u_{mn}=C_{mn}H_m\!\left(\frac{\sqrt2 x}{w_{0s}}\right)
+ H_n\!\left(\frac{\sqrt2 y}{w_{0s}}\right)e^{-(x^2+y^2)/w_{0s}^2},
+ \qquad w_{0s}=\sqrt{\frac{L\lambda}{\pi}}.
+\]
+\end{enumerate}
+\item $H_0=1,\ H_1(X)=2X,\ H_2(X)=4X^2-2$. $H_m$ 有 $m$ 个实零点.
+\par 沿 $x$ 方向遇到 $m$ 条节线，沿 $y$ 方向遇到 $n$ 条，共 $(m+1)(n+1)$ 块亮斑.
+\item 基模 $u_{00}=C_{00}e^{-r^2/w_{0s}^2}$，$r^2=x^2+y^2$，振幅呈高斯分布.
+% 手稿 12
+\par 光斑半径 $w_{0s}=\sqrt{L\lambda/\pi}$，与镜子大小无关. 此处振幅为中心的 $1/e$，强度为 $1/e^2$.
+半高强度半径为 $\sqrt{(\ln2)/2}\,w_{0s}$.
+\end{enumerate}
+% 课件 2.5 第 18 页
+\begin{noteexample}
+二氧化碳激光器 $L=1\,\mathrm m$，$\lambda=10.6\,\mathrm{\mu m}$.
+\par $w_{0s}=\sqrt{10.6\times10^{-6}/\pi}\,\mathrm m\simeq1.84\,\mathrm{mm}$.
+\end{noteexample}
+\begin{noteexample}
+氦氖激光器 $L=30\,\mathrm{cm}$，$\lambda=632.8\,\mathrm{nm}$.
+\par $w_{0s}=\sqrt{0.30\times632.8\times10^{-9}/\pi}\,\mathrm m\simeq0.246\,\mathrm{mm}$.
+\end{noteexample}
+\begin{enumerate}[resume]
+% 校注：原稿写「光斑半径定义为光场分布均方差的 4 倍」，依课件 2.5 第 22 页改为半径平方等于强度分布方差的 4 倍.
+\item 高阶模尺寸. 光斑半径的平方定义为光强分布方差的 $4$ 倍，
+\[
+ w_{ms}^2=4\langle(x-\bar x)^2\rangle=(2m+1)w_{0s}^2,\quad
+ w_{ns}^2=4\langle(y-\bar y)^2\rangle=(2n+1)w_{0s}^2.
+\]
+阶次越高，光斑越大，溢出镜面的能量越多，损耗越大.
+\item 两腔镜即为两个等相位面. 高阶实模跨过节线时变号，反号区相位相差 $\pi$.
+% 校注：原稿将 δmn 与 1/N 的量级估计推广到共焦腔，依课件 2.5 第 24 页改为定性趋势并保留基模经验式.
+\item 单程损耗 $\delta_{mn}$. 同一模式，$N$ 越大，$\delta_{mn}$ 越小.
+基模也有损耗，小损耗时经验式为 $\delta_{00}\simeq10.9\times10^{-4.94N}$.
+\par 同一 $N$ 下，$\delta_{mn}$ 随 $m,n$ 增大而增大，用于选横模. 共焦腔衍射损耗通常小于平行平面腔.
+\item 谐振频率. 由 $kL-(m+n+1)\pi/2=q\pi$ 得
+\[
+ \resultbox{\nu_{mnq}=\frac{c}{2L'}\left[q+\frac{m+n+1}{2}\right]},\qquad
+ \Delta\nu_m=\Delta\nu_n=\tfrac12\Delta\nu_q .
+\]
+$2q+m+n$ 相同，频率简并，损耗不一定相同.
+\end{enumerate}
+
+% 手稿 12 末边注辨读存疑，似为习题号，未附题文.
+% 手稿 13 的行波场与手稿 12 末的圆形镜部分按课件 2.6、2.7 顺序衔接.
+% 手稿 13
+\section{共焦腔的行波场}
+\subsection{厄米--高斯函数}
+\begin{enumerate}
+\item 基模场振幅 $\displaystyle |E_{00}(r,z)|=E_0\frac{w_0}{w(z)}e^{-r^2/w^2(z)}$.
+\item 基模光斑尺寸. 取腔中心为原点，$f=L/2$ 为共焦参数（瑞利长度）.
+\[
+ w(z)=\frac{w_{0s}}{\sqrt2}\sqrt{1+\left(\frac zf\right)^2},\qquad
+ \text{腰斑半径}\quad w_0=\frac{w_{0s}}{\sqrt2}=\sqrt{\frac{f\lambda}{\pi}} .
+\]
+\par\centerline{\input{Figures/ch2-beam}}
+% 校注：原稿写 ∫πw² dz=L²λ/2，依课件 2.6 第 5 页区分模体积估计与直接积分.
+\item 模体积. 按腰斑截面积乘以腔长估算，
+\[
+ V_{00}^{0}=L\pi w_0^2=\frac{L^2\lambda}{2},\qquad
+ V_{mn}^{0}=\sqrt{(2m+1)(2n+1)}\,V_{00}^{0}.
+\]
+若直接对 $1/e^2$ 边界内的截面积积分，则
+$\displaystyle\int_{-f}^{f}\pi w^2(z)\dd z
+ =\pi w_0^2(2f+2f/3)=2L^2\lambda/3$.
+\par 模式阶次越高，模体积越大，可利用更多激活粒子，但损耗也大.
+\Needspace{3\baselineskip}
+\begin{noteexample*}
+$L=1\,\mathrm m$，$\lambda=10.6\,\mathrm{\mu m}$，圆柱形工作区直径 $2a=20\,\mathrm{mm}$.
+\par $V_{00}^0=5.3\,\mathrm{cm^3}$，$V=\pi a^2L\simeq314\,\mathrm{cm^3}$，$V_{00}^0/V\simeq1.7\%$.
+\end{noteexample*}
+% 校注：原稿将 |z-z0| 与带符号的 z0 混用，依傍轴等相位面展开改为有向矢高.
+\item 等相位面. 在轴上 $z_0$ 处作近轴近似，
+\[
+ z-z_0\simeq-\frac{x^2+y^2}{2R(z_0)},\qquad
+ R(z_0)=z_0\left[1+\left(\frac f{z_0}\right)^2\right].
+\]
+$|R|=|z_0|+f^2/|z_0|\ge2f$，在镜面 $|z_0|=f$ 处最小. 束腰和无穷远处曲率为零.
+\item 远场发散角（取 $1/e^2$ 强度边界，\textbf{全角}）.
+\[
+ \theta_0=\lim_{z\to\infty}\frac{2w(z)}z
+ =\frac{2w_0}{f}=2\sqrt{\frac{\lambda}{\pi f}}=\frac{2\lambda}{\pi w_0}.
+\]
+波长相同，$L$ 越大，$\theta_0$ 越小，方向性越好.
+高阶模 $\theta_x=\sqrt{2m+1}\,\theta_0$，$\theta_y=\sqrt{2n+1}\,\theta_0$.
+\end{enumerate}
+% 课件 2.6 第 12 页
+\begin{noteexample*}
+前两例的氦氖、二氧化碳激光器，分别取 $f=0.15\,\mathrm m$ 和 $0.50\,\mathrm m$，
+得 $\theta_0\simeq2.32\,\mathrm{mrad}$ 和 $5.20\,\mathrm{mrad}$.
+\end{noteexample*}
+
+% 手稿 12（下半页）「五、圆形镜」按课件 2.7 接在方形镜行波场之后.
+\section{圆形镜对称共焦腔}
+\begin{enumerate}
+\item 精确解为超椭球函数. 大孔径下，低阶模用拉盖尔--高斯函数近似.
+% 校注：原稿缔合拉盖尔多项式的自变量写成 √2 r²/w²，依课件 2.5 第 28 页改为 2r²/w².
+\[
+ u_{mn}=C_{mn}s^m L_n^m(s^2)e^{-s^2/2}e^{-im\varphi},\qquad
+ s=\frac{\sqrt2\,r}{w_{0s}},\qquad L_0^m(X)=1,\quad L_1^m(X)=1+m-X .
+\]
+\item 单程相移 $\displaystyle\arg\frac1{\gamma_{mn}}=-kL+(m+2n+1)\frac{\pi}{2}$.
+% 校注：原稿把 exp(-imφ) 与暗直径数写在一起，依其模恒为 1，说明暗直径属于实线性组合.
+\item $n$ 为暗环数，环间距一般不等.
+角向取 $\cos m\varphi$ 或 $\sin m\varphi$ 的非零组合时，$m$ 为暗直径数.
+取 $e^{-im\varphi}$ 的涡旋模时，强度与 $\varphi$ 无关.
+\par 基模与方形镜相同. 高阶模的二阶矩半径满足 $w_{mns}^2=(m+2n+1)w_{0s}^2$.
+\par\centerline{\input{Figures/ch2-nodes}}
+\item 谐振频率
+\[
+ \nu_{mnq}=\frac{c}{2L'}\left[q+\frac{m+2n+1}{2}\right],\qquad
+ \Delta\nu_m=\tfrac12\Delta\nu_q,\qquad \Delta\nu_n=\Delta\nu_q.
+\]
+\item 大孔径近似下 $|\gamma|=1$，$\delta_{mn}=0$. 有限 $N$ 时，损耗须用精确解或迭代法求.
+同一 $N$ 下圆形镜损耗通常比方形镜大.
+\end{enumerate}
+
+% 手稿 13 末，接课件 2.8.
+\section{一般稳定球面腔的模式特征}
+\subsection{基本思想}
+\begin{enumerate}
+\item 在对称共焦腔的等相位面上，放置曲率与之吻合的镜面，不改变近轴行波场.
+\item 一个对称共焦腔可对应无穷多个一般稳定腔.
+\par 一个严格稳定的简单球面腔，只对应一个等价对称共焦腔.
+% 手稿 14
+% 校注：原稿此处以 L' 记两镜轴向坐标差，依本章光程约定改为几何长度 L.
+\Needspace{9\baselineskip}
+\item 令束腰为原点，镜面坐标 $z_1<z_2$，已知 $R_1,R_2,L$，求 $z_1,z_2,f$.
+\par\centerline{\input{Figures/ch2-equivalent}}
+\[
+ R_1=-\left(z_1+\frac{f^2}{z_1}\right),\qquad
+ R_2=z_2+\frac{f^2}{z_2},\qquad L=z_2-z_1.
+\]
+% 课件 2.8 第 19--21 页
+\begin{enumerate}
+\item 代入 $g_j=1-L/R_j$，得
+\[
+ g_1g_2=\frac{(f^2+z_1z_2)^2}{(f^2+z_1^2)(f^2+z_2^2)}
+       =1-\frac{f^2L^2}{(f^2+z_1^2)(f^2+z_2^2)}<1 .
+\]
+除 $f^2+z_1z_2=0$ 对应对称共焦腔外，$g_1g_2>0$.
+\item 反之，由 $f^2=-z_1(R_1+z_1)=z_2(R_2-z_2)$，记 $S=R_1+R_2-2L$，可解得
+\[
+ z_1=-\frac{L(R_2-L)}S,\quad z_2=\frac{L(R_1-L)}S,\quad
+ f^2=\frac{L(R_1-L)(R_2-L)(R_1+R_2-L)}{S^2}.
+\]
+$f^2$ 的分子等于 $(R_1R_2)^2g_1g_2(1-g_1g_2)$，严格稳定时为正.
+双凹腔的腰在两镜间，含凸镜时腰可在腔外.
+\end{enumerate}
+\item 平凹腔的腰在平面镜上，故 $R=L+f^2/L$，$f=\sqrt{L(R-L)}$，稳定范围 $0<L<R$.
+\end{enumerate}
+
+\subsection{一些公式}
+\begin{enumerate}
+\item 发散角、光斑半径，沿用共焦腔公式.
+\[
+ \theta_0=\frac{2\lambda}{\pi w_0},\qquad w_0=\sqrt{\frac{\lambda f}{\pi}},\qquad
+ w_{sj}=w_0\sqrt{1+(z_j/f)^2}.
+\]
+有效菲涅耳数 $N_{{\rm eff},j}=a_j^2/(\pi w_{sj}^2)$，$a_j$ 为镜面半径或半边长.
+% 校注：原稿写 φ(z1)-φ(z2)=2jπ，依课件 2.8 第 24 页将 2π 的整数倍用于往返总相移.
+\item 相移关系. 取 $z=0$ 处相位为零，谐振时 $2[\varphi(z_1)-\varphi(z_2)]=2q\pi$.
+\[
+ \varphi_{mn}(z)=-\left[kz-(p+1)\arctan\frac zf\right],\qquad
+ p=\begin{cases}m+n,&\text{方形镜},\\m+2n,&\text{圆形镜}.\end{cases}
+\]
+\item 谐振频率
+\[
+ \nu_{mnq}=\frac{c}{2L'}\left[q+\frac{p+1}{\pi}\Psi\right],\qquad
+ \Psi=\arctan\frac{z_2}{f}-\arctan\frac{z_1}{f}.
+\]
+% 校注：课件仅写 arccos√(g1g2)，依 Ψ 的连续取值补出两 g 均为负时的分支.
+由 $\cos\Psi=(f^2+z_1z_2)/\sqrt{(f^2+z_1^2)(f^2+z_2^2)}$，
+两 $g_j$ 均正时 $\Psi=\arccos\sqrt{g_1g_2}$，均负时 $\Psi=\arccos(-\sqrt{g_1g_2})$.
+\end{enumerate}
+% 课件 2.8 第 30、31 页
+\begin{noteexample}
+对称双凹腔 $R=2.5L$，不用 $f^2$ 的通式求镜面基模光斑半径.
+\par\examplesolution 由对称性得 $z_2=L/2$，于是 $2.5L=L/2+2f^2/L$，$f=L$.\par 故 $w_s=\sqrt{L\lambda/\pi}\sqrt{1+1/4}=\tfrac12\sqrt{5L\lambda/\pi}$.
+\end{noteexample}
+\begin{noteexample}
+二氧化碳激光器用平凹腔，$R=2\,\mathrm m$，$L=1\,\mathrm m$，
+$\lambda=10.6\,\mathrm{\mu m}$. 求腰斑位置、半径、共焦参数和发散全角.
+\par\examplesolution 腰在平面镜上，$f=\sqrt{L(R-L)}=1\,\mathrm m$.\par $w_0=\sqrt{f\lambda/\pi}=1.84\,\mathrm{mm}$，$\theta_0=2\lambda/(\pi w_0)=3.67\,\mathrm{mrad}$.
+\end{noteexample}
+
+\subsection{非稳定腔}
+\begin{enumerate}
+\item 稳定腔的基模模体积较小. 大口径时，高阶模损耗也较小，难以选模.
+\item 非稳定腔有较大而可控的模体积，易于选模，还可利用边缘衍射耦合输出.
+\item 「非稳」指 $g_1g_2<0$ 或 $g_1g_2>1$，仍能输出稳定的激光束.
+\end{enumerate}
+
+\section{高斯光束与 \texorpdfstring{$q$}{q} 参数}
+\subsection{基模高斯光束}
+\begin{enumerate}
+\item $\displaystyle\psi_{00}(r,z)=\frac{C_0}{w(z)}
+ \exp\!\left(-\frac{r^2}{w^2(z)}\right)e^{i\varphi(r,z)}$.
+\item 给定波长，确定束腰位置和腰斑半径 $w_0$（或 $f$），即可确定整束光.
+\item 傍轴高斯光束可看作非均匀球面波. 振幅和强度在截面内都呈高斯分布，强度集中在轴附近.
+% 手稿 15
+波面曲率半径从束腰向外先减后增，曲率中心随位置改变.
+\end{enumerate}
+
+\subsection{\texorpdfstring{$q$}{q} 参数}
+\begin{enumerate}
+% 校注：原稿首行指数把 arctan 项置于 -ik 之内，依量纲及下一行改为独立相位 +i arctan(z/f).
+\item 把与 $r$ 有关的两项合并，
+\[
+ \begin{aligned}
+ \psi_{00}(r,z)
+ &=\frac{C_0}{w(z)}e^{-r^2/w^2(z)}
+   \exp\!\left\{-i\left[k\left(z+\frac{r^2}{2R(z)}\right)-\arctan\frac zf\right]\right\}\\
+ &=\frac{C_0}{w(z)}
+ \exp\!\left[-\frac{ikr^2}{2}\left(\frac1{R(z)}-i\frac{\lambda}{\pi w^2(z)}\right)\right]
+ e^{-i[kz-\arctan(z/f)]}.
+ \end{aligned}
+\]
+定义 $\displaystyle\frac1{q(z)}=\frac1{R(z)}-i\frac{\lambda}{\pi w^2(z)}$.
+实部反映波面曲率，虚部反映光斑半径. 此处 $q$ 与纵模序数无关.
+\item $q(0)=if$，$q(z)=z+if$. 已知任一截面的 $w,R$，取倒数可得
+\[
+ z=\frac{R}{1+(\lambda R/\pi w^2)^2},\qquad
+ w_0=\frac{w}{\sqrt{1+(\pi w^2/\lambda R)^2}}.
+\]
+\end{enumerate}
+
+\section{高斯光束 \texorpdfstring{$q$}{q} 参数的变化规律}
+\begin{enumerate}
+\item 自由空间传播，$q_2=q_1+L$.
+\item 焦距为 $F$ 的薄透镜，光斑大小不变，由 $\displaystyle\frac1{R_2}=\frac1{R_1}-\frac1F$ 得
+$\displaystyle\frac1{q_2}=\frac1{q_1}-\frac1F$.
+\item 一般情况，$A,B,C,D$ 即光线传输矩阵的元素，可用矩阵乘法复合.
+\[
+ \resultbox{q_2=\frac{Aq_1+B}{Cq_1+D}},\qquad T=\begin{pmatrix}A&B\\C&D\end{pmatrix}.
+\]
+如平面折射界面，$q_2=(\eta_2/\eta_1)q_1$，$\lambda_2=(\eta_1/\eta_2)\lambda_1$，光斑半径不变.
+\Needspace{11\baselineskip}
+\item 高斯光束通过凸透镜. 物腰在镜前 $\ell$ 处，像腰在镜后 $\ell'$ 处（有向距离）.
+\par\centerline{\input{Figures/ch2-lens}}
+透镜前 $q_A=\ell+if$，镜后 $\displaystyle q_B=\frac{Fq_A}{F-q_A}=-\ell'+if'$.
+取实、虚部，代入 $w_0'^2=\lambda f'/\pi$，得
+\[
+ \ell'=F+\frac{(\ell-F)F^2}{(\ell-F)^2+f^2},\qquad
+ w_0'^2=\frac{F^2w_0^2}{(\ell-F)^2+f^2}.
+\]
+\begin{enumerate}
+\item 若 $\ell=F$，即物腰在前焦面，则 $\ell'=F$，像腰在后焦面，$w_0'=Fw_0/f=\lambda F/(\pi w_0)$.
+% 校注：原稿「若 ℓ<F，也可成像」和课件 2.10 第 33 页的正实像判断，依 ℓ' 的符号补出成立条件.
+\item 若 $0<\ell<F$，也可成实像. 由 $\ell'>0$ 得条件 $f^2>\ell(F-\ell)$.
+\item 若 $|\ell-F|\gg f$，$\ell'\simeq\ell F/(\ell-F)$，近似回到几何成像.
+\end{enumerate}
+\end{enumerate}
+
+% 来源只含 2.9、2.10 和 2.12，沿用课件节号.
+\stepcounter{section}
+\section{高斯光束的自再现变换}
+\begin{enumerate}
+\item 找一薄透镜，使 $\ell'=\ell,\ w_0'=w_0$. 由上式，
+\[
+ F^2=(F-\ell)^2+f^2\quad\Longrightarrow\quad
+ F=\frac12\left(\ell+\frac{f^2}{\ell}\right)=\frac12R(\ell).
+\]
+\item 球面反射镜只要求 $R=R(z)$，即镜面与入射波面吻合. 反射光束与入射光束重合.
+\item 对称共焦腔可对任意傍轴高斯光束实现 $q$ 参数自再现.
+\par 因往返矩阵 $T=-\mathbf I$，故 $q'=(-q)/(-1)=q$. 实际孔径有限，仍有衍射损耗.
+% 课件 2.12 第 42--44 页，补一般稳定腔中的自再现条件.
+\item 一般腔往返一次，要求
+\[
+ q=\frac{Aq+B}{Cq+D}\quad\Longleftrightarrow\quad Cq^2+(D-A)q-B=0.
+\]
+由 $AD-BC=1$ 得判别式为 $4(u^2-1)$，其中 $u=(A+D)/2$.
+严格稳定时 $|u|<1$，取 $\operatorname{Im}(1/q)<0$ 的根，
+% 校注：课件 2.12 第 43 页的光斑式含 √B，依物理解的虚部应为负，推广到任意参考面用 |B|.
+\[
+ \frac1q=\frac{D-A}{2B}-i\,\frac{\sqrt{1-u^2}}{|B|},\qquad
+ \frac1R=\frac{D-A}{2B},\qquad w^2=\frac{\lambda|B|}{\pi\sqrt{1-u^2}}.
+\]
+\end{enumerate}
+% 手稿 15 末边注辨读存疑，似为「二／17、19、22、26」，仅余题号.

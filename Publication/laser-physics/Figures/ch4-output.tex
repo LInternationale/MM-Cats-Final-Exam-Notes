@@ -1,0 +1,24 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,curve/.style={very thick,teal!75!black},guide/.style={thin,black!50,densely dashed},highlight/.style={thick,orange!75!black}]
+  \draw[->] (0,0)--(5.7,0) node[right] {$T$};
+  \draw[->] (0,0)--(0,2.65) node[left] {$P$};
+  \draw[curve] plot[domain=0:5,samples=70] (\x,{.95*\x*(6/(1+\x)-1)});
+  \draw[guide] (1.449,0) node[below,black] {$T_m$}--(1.449,1.996)--(0,1.996) node[left,black] {$P_m$};
+  \draw (5,.08)--(5,-.08) node[below] {$T_t$};
+  \node at (2.8,-.85) {均匀加宽下的最佳输出耦合};
+  \begin{scope}[xshift=7.4cm]
+    \draw[->] (0,0)--(5.7,0) node[right] {$\nu_q$};
+    \draw[->] (0,0)--(0,2.65) node[left] {$P$};
+    \draw[guide] plot[domain=.12:5.28,samples=80] (\x,{2.43*exp(-.48*(\x-2.7)^2)});
+    \draw[curve] plot[domain=.12:5.28,samples=100] (\x,{2.43*exp(-.48*(\x-2.7)^2)-1.215*exp(-8*(\x-2.7)^2)});
+    \draw[guide] (2.7,1.215)--(2.7,0) node[black,below] {$\nu_0$};
+    \draw[->] (4.7,2.33) node[above] {兰姆凹陷}--(2.78,1.27);
+    \node at (2.75,-.85) {多普勒加宽下的单模调谐曲线};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

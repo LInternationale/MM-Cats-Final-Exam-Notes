@@ -1,0 +1,342 @@
+% !TeX root = ../main.tex
+% 手稿 30. 课件「第六章1-模式选择」第 1--12 页，节标题为 6.2.
+\chapter{激光特性的控制}
+% 按课件标题保留 6.2、6.4、6.5 的节号，未给出单独的 6.1、6.3 课件.
+\stepcounter{section}
+\section{模式选择}
+\subsection{横模选择}
+\begin{enumerate}
+\item 不同横模有不同的衍射损耗. 增大高阶横模与基模的衍射损耗差，
+减小其余公共损耗. 选出基横模可减小发散角，提高空间相干性.
+\item 选模条件. 设除基模外最容易起振的是 $\mathrm{TEM}_{01}$ 模，
+\[
+ \begin{aligned}
+ \left(e^{g_{00}^0 l-\delta_{00}}\right)^2r_1r_2&\ge1
+ &&\qquad 00\ \text{模起振},\\
+ \left(e^{g_{01}^0 l-\delta_{01}}\right)^2r_1r_2&<1
+ &&\qquad 01\ \text{模不能起振}.
+ \end{aligned}
+\]
+$r_1,r_2$ 为两镜强度反射率，$\delta_{mn}$ 为不含镜面反射的单程对数损耗.
+若给出单程分数损耗 $d_{mn}$，则 $e^{-\delta_{mn}}=1-d_{mn}$.
+% 校注：原稿写横模数与衍射损耗正相关，依课件 6.2 第 5 页语义改为横模阶数.
+\item 影响衍射损耗的因素有腔型、横模阶数、$g$ 参数和菲涅耳数
+$\displaystyle N=\frac{a^2}{\lambda L}$（$a$ 为有效孔径半径）.
+
+其余条件相同时，阶数越高，衍射损耗越大. $N$ 越大，衍射损耗越小.
+\item 小孔光阑法. 按光阑处的光斑大小选孔径，使基模通过，高阶模受阻.
+孔太小会减小有效工作体积，降低输出功率. 也可改变腔参数、采用非稳腔或微调谐振腔.
+\end{enumerate}
+
+% 课件 6.2 第 8 页，作业 1. 按常用 He--Ne 红光波长补足条件.
+\Needspace{6\baselineskip}
+\begin{noteexample*}
+平凹 He--Ne 激光器 $L=0.5\,\mathrm m$，凹面镜曲率半径 $R=2\,\mathrm m$.
+取 $\lambda=632.8\,\mathrm{nm}$，光阑直径约为当地基模半径的 $3.3$ 倍.
+求光阑紧靠平面镜和紧靠凹面镜时的直径.
+
+腰位于平面镜上，$f=\sqrt{L(R-L)}=\sqrt3/2\,\mathrm m$.
+\[
+ D_{\text{平}}=3.3\sqrt{\lambda f/\pi}\simeq1.38\,\mathrm{mm},\qquad
+ D_{\text{凹}}=D_{\text{平}}\sqrt{1+(L/f)^2}\simeq1.59\,\mathrm{mm}.
+\]
+% 课件原稿为 1.386 mm、1.597 mm，题面未给波长，中间量取整有微小差异.
+\end{noteexample*}
+
+\subsection{纵模选择}
+\begin{enumerate}
+\item 扩大相邻纵模的增益差或损耗差，增大纵模间隔. 选出单纵模可提高时间相干性.
+\item 短腔法. $\displaystyle\Delta\nu_q=\frac{c}{2L'}$，腔越短，纵模间隔越大.
+\begin{enumerate}
+\item 未指定模谱位置，取 $\Delta\nu_q>\Delta\nu_{\mathrm{osc}}$，带内至多一个纵模.
+\item 已有一模在中心，取 $\Delta\nu_q>\Delta\nu_{\mathrm{osc}}/2$ 即可.
+\end{enumerate}
+等号给出临界腔长. 腔太短会限制工作物质长度及输出功率.
+\item 行波腔法. 消除轴向空间烧孔，利用均匀加宽中的模竞争选单纵模.
+\item 标准具法. 使所选纵模落在透射峰上，其余模附加损耗大.
+\item 复合腔法. 不同腔长对应不同模谱，仅少数频率能同时得到较强的反馈.
+\end{enumerate}
+
+% 课件 6.2 第 11 页.
+\Needspace{5\baselineskip}
+\begin{noteexample*}
+He--Ne 激光器 $\Delta\nu_{\mathrm{osc}}=1500\,\mathrm{MHz}$，$\eta=1$，$L=1\,\mathrm m$.
+仅靠短腔法能否实现单纵模？
+
+$\Delta\nu_q=150\,\mathrm{MHz}$，远小于振荡带宽，不能.
+未指定模谱位置时，按一个模间隔容纳整个频带估算，临界长度为
+$c/(2\Delta\nu_{\mathrm{osc}})=0.10\,\mathrm m$.
+\end{noteexample*}
+
+% 课件 6.2 第 12 页，作业 3.
+% 校注：课件原稿写 Δν_F=24.0 nm，依长度单位改为 Δλ_F.
+\Needspace{6\baselineskip}
+\begin{noteexample*}
+钕玻璃充满腔，真空波长 $\lambda_0=1.06\,\mathrm{\mu m}$，荧光线宽
+$\Delta\lambda_F=24.0\,\mathrm{nm}$，折射率 $\eta=1.50$. 用短腔法选单纵模是否可行？
+
+$\Delta\nu_F\simeq c\Delta\lambda_F/\lambda_0^2=6.41\times10^{12}\,\mathrm{Hz}$.
+取 $\Delta\nu_{\mathrm{osc}}\simeq\Delta\nu_F$，临界腔长为
+$c/(2\eta\Delta\nu_F)\simeq15.6\,\mathrm{\mu m}$，普通钕玻璃棒无法满足这一长度限制.
+\end{noteexample*}
+
+% 手稿 30 至此结束. 下文据「第六章2-Q调制」及「第六章3-锁模」补入.
+\stepcounter{section}
+\section{\texorpdfstring{$Q$}{Q} 调制}
+% 课件 6.4 第 1--8 页
+\subsection{调 \texorpdfstring{$Q$}{Q} 原理}
+\begin{enumerate}
+\item 自由运转时，脉冲固体激光器常输出一串 $0.1$--$1\,\mathrm{\mu s}$ 的尖峰.
+调 $Q$ 抑制弛豫振荡，使能量集中在一个巨脉冲中释放.
+\item 调 $Q$ 即调损耗. 频率、腔长和折射率一定时，
+\[
+ Q=\omega_0\frac{\text{腔内光场储能}}{\text{每秒损耗的能量}}
+ =2\pi\nu_0\tau_R=\frac{2\pi\nu_0L'}{c\delta},\qquad
+ \Delta n_t=\frac{\delta}{\sigma_{21}l}.
+\]
+\item $t<0$，开关关闭，损耗 $\delta_H$ 大，$Q$ 低，阈值 $\Delta n_t'$ 高.
+泵浦使反转积累，能量储存在介质中.
+\item $t=0$，反转接近最大时打开开关，损耗降至 $\delta$，$Q$ 升高.
+$\Delta n_t'>\Delta n_i>\Delta n_t$，光子数迅速增加，反转下降.
+\item $t=t_d$，$\Delta n=\Delta n_t$，光子数密度达峰值 $N_m$.
+此后增益小于损耗，脉冲衰减，剩余反转 $\Delta n_f<\Delta n_t$.
+\end{enumerate}
+\begin{center}
+\input{Figures/ch6-q-switch}
+\end{center}
+
+\subsection{调 \texorpdfstring{$Q$}{Q} 方法}
+% 课件 6.4 第 8--21 页
+\begin{enumerate}
+\item 主动调 $Q$ 靠外加驱动，被动调 $Q$ 靠腔内光强本身改变损耗.
+开关时间短于脉冲建立时间为快开关，长于建立时间为慢开关.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+方法 & 改变的损耗 & 控制方式 & 特点\\
+\midrule
+转镜 & 反射反馈损耗 & 主动、慢 & 插入损耗小，易出多脉冲，有机械磨损\\
+电光 & 偏振选择引起的反馈损耗 & 主动、快 & 定时准确、脉冲窄，驱动电压高\\
+声光 & 衍射损耗 & 主动 & 重复频率高，适合低增益连续泵浦\\
+染料 & 吸收损耗 & 被动 & 简单，出光时间有随机性，有残余损耗\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[resume]
+\item 电光调 $Q$. 普克尔效应中折射率变化与电场成正比，克尔效应中与电场平方成正比.
+调 $Q$ 常用线性电光效应，如 KD*P 的纵向调制、$\mathrm{LiNbO_3}$ 的横向调制.
+\begin{enumerate}
+\item 纵向加电，入射线偏振与晶体主轴成 $45^\circ$，两正交分量等幅.
+晶体厚度为 $d$，电压为 $U$，单程相位差
+\[
+ \Delta\Phi=\frac{2\pi\nu d}{c}(n_{y'}-n_{x'})
+ =\frac{2\pi\nu}{c}n_o^3\gamma_{63}U .
+\]
+\item 退压式先加电储能，撤压时出光. 加压式相反，先不加压储能，加压时恢复反馈.
+\item 单片偏振器、退压式. 加四分之一波电压，单程延迟 $\pi/2$，线偏振变为圆偏振.
+反射后再通过晶体，往返延迟 $\pi$，返回线偏振与原方向正交，被挡住.
+撤压后偏振不变，形成巨脉冲.
+\end{enumerate}
+\end{enumerate}
+% 课件 6.4 第 11--15 页，两种退压式构型.
+\Needspace{12\baselineskip}
+\begin{center}
+\input{Figures/ch6-polarizers}
+\end{center}
+\begin{noteexample*}
+若改用图中右侧两片透振方向平行的偏振器，晶体置于两者之间，仍为纵向退压式，
+晶体应相当于什么波片？说明开关过程.
+
+% 课件 6.4 第 15 页，补解依据为两平行偏振器之间仅通过一次晶体.
+应为半波片. 加压时，单次通过晶体就须使偏振方向旋转 $90^\circ$，
+故需 $\Delta\Phi=\pi$. 光被第二片偏振器挡住，低 $Q$ 储能. 撤压后偏振不变，
+光可透过两片偏振器，腔内恢复振荡.
+\end{noteexample*}
+
+\begin{enumerate}[resume]
+\item 声光调 $Q$. 加声场，布拉格衍射使一级光偏离腔轴，损耗增大.
+撤去声场，衍射损耗消失，$Q$ 升高. 声波渡越光束需要时间，通常慢于电光开关.
+\[
+ \frac{I_1}{I_i}=\sin^2\frac{\Delta\phi}2,\qquad
+ \Delta\phi=\frac{\pi}{\lambda}\sqrt{\frac{2dMP}{H}} .
+\]
+$d,H$ 为作用长度和声束高度，$M$ 为声光优值，$P$ 为声功率.
+\item 饱和吸收调 $Q$（染料调 $Q$）.
+\begin{enumerate}
+\item 两能级吸收体，简并度相同，上能级寿命为 $\tau_a$，
+\[
+ \beta=\frac{\beta^0}{1+I/I_s'},\qquad I_s'=\frac{h\nu_0}{2\sigma_{12}\tau_a}.
+\]
+\item 弱光时吸收强，反转积累. $I\uparrow\ \Rightarrow\ \beta\downarrow$，
+染料漂白，腔内光强迅速增大. 增益介质饱和，反转下降，脉冲结束.
+\item 吸收中心与增益中心一致，$I_s'<I_s$，使吸收体先饱和.
+$I_s'$ 太小，过早漂白，储能不足. 太大，开关慢.
+\end{enumerate}
+\end{enumerate}
+
+\subsection{反射式和透射式调 \texorpdfstring{$Q$}{Q}}
+% 课件 6.4 第 22--23 页
+\begin{enumerate}
+\item 反射式，能量储存在介质中. 恢复反馈后需往返 $m$ 次建立强场，时间约 $2mL'/c$.
+\item 透射式（腔倒空），能量储存在腔内光场中. 先在高 $Q$ 腔中振荡，光子数最多时突然增大输出耦合，
+约一个往返时间 $2L'/c$ 即可输出.
+\item 两者结合，先积累反转，再建立腔内强场，最后倒空输出.
+\end{enumerate}
+
+\subsection{巨脉冲的峰值功率和脉宽}
+% 课件 6.4 第 24--33 页
+\begin{enumerate}
+\item 理想阶跃开关，介质充满腔，$f_1=f_2$，总量子效率 $\eta_F=1$.
+线型取矩形，各模等振幅. 脉冲期间忽略泵浦、自发辐射和上能级非辐射弛豫.
+\item 下能级来不及排空，一次受激辐射，上减一、下加一，反转减二. 取三能级形式，
+\begin{align*}
+ \frac{\dd N}{\dd t}&=\sigma_{21}c'N\Delta n-\frac N{\tau_R}
+ =\frac N{\tau_R}\left(\frac{\Delta n}{\Delta n_t}-1\right),\\
+ \frac{\dd\Delta n}{\dd t}&=-2\sigma_{21}c'N\Delta n,\qquad
+ \Delta n_t=\frac1{\sigma_{21}c'\tau_R}.
+\end{align*}
+两式相除，消去时间，积分得
+\[
+ \frac{\dd N}{\dd\Delta n}=\frac12\left(\frac{\Delta n_t}{\Delta n}-1\right)
+ \quad\Longrightarrow\quad
+ N=N_i+\frac12\left(\Delta n_i-\Delta n+\Delta n_t\ln\frac{\Delta n}{\Delta n_i}\right).
+\]
+\item 峰值处 $\dot N=0$，$\Delta n=\Delta n_t$. 令 $x=\Delta n_i/\Delta n_t>1$，
+$0<N_i\ll N_m$. 两列行波近似等强，单端输出，透过率 $T$，光束面积 $A$，
+\[
+ \resultbox{N_m\simeq\frac{\Delta n_t}{2}(x-1-\ln x),\qquad
+ P_m=\tfrac12 h\nu_0 N_m c'AT}.
+\]
+若四能级下能级迅速排空，$\Delta n\simeq n_2$，反转方程的因子 $2$ 和
+$N_m$ 分母的 $2$ 都改为 $1$. 功率式中只有一束行波出射，仍保留 $1/2$.
+% 校注：课件 6.4 第 28 页原写 P_m∝Δn_i/Δn_t，依含对数项的精确式改为单调增加.
+\item 开时损耗固定，$x$ 越大，$P_m$ 越高. 关闭时防止提前起振，打开时减小插入损耗.
+泵浦强、上能级寿命长有利于储能. He--Ne 和普通染料激光器上能级寿命短，不宜调 $Q$.
+\item 设上升沿、下降沿半高点的反转分别为 $\Delta n_r,\Delta n_e$. 按上述三能级形式，
+\[
+ \Delta t=\Delta t_r+\Delta t_e
+ =\frac{\tau_R\Delta n_t}{2}\int_{\Delta n_e}^{\Delta n_r}
+ \frac{\dd\Delta n}{\Delta n\,N(\Delta n)}.
+\]
+$\Delta t\sim\tau_R$，$x$ 增大时脉宽减小，前沿较陡. 实际泵浦不均匀，各处脉冲建立时间不同，
+开关也需要时间，实测脉冲常偏宽. 粗估 $P_m\simeq E/\Delta t$.
+\end{enumerate}
+
+% 课件 6.4 第 32 页，补解据双向光场的输出功率.
+\Needspace{8\baselineskip}
+\begin{noteexample*}
+调 $Q$ 激光器 $\lambda_0=1.06\,\mathrm{\mu m}$，$N_m=10^{18}\,\mathrm{cm^{-3}}$，
+$\eta=1$，$A=0.1\,\mathrm{cm^2}$.
+求 $T=0.01$ 时的峰值功率. 若其余参数不变而 $T=0.02$，峰值功率如何变化？怎样提高峰值功率？
+
+代入 $N_m=10^{24}\,\mathrm{m^{-3}}$、$A=10^{-5}\,\mathrm{m^2}$，
+$P_m=\dfrac{hc}{2\lambda_0}N_m c'AT\simeq2.81\,\mathrm{MW}$.
+$N_m$ 不变，透过率加倍，$P_m$ 增至 $5.63\,\mathrm{MW}$.
+增大 $N_m,A$ 或适当提高 $T$ 都可提高 $P_m$. 实际增大 $T$ 会提高阈值，须重新计算 $N_m$.
+\end{noteexample*}
+
+\section{锁模}
+% 课件 6.5 第 1--14 页
+\subsection{锁模原理}
+\begin{enumerate}
+\item 自由运转，纵模初相位无固定关系，叠加后强度无规则起伏.
+\item 锁模，纵模频率等间隔，相邻纵模初相位差固定，叠加后输出等间隔短脉冲.
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\begin{noteexample*}
+三个等振幅、初相位为零的模，频率分别为 $\nu_1,2\nu_1,3\nu_1$，求叠加的电场及其周期.
+
+取 $u=2\pi\nu_1t$，有 $E(t)=E_0(\cos u+\cos2u+\cos3u)=E_0(1+2\cos u)\cos2u$.
+$t=0,1/\nu_1$ 时三者同相，场强为 $3E_0$.
+$t=1/(3\nu_1),2/(3\nu_1)$ 时，三个分量分别为 $-E_0/2,-E_0/2,E_0$，总场为零.
+周期为 $1/\nu_1$.
+\end{noteexample*}
+
+\begin{enumerate}[resume]
+\item $M=2N+1$ 个等振幅纵模，$q=-N,\ldots,N$ 为相对中心模的序数.
+\[
+ \omega_q=\omega_0+q\Omega,\quad \varphi_q=\varphi_0+q\beta,\quad
+ \Omega=2\pi\Delta\nu_q=\frac{\pi c}{L'},\quad \theta=\Omega t+\beta.
+\]
+按等比级数求和，
+\[
+ E(t)=E_0 e^{i(\omega_0t+\varphi_0)}A,\qquad
+ A=\sum_{q=-N}^N e^{iq\theta}
+ =e^{-iN\theta}\frac{1-e^{iM\theta}}{1-e^{i\theta}}
+ =\frac{\sin(M\theta/2)}{\sin(\theta/2)}.
+\]
+\item $\theta=2k\pi$ 时取极限，包络峰值 $ME_0$. $\beta$ 只改变脉冲出现的时刻.
+相邻主峰间有 $2N$ 个零点和 $2N-1$ 个次峰.
+\end{enumerate}
+\begin{center}
+\input{Figures/ch6-mode-locking}
+\end{center}
+
+\subsection{锁模脉冲的特性}
+\begin{enumerate}
+\item 等幅锁模，平均强度 $MI_0$，峰值 $M^2I_0$，$P_m=M\overline P$. $I_0$ 为单模强度.
+\item 主脉冲间隔为腔的往返时间，$\displaystyle T_0=\frac{2\pi}{\Omega}=\frac1{\Delta\nu_q}=\frac{2L'}c$.
+\item 用主峰到第一零点的时间差估算脉宽，
+\[
+ \resultbox{\tau\simeq\frac{T_0}{M}
+ =\frac{1}{M\Delta\nu_q}\simeq\frac1{\Delta\nu_{\mathrm{osc}}}
+ \simeq\frac1{\Delta\nu_F}} .
+\]
+最后一步要求锁模频带覆盖主要荧光线宽.
+\item 加长腔，$\Delta\nu_q\downarrow$，$M\uparrow$，$T_0\uparrow$. 带宽不变时 $\tau$ 基本不变.
+增大可用带宽，$M\uparrow$，$\tau\downarrow$.
+\end{enumerate}
+
+\subsection{锁模方法}
+% 课件 6.5 第 15--20 页
+\begin{enumerate}
+\item 主动锁模. 调幅角频率取纵模角频率间隔 $\Omega$，调幅系数为 $M_a$，
+\begin{align*}
+ E(t)&=E_0(1+M_a\cos\Omega t)\cos(\omega_0t+\varphi_0)\\
+ &=E_0\cos(\omega_0t+\varphi_0)+\frac{M_a E_0}{2}
+ \sum_{\pm}\cos[(\omega_0\pm\Omega)t+\varphi_0].
+\end{align*}
+边带与邻模耦合，锁定相位. 调相锁模用电光效应引入附加相位 $\delta_\varphi\cos\Omega t$.
+\item 被动锁模，饱和吸收体对弱光损耗大、强光损耗小.
+多次往返，保留强尖峰，削弱背景及前后沿，形成超短脉冲. 另有自锁模、同步泵浦锁模.
+\item 调 $Q$ 靠积累反转、集中释放，脉宽通常为纳秒量级.
+锁模靠多纵模周期性同相叠加，宽带介质可得皮秒、飞秒脉冲.
+\end{enumerate}
+
+\subsection{时间带宽积}
+\begin{enumerate}
+\item 谱宽 $\Delta\nu$ 和脉宽 $\tau$ 均取强度半高全宽.
+无啁啾的变换极限高斯脉冲满足
+$\Delta\nu\,\tau=2\ln2/\pi\simeq0.441$（课件取 $0.4412$）.
+% 校注：课件 6.5 第 20 页原稿将 2√2 ln2/π 写为 0.626，依算式改为约 0.624.
+课件相位调制模型给出 $\Delta\nu\,\tau=2\sqrt2\ln2/\pi\simeq0.624$.
+\item 频率啁啾，脉冲瞬时频率随时间变化. 线性变化称线性啁啾.
+同一高斯谱，有啁啾时脉宽较大，时间带宽积大于变换极限.
+\end{enumerate}
+
+% 课件 6.5 第 21 页，作业 14.
+\Needspace{5\baselineskip}
+\begin{noteexample*}
+幅度调制锁模 He--Ne 激光器的光谱近似高斯型，谱宽为 $600\,\mathrm{MHz}$，
+按变换极限求脉冲宽度.
+
+$\tau\simeq0.4412/(600\times10^6)\,\mathrm s\simeq0.74\,\mathrm{ns}$.
+\end{noteexample*}
+
+% 课件 6.5 第 22 页，作业 15.
+\Needspace{5\baselineskip}
+\begin{noteexample*}
+一锁模氩离子激光器腔长 $1\,\mathrm m$，多普勒线宽 $6000\,\mathrm{MHz}$，
+未锁模时平均输出功率为 $3\,\mathrm W$. 粗估锁模后的峰值功率、脉宽和脉冲间隔.
+
+\examplesolution 取 $L'\simeq L$，等幅，平均功率不变.
+$\Delta\nu_q=c/(2L)=150\,\mathrm{MHz}$，$M\simeq6000/150=40$，
+\[
+ P_m\simeq40\times3\,\mathrm W=120\,\mathrm W,\qquad
+ \tau\simeq\frac1{\Delta\nu_D}=0.167\,\mathrm{ns},\qquad
+ T_0=\frac1{\Delta\nu_q}=6.67\,\mathrm{ns}.
+\]
+\end{noteexample*}

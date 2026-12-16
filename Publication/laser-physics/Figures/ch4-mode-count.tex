@@ -1,0 +1,27 @@
+% !TeX program = xelatex
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,curve/.style={very thick,teal!75!black},guide/.style={thin,black!50,densely dashed},highlight/.style={thick,orange!75!black}]
+  \draw[->] (0,0)--(9.5,0) node[right] {$\nu$};
+  \draw[->] (0,0)--(0,2.65) node[left] {$g^0$};
+  \draw[highlight] (0,.92) node[left] {$g_t$}--(9.3,.92);
+  \draw[curve] plot[domain=.2:9.2,samples=80] (\x,{2.35*exp(-.15*(\x-4.7)^2)});
+  \foreach \x in {2.20,7.20} \draw[guide] (\x,-.2)--(\x,2.82);
+  \draw[<->] (2.2,2.77)--node[midway,fill=white,inner sep=1.5pt] {$\Delta\nu_{\rm osc}$} (7.2,2.77);
+  \draw (0,-.95) node[left] {纵模谱}--(9.3,-.95);
+  \foreach \i in {-4,...,4} {
+     \pgfmathsetmacro{\x}{4.7+\i}
+     \ifnum\i<3 \ifnum\i>-3
+        \draw[curve] (\x,-.95)--(\x,-.37);
+        \draw[guide] (\x,0)--(\x,{2.35*exp(-.15*\i*\i)});
+        \fill[teal!75!black] (\x,{2.35*exp(-.15*\i*\i)}) circle (1.5pt);
+     \else \draw[black!50] (\x,-.95)--(\x,-.37); \fi
+     \else \draw[black!50] (\x,-.95)--(\x,-.37); \fi
+  }
+  \node[below] at (4.7,-.95) {$\nu_0$};
+  \draw[<->] (5.7,-.69)--(6.7,-.69) node[midway,below=6pt] {$\Delta\nu_q$};
+\end{tikzpicture}
+\end{document}

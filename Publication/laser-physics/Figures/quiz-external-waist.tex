@@ -1,0 +1,19 @@
+% !TeX program = xelatex
+\documentclass[border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[dashed,->] (-.18,0)--(5,0) node[right] {$z$};
+\draw[black!55,densely dotted] (0,-.75)--(0,.75);
+\foreach \xx/\rr/\zz in {2/-/d,4/+/2d}{
+  \draw[very thick,accent] (\xx-.23,-.78) .. controls (\xx+.075,-.37) and (\xx+.075,.37) .. (\xx-.23,.78);
+  \node[below] at (\xx,-.82) {$z=\zz$};
+}
+\node[above] at (1.55,.85) {$R_1=-|R|$};
+\node[above] at (4.1,.85) {$R_2=|R|$};
+\node[below] at (0,-.82) {$z=0$};
+\end{tikzpicture}
+\end{document}

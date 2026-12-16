@@ -1,0 +1,797 @@
+% !TeX root = ../main.tex
+\reviewchapter{参考答案}{ans}{q}{题目}
+
+\reviewgroup{mid}{期中小测}
+% 期中小测照片 1，依 2.1 强度衰减、2.2 光线传输矩阵与稳定判据补解.
+\begin{reviewlist}
+\reviewitem{mid-retention} 每往返一次各反射一次，保留比例为 $r_1r_2=0.96$.
+两周后 $I/I_0=0.96^2=0.9216$.
+往返时间 $t_R=2L/c=6.67\,\mathrm{ns}$，$10\,\mathrm{ns}$ 相当于往返 $1.5$ 周.
+按腔内能量的平均指数衰减，
+\[
+ \frac{I(t)}{I_0}=(r_1r_2)^{t/t_R}=0.96^{1.5}\simeq0.9406.
+\]
+若追踪一个短光包，只有碰到透射镜时才损失能量. 此时还需指定出发位置和方向，
+三次反射中遇到透射镜一次或两次，分别剩 $0.96$ 或 $0.9216$.
+\reviewitem{mid-focus} 按列向量 $(x,\theta)^{\mathsf T}$，先传播 $F$，再过透镜，最后传播 $F$.
+矩阵按光路从右向左相乘，
+\[
+ \begin{pmatrix}1&F\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-1/F&1\end{pmatrix}
+ \begin{pmatrix}1&F\\0&1\end{pmatrix}
+ =\begin{pmatrix}0&F\\-1/F&0\end{pmatrix}.
+\]
+\reviewitem{mid-decay} （1）一周内分布损耗作用 $2L$，镜面因子各乘一次，故
+\[
+ e^{-2\delta}=r_1r_2e^{-2\alpha L},\qquad
+ \delta=\alpha L-\tfrac12\ln(r_1r_2)=0.02-\tfrac12\ln0.96=0.04041.
+\]
+（2）令 $e^{-t_R/\tau_R}=e^{-2\delta}$，得
+$\tau_R=L/(c\delta)=1.65\times10^{-7}\,\mathrm s\approx165\,\mathrm{ns}$.
+\reviewitem{mid-stable} 平行板内的傍轴角约为外部的 $1/n$，光线横移等效于在空气中传播 $l/n$.
+用 $L_{\rm e}=L-l+l/n=1.0\,\mathrm m$，取凹镜为正、凸镜为负，
+\[
+ g_1g_2=\left(1-\frac{1}{3}\right)\left(1+\frac{1}{2}\right)=1.
+\]
+这是\textbf{临界腔}，在稳定区边界. 用光程 $L'=L-l+nl$ 会把相位问题和稳定性问题混淆.
+% 期中小测照片 2，依 2.2、2.6、2.8、2.12，展开环形腔后用波前连续性补解.
+\reviewitem{mid-ring} 沿光路展开，把相邻两次通过透镜之间的路程作为一个周期.
+\begin{enumerate}
+\item 平面镜只折转光路. 从刚过透镜出发，走完 $d+2d+2d+d=6d$ 再过透镜，
+\[
+ M=\begin{pmatrix}1&0\\-1/F&1\end{pmatrix}\begin{pmatrix}1&6d\\0&1\end{pmatrix},
+ \qquad \left|\tfrac12\operatorname{tr} M\right|=|1-3d/F|<1.
+\]
+故 $0<d/F<2/3$. 环形腔绕一圈只过透镜一次.
+\item 展开的相邻透镜等价，束腰在它们的中点，即距透镜沿光路 $3d$ 的 \textbf{3 号镜}处.
+\item 令 $s=3d=0.60\,\mathrm m$，透镜前后曲率等大反号.
+由 $1/R_{\text{后}}=1/R_{\text{前}}-1/F$ 得 $|R|=2F=1.20\,\mathrm m$.
+代入 $|R|=s+f^2/s$ 得瑞利长度 $f=\sqrt{s(2F-s)}=0.60\,\mathrm m$，故
+\[
+ w=\sqrt{\frac{\lambda_0 f}{\pi}\left(1+\frac{s^2}{f^2}\right)}
+   =\sqrt{\frac{600\times10^{-9}\times1.20}{\pi}}\,\mathrm m
+   =0.479\,\mathrm{mm}.
+\]
+\end{enumerate}
+\reviewfinish\Needspace{10\baselineskip}
+\reviewitem{mid-spheres} 束腰在腔外，两镜位于同一侧，镜间距为 $d$.
+\begin{enumerate}
+\item 令束腰处 $z=0$，向右取正，
+取波前曲率的大小，
+\[
+ |R|=d+\frac{f^2}{d}=2d+\frac{f^2}{2d}
+ \quad\Longrightarrow\quad f^2=2d^2,\qquad |R|=3d,\qquad d/|R|=1/3.
+\]
+验算 $g_1g_2=(1+1/3)(1-1/3)=8/9$，在稳定区内.
+\item $w^2(z)=w_0^2(1+z^2/f^2)$，故
+$w_1/w_2=\sqrt{(1+1/2)/(1+2)}=1/\sqrt2$.
+\end{enumerate}
+% 期中小测照片 3，依 2.1 纵模公式与无源腔线宽补解.
+\reviewitem{mid-index} $q=2\eta L/\lambda=1/(514\times10^{-9})\simeq1.9455253\times10^6$.
+按给定数据取最近整数为 $1\,945\,525$. 波长只给到纳米，不能据此唯一确定实际的个位数.
+\reviewitem{mid-fp} 分别读出峰间距、单峰宽度和峰的中心频率.
+\begin{enumerate}
+\item 两峰中心相距 $\Delta\nu_q=125\,\mathrm{MHz}$，
+故 $L=c/(2\Delta\nu_q)=1.20\,\mathrm m$.
+\item 单峰半高全宽为 $\Delta\nu_c=2.5\,\mathrm{MHz}$，
+故 $\tau_R=1/(2\pi\Delta\nu_c)=63.7\,\mathrm{ns}$.
+\item 峰位 $\nu=5\times10^{14}\,\mathrm{Hz}$，故 $\lambda_0=c/\nu=600\,\mathrm{nm}$.
+\end{enumerate}
+若图中两峰只是外接扫描 F-P 分析仪的重复透射级次，前两问所得是分析腔参数，
+不能单凭它们反推另一台激光器的腔长和光子寿命.
+\end{reviewlist}
+
+\reviewgroup{test}{第三、四章小测}
+% 《第三、四章-小测-2026》第 1 页. 依 3.2、3.4、4.1、4.3、4.5 补解.
+\quiztype{选择题}
+\begin{reviewlist}
+\reviewitem{test-steady} \textbf{B}. 稳态要求一周后光强不变，$g(I)l=\delta$.
+小信号增益只用来判断能否从弱光起振.
+\reviewitem{test-invert} \textbf{B}. $n_2>(f_2/f_1)n_1$，而 $f_1 B_{12}=f_2 B_{21}$，
+所以非零共振光场下 $n_2W_{21}>n_1W_{12}$.
+\reviewitem{test-doppler} \textbf{A}. 高斯峰值为
+$\tilde g_D(\nu_0,\nu_0)=2\sqrt{\ln2/\pi}/\Delta\nu_D
+=0.9394/(53\times10^6)\,\mathrm s=1.77\times10^{-8}\,\mathrm s$.
+线型函数对频率积分为 1，量纲为 $\mathrm{Hz^{-1}}$.
+\reviewitem{test-limit} \textbf{A}. 进入振荡模的自发辐射具有随机相位，引起相位扩散，形成固有线宽.
+\reviewitem{test-res} \textbf{B}. 固定入射光强 $I$，$I_s$ 最小时 $I/I_s$ 最大，
+反转粒子数降低的比例也最大.
+\reviewitem{test-threshold} \textbf{按固定腔的阈值增益理解，选 B}. 单程损耗 $\delta$ 决定
+$g_t=\delta/l$，又有 $\tau_R=L'/(c\delta)$、$Q=2\pi\nu\tau_R$.
+调泵浦能改变实际 $g^0$，并不改变该腔的 $g_t$.
+若把「阈值参数」泛指起振判据，则四项都能进入 $g^0\ge g_t$ 的讨论，题干需限定所指.
+\reviewitem{test-small} \textbf{按同一介质、同一跃迁、固定线型和总粒子数密度，选 B}.
+激发功率改变 $\Delta n^0$，从而改变 $g^0=\sigma_{21}\Delta n^0$.
+若还允许改变粒子浓度、温度或气压，粒子数密度和线宽也能影响增益.
+\end{reviewlist}
+\quiztype{填空题}
+% 同卷第 1--2 页. 用 2.1、1.3、3.3、3.5、4.1--4.3 的定义补解.
+\begin{reviewlist}
+\reviewitem{test-tau} $63.7$. $\tau_R=(2\pi\Delta\nu_c)^{-1}=(2\pi\times2.5\times10^6)^{-1}\,\mathrm s$.
+\reviewitem{test-total} $ATI/2$. 两束相向行波强度近似相等，只有朝向输出镜的一束透出，$I^+\simeq I/2$.
+\reviewitem{test-exp} $e^{-\alpha l}$，$\ln3/l$. 分别积分 $\dd I/I=-\alpha\dd z$ 和 $\dd I/I=g\dd z$，
+后者给出 $3=e^{gl}$. 若另有独立损耗 $\alpha$，$\ln3/l$ 是净增益系数.
+\reviewitem{test-nd} \textbf{轴向空间烧孔}. 驻波波腹处反转粒子消耗快，波节附近的剩余反转可供别的纵模使用.
+\reviewitem{test-hole} \textbf{光谱烧孔}. 强光只显著消耗与它接近共振的粒子群，反转分布在频率轴上局部凹陷.
+\reviewitem{test-rate} 令 $E_2$ 为激光上能级，$E_1$ 为基态. 按课件三能级图，
+\[
+ \dot n_2=n_1W_{12}-n_2W_{21}-n_2(A_{21}+S_{21})+n_3 S_{32}.
+\]
+按题意把所有无辐射跃迁置零，即
+$\dot n_2=n_1W_{12}-n_2(W_{21}+A_{21})$.
+若只忽略上能级的无辐射损耗，仍以有效泵浦速率 $R_2$ 向它供给粒子，右端还须加
+$R_2=n_3 S_{32}$，这相当于保留了 $3\to2$ 的快速弛豫.
+\reviewitem{test-loss} $0.0819\,\mathrm{m^{-1}}$.
+由 $r_1r_2\exp[2(g_t-\alpha)L]=1$ 得
+$g_t=0.02-\ln(0.94)/(2\times0.5)=0.08188\,\mathrm{m^{-1}}$.
+\end{reviewlist}
+\quiztype{计算题}
+% 同卷第 2 页，依 3.2 线型归一化、3.3 发射截面、3.4 饱和及 4.1--4.3 阈值与输出补解.
+\begin{reviewlist}
+\reviewitem{test-lorentz} 自然加宽是洛伦兹线型. 令 $\gamma=\Delta\nu_N/2$，
+\[
+ \tilde g_N(\nu,\nu_0)=\frac{\gamma/\pi}{(\nu-\nu_0)^2+\gamma^2},\quad
+ \tilde g_N(\nu_0,\nu_0)=\frac{2}{\pi\Delta\nu_N}.
+\]
+在 $\nu-\nu_0=\gamma$ 处，分母是中心的两倍，故函数值为
+$1/(\pi\Delta\nu_N)=3.18\times10^{-9}\,\mathrm s$，比值为 $1/2$.
+\reviewitem{test-triangle} 三角线型的归一化决定峰高，峰高又决定发射截面.
+\begin{enumerate}
+\item 先用 $c=3.00\times10^{10}\,\mathrm{cm/s}$ 换算频率宽度，
+$\Delta\nu_H=c\Delta\tilde\nu_H=6.0\times10^{10}\,\mathrm{Hz}$.
+三角形的底宽为半高全宽的两倍，面积为 1，故峰高为 $1/\Delta\nu_H$.
+由 $\tau_s=1/A_{21}$ 和 $n=1$ 得
+\[
+ \sigma_{21}(\nu_0)
+ =\frac{\lambda_0^2}{8\pi\tau_s\Delta\nu_H}
+ =\frac{(1.06\times10^{-6})^2}{8\pi(2\times10^{-4})(6.0\times10^{10})}\,\mathrm{m^2}
+ =3.73\times10^{-21}\,\mathrm{m^2}.
+\]
+\item 按中心单模、下能级快速抽空、输出镜无吸收，$T=1-0.98=0.02$.
+四能级小信号增益正比于泵浦功率，故 $g^0/g_t=2$.
+\[
+ I_s=\frac{hc}{\lambda_0\sigma_{21}\tau_2}
+ =2.52\times10^5\,\mathrm{W/m^2},\qquad
+ I=I_s(g^0/g_t-1)=I_s.
+\]
+面积 $A=5.0\times10^{-7}\,\mathrm{m^2}$，于是
+$P_{\rm out}\simeq ATI/2=1.26\,\mathrm{mW}$.
+此处 $I$ 是两个方向的总光强.
+\end{enumerate}
+\reviewitem{test-saturation} $I/I_s=0.5$，故 $g(I)=0.1/(1+0.5)=0.0667\,\mathrm{m^{-1}}$.
+若给出的损耗按全腔单位长度计且已含镜损耗，则单程
+\[
+ g(I)l=0.0667\times0.8\simeq0.0533>0.05\times1=\delta.
+\]
+\textbf{尚未达到稳态}，光强还会增加. 反算 $g_t=0.05/0.8=0.0625\,\mathrm{m^{-1}}$，
+$I_{\text{稳}}=I_s(g^0/g_t-1)=6.0\times10^3\,\mathrm{W/m^2}$.
+若损耗已折算到增益段，直接比较 $0.0667>0.05$，结论相同.
+若另有未计的腔镜损耗，必须先补入 $\delta$. 曲率半径用于判断几何稳定性，不能代替增益平衡.
+\reviewitem{test-count} 按多普勒高斯线型，忽略其他损耗和模式间竞争，设 $g_m=g^0(\nu_0)=0.20\,\mathrm{m^{-1}}$.
+\begin{enumerate}
+\item 单程损耗 $\delta=-\tfrac12\ln0.95=0.02565$，$g_t=\delta/L$.
+令 $g_m\exp[-4\ln2\,(\nu-\nu_0)^2/\Delta\nu_D^2]=g_t$，解得两交点间距
+\[
+ B(L)=\Delta\nu_D\sqrt{\frac{\ln(g_m L/\delta)}{\ln2}},\qquad
+ B(1\,\mathrm m)=1.377\,\mathrm{GHz}.
+\]
+纵模间隔 $c/(2L)=150\,\mathrm{MHz}$，跨度比为 $9.18$，最多容纳
+$\lfloor9.18\rfloor+1=\mathbf{10}$ 个纵模. 若恰有一模居中，左右各 4 个，共 9 个.
+\item 中心模须高于阈值，相邻模应在带外，故 $g_m L>\delta$ 且 $c/(2L)>B(L)/2$.
+若按课件的固定振荡带宽估算，取上一问的 $B$，得到 $L<c/B\simeq0.218\,\mathrm m$.
+\par 若缩腔后介质仍充满全腔，镜面和单位长度增益不变，则阈值也随 $L$ 改变.
+下限为 $\delta/g_m=0.1282\,\mathrm m$，上限由 $L B(L)=c$ 求得，
+即 $0.1282\,\mathrm m<L<0.3242\,\mathrm m$（端点取近似值）.
+还须微调腔长使 $2L\nu_0/c$ 为整数. 两种上限对应的固定量不同.
+\end{enumerate}
+\end{reviewlist}
+
+\reviewgroup{ch1}{激光的基本原理}
+\quiztype{模式计数与相干性}
+\begin{reviewlist}
+% 课件 1.1 第 27 页，按波矢空间计数补解
+\reviewitem{ch1-cavity} 两个偏振都计入时 $\dd N=(8\pi\nu^2/c^3)V\dd\nu$.
+用 $\nu=c/\lambda$ 换元，得到
+\[
+ N\simeq\frac{8\pi V\Delta\lambda}{\lambda^4}
+ =\frac{8\pi\times10^{-6}\times10^{-8}}{(60\times10^{-9})^4}=1.94\times10^{16}.
+\]
+若按对称波长区间精确积分，则
+$N=(8\pi V/3)[(55\,\mathrm{nm})^{-3}-(65\,\mathrm{nm})^{-3}]=1.98\times10^{16}$.
+% 课件 1.2 第 17 页，原数值有误，校注见正文
+\reviewitem{ch1-balance} 两个过程的初态相同，光子能量也相同. 比值为
+$B_{21}\rho_\nu/A_{21}=[\exp(hc/\lambda k_{\rm B}T)-1]^{-1}$.
+代入 $500\,\mathrm{nm}$ 和 $1500\,\mathrm K$ 得 $4.6\times10^{-9}$.
+% 课件 1.3 第 2 页，依普朗克分布补算
+\reviewitem{ch1-thermal} 将各波长换成米，代入 $\bar n=(e^{hc/(\lambda k_{\rm B}T)}-1)^{-1}$，
+得 $6.25\times10^3$、$0.816$、$1.76\times10^{-35}$.
+$\bar n=1$ 时指数函数等于 2，因此
+$T=hc/(\lambda k_{\rm B}\ln2)=2.08\times10^4\,\mathrm K$.
+% 课件 1.4--1.5 第 15 页，依窄带换算补解
+\reviewitem{ch1-length} $\Delta\lambda=10^{-18}\,\mathrm m$，所以
+$\Delta\nu\simeq c\Delta\lambda/\lambda^2=749\,\mathrm{Hz}$，
+$L_c\simeq c/\Delta\nu\simeq4.00\times10^5\,\mathrm m$，约 $400\,\mathrm{km}$.
+\end{reviewlist}
+\quiztype{受激辐射与光放大}
+% 课件 1.4--1.5 第 19--20 页，依热平衡条件、爱因斯坦关系和相格计数补解
+\begin{reviewlist}
+\reviewitem{ch1-thermal-stim} \textbf{受激吸收}. 利用 $B_{12}/B_{21}=f_2/f_1$ 和玻尔兹曼分布，
+$n_2W_{21}/(n_1W_{12})=e^{-h\nu/(k_{\rm B}T)}<1$. 两者相差的速率正好由自发辐射补偿.
+\reviewitem{ch1-dominance} 由 $\rho_\nu=n_\nu h\nu\bar n$ 和 $A_{21}=B_{21}n_\nu h\nu$，
+$W_{21}/A_{21}=\bar n>1$. 比较的只是两个发光过程，要有净放大还需反转.
+\reviewitem{ch1-pop} 受激发射多于受激吸收，要求 $n_2B_{21}>n_1B_{12}$，即 $n_2/f_2>n_1/f_1$.
+只有 $f_1=f_2$ 时才简化为 $n_2>n_1$.
+\reviewitem{ch1-sat} 强光消耗反转，增益随光强增加而降低.
+由 $g(I)=g^0/(1+I/I_s)$，$I_s$ 是使增益降至同频小信号值一半的光强.
+\reviewitem{ch1-photon} 平均每态光子数，也即每模或每相格的平均光子数，
+在给定带宽、方向和偏振下也可按每相干体积计. 高简并度意味着许多光子集中于同一模式，
+相干光强大. 相干长度还取决于谱宽，不能单从功率判断.
+\reviewitem{ch1-single} 体积 $V$、窄带宽 $\Delta\nu$ 内容纳 $M\simeq n_\nu V\Delta\nu$ 个模式.
+把总自发速率均分，单模得到 $A_{21}/M$. 一个光子给该频带贡献的平均单色能量密度是
+$h\nu/(V\Delta\nu)$，故它引起的受激速率为
+\[
+ B_{21}\frac{h\nu}{V\Delta\nu}=\frac{A_{21}}{n_\nu V\Delta\nu}=\frac{A_{21}}{M}.
+\]
+\reviewitem{ch1-width} $p=h/\lambda$，故 $\Delta p\simeq h\Delta\lambda/\lambda^2$.
+按 $\Delta x\Delta p\sim h$ 估计，
+$\Delta x\sim\lambda/(\Delta\lambda/\lambda)=5\,\mathrm m$.
+这是波列长度的量级，题面没有给出确定均方根宽度所需的波包形状.
+\reviewitem{ch1-uv} 本题用 $1\to0$ 表示辐射跃迁，取 $\lambda=10^{-7}\,\mathrm m$.
+\begin{enumerate}
+\item 按每赫兹能量密度定义 $B$，则
+$A_{10}/B_{10}=8\pi h/\lambda^3=1.665\times10^{-11}\,\mathrm{J\,m^{-3}\,Hz^{-1}}$，
+所以 $B_{10}=6.00\times10^{16}\,\mathrm{m^3\,J^{-1}\,s^{-2}}$.
+\item 由 $W_{10}=B_{10}\rho_\nu$，若「大 3 倍」指差额为 $3A_{10}$，
+则 $W_{10}=4A_{10}$，$\rho_\nu=6.66\times10^{-11}\,\mathrm{J\,m^{-3}\,Hz^{-1}}$.
+若题意是「为自发的 3 倍」，则取 $3A_{10}/B_{10}=5.00\times10^{-11}\,\mathrm{J\,m^{-3}\,Hz^{-1}}$.
+若要求至少达到相应倍数，这两个值分别为下限.
+\end{enumerate}
+\end{reviewlist}
+
+\reviewgroup{ch2}{开放式光腔}
+\quiztype{光腔损耗与稳定性}
+\begin{reviewlist}
+% 课件 2.1 第 16、19–20、22–25 页. 按强度的指数衰减定义补足计算.
+\reviewitem{ch2-loss} 一次往返有 $I_1/I_0=r_1r_2=e^{-2\delta}$，故
+$\delta=-\tfrac12\ln(r_1r_2)$. 无其他损耗时 $r_j=1-t_j$，展开 $\ln(1-t_j)\simeq-t_j$，
+得 $\delta\simeq(t_1+t_2)/2$.
+\reviewitem{ch2-lifetime} $t$ 到 $t+\dd t$ 间损失的光子占初始总数的比例为
+$-\dd N/N_0=e^{-t/\tau_R}\dd t/\tau_R$. 以此加权，分部积分得
+\[
+ \bar t=\int_0^\infty t\,e^{-t/\tau_R}\frac{\dd t}{\tau_R}
+ =[-te^{-t/\tau_R}]_0^\infty+\int_0^\infty e^{-t/\tau_R}\dd t=\tau_R .
+\]
+\reviewitem{ch2-he-ne} 用对数式 $\delta=-\tfrac12\ln 0.98=0.01010$，
+$\tau_R=L/(c\delta)=3.30\times10^{-7}\,\mathrm s$，
+$Q=2\pi c\tau_R/\lambda=9.83\times10^8$，
+$\Delta\nu_c=1/(2\pi\tau_R)=4.82\times10^5\,\mathrm{Hz}$.
+课件先取 $\delta\simeq0.01$，故后两项约为 $9.93\times10^8$ 和 $4.78\times10^5\,\mathrm{Hz}$.
+\reviewitem{ch2-tilt} 前 $m$ 个正奇数和为 $m^2$，故 $2\beta Lm^2\simeq D$.
+取 $\beta$ 为倾角的绝对值（弧度），
+\[
+ m\simeq\sqrt{\frac{D}{2\beta L}},\qquad
+ \tau_\beta\simeq\frac{2Lm}{c}=\frac1c\sqrt{\frac{2DL}{\beta}},\qquad
+ \delta_\beta\simeq\frac{L}{c\tau_\beta}=\sqrt{\frac{\beta L}{2D}}.
+\]
+\reviewitem{ch2-diffraction} 半径展宽约 $L\theta$，若 $L\theta\ll a$，
+则溢出环带的面积分数约为 $2\pi a L\theta/(\pi a^2)\simeq1.22 L\lambda/a^2=1.22/N$.
+小损耗时指数因子与此同量级. 不能据此精算具体横模的损耗.
+% 课件 2.2 第 5、7、12 页；按传播顺序及折射定律补推.
+\reviewitem{ch2-prop} 先传播后折射，$T=H(F)P(d)=\left(\begin{smallmatrix}1&d\\-1/F&1-d/F\end{smallmatrix}\right)$.
+故 $r_2=r_0+d\theta_0$，$\theta_2=\theta_0-(r_0+d\theta_0)/F$.
+\reviewitem{ch2-reverse} 逆传输先用 $T^{-1}$，交换传播方向后，输入、输出的斜角都要反号.
+令 $J=\operatorname{diag}(1,-1)$，则
+$T_{\rm rev}=JT^{-1}J=\left(\begin{smallmatrix}D&B\\C&A\end{smallmatrix}\right)$.
+\reviewitem{ch2-slab} 入口折射角 $\theta_2=\eta_1\theta_1/\eta_2$，光线在板内升高 $d\theta_2$，
+出板时倾角恢复为 $\theta_1$. 因此
+$T=\left(\begin{smallmatrix}1&d\eta_1/\eta_2\\0&1\end{smallmatrix}\right)$，
+等效长度为 $d\eta_1/\eta_2$.
+% 课件 2.2 第 20、21 页；补解依据为 g 参数判据及平板等效长度.
+\reviewitem{ch2-stability} 以米为单位，$R_1=-2,\ R_2=3$.
+空腔 $g_1g_2=(1+1/2)(1-1/3)=1$，为临界腔.
+插板后 $L_{\rm eff}=1-0.5+0.5/2=0.75\,\mathrm m$，
+$g_1g_2=(1+0.75/2)(1-0.75/3)=33/32>1$，成为非稳定腔.
+\reviewitem{ch2-symmetric} 由 $0<(1-L/R)^2<1$ 得 $R>L/2,\ R\ne L$（有限凹镜）.
+$R=L$ 时 $T=-\mathbf I$，按傍轴光线有界计入后，范围为 $L/2<R<\infty$.
+% 课件 2.2 第 23 页；按周期透镜波导补图和往返矩阵.
+\Needspace{10\baselineskip}
+\reviewitem{ch2-paths} 上图是双凹腔从左镜反射后到下一次在左镜反射后的展开光路.
+下图是环形腔从左下镜出发沿底边向右绕行一周的展开光路.
+\par\nobreak\centerline{\input{Figures/ch2-unfolded}}
+记 $P(d)$ 为传播 $d$ 的矩阵，$H(F)$ 为薄透镜矩阵. 左图一个往返经过中央透镜两次，
+\[
+ T=\big[H(R/2)P(L/2)H(F)P(L/2)\big]^2 .
+\]
+须用完整矩阵的半迹判稳，简单两镜判据遗漏了透镜的作用.
+右图平面镜在展开光路中无聚焦作用，$T=P(2L/5)P(4L/5)P(L)=P(11L/5)$.
+\end{reviewlist}
+
+% 课件 2.3、2.4 第 21–25 页，按自再现定义及本征方程补理由.
+\quiztype{自再现模与迭代法\quad 判断}
+\begin{reviewlist}
+\reviewitem{ch2-j1} 错. 不同横模落到镜外的能量不同，衍射有选择性.
+\reviewitem{ch2-j2} 对. 场乘以同一个复常数，归一化后的振幅分布和各点相对相位都不变.
+\reviewitem{ch2-j3} 错. 本课的有限孔径平面腔通常用数值迭代求解.
+\reviewitem{ch2-j4} 对. $\arg(1/\gamma)=-kL+\Delta\varphi$，$\arg\gamma$ 与它互为相反数.
+\reviewitem{ch2-j5} 对. 反复衍射使各点的场相互关联，并优先保留低损耗的自再现模.
+\end{reviewlist}
+\quiztype{填空}
+\begin{reviewlist}
+\reviewitem{ch2-b1} 本征函数 $u$，复本征值. 按 $\mathcal Ku=u/\gamma$ 写，传播算子实际乘子是 $1/\gamma$.
+\reviewitem{ch2-b2} $2q\pi$，$q$ 为整数. 返回时场与出发时同相，$e^{i2q\pi}=1$.
+\reviewitem{ch2-b3} 衍射. 衍射到孔径外的能量无法再参与下一次渡越.
+\reviewitem{ch2-b4} 厄米--高斯，拉盖尔--高斯. 前者在直角坐标分离，后者在极坐标分离.
+\end{reviewlist}
+\quiztype{单项选择}
+\begin{reviewlist}
+\reviewitem{ch2-c1} C. 迭代法反复计算衍射积分，给出数值解.
+\reviewitem{ch2-c2} C. 单程相移为 $-kL+\Delta\varphi$，往返时两个贡献都须计入.
+\reviewitem{ch2-c3} B. 共焦几何抵消核中的自变量平方项，可化为有限傅立叶变换的本征问题.
+\reviewitem{ch2-c4} B. 各点乘以同一个衰减因子，归一化分布不变.
+\end{reviewlist}
+
+% 课件 2.5、2.7 第 34–35 页，2.6 第 16 页. 保留课件答案，说明非互斥选项.
+\quiztype{共焦腔的自再现模与行波场\quad 选择}
+\begin{reviewlist}
+\reviewitem{ch2-m1} 课件选 C，直接公式为 $w_{0s}=\sqrt{L\lambda/\pi}$.
+选项并不互斥. 共焦时 $R=L$，故 B 也可用. 若已知 $N$ 和半边长 $a$，
+由 $w_{0s}=a/\sqrt{\pi N}$ 也能算出半径.
+\reviewitem{ch2-m2} B. 阶次越高，光斑越大，截光越多.
+\reviewitem{ch2-m3} A. 镜面与波面吻合，强度仍随位置变化. 实高阶模在节线两侧可相差 $\pi$.
+\reviewitem{ch2-m4} D. 径向多项式 $L_n^m$ 有 $n$ 个正零点，形成 $n$ 条暗环.
+% 校注：原稿课件选 B 的「损耗不同」过强，依简并定义改为损耗不一定相同.
+\reviewitem{ch2-m5} 课件选 B. 严格说，简并只要求不同模式的频率相同，损耗可以不同，也可以相同.
+例如对称方形镜腔的 $\mathrm{TEM}_{10q}$ 和 $\mathrm{TEM}_{01q}$ 由对称性可具有相同损耗.
+\reviewitem{ch2-m6} B. $R=L$，故 $f=R/2=L/2$.
+\reviewitem{ch2-m7} 课件选 B. 两镜间的中心就是束腰，距任一镜面均为 $f$，故 C 与 B 等价.
+\reviewitem{ch2-m8} B 列得最全. $1/R=z/(z^2+f^2)$ 在 $z=0$ 时为零，在无穷远处趋于零.
+C、D 说的是同一个有限位置.
+\end{reviewlist}
+% 课件 2.6 第 17 页，判断时说明课件采用的近似条件.
+\quiztype{判断}
+\begin{reviewlist}
+\reviewitem{ch2-w1} 对. 基模是基模高斯束，高阶模可写作厄米--高斯或拉盖尔--高斯光束.
+% 校注：原稿课件把功率必然更高判为对，依输出还取决于泵浦、模式重叠、阈值和损耗，改为有条件的趋势.
+\reviewitem{ch2-w2} 不能一概判对. 课件按同等泵浦与损耗下的趋势判对. 模体积大有利于提取能量，
+但高阶模衍射损耗较大，甚至可能达不到阈值，不能只凭模体积判定实际输出功率.
+% 校注：原稿课件此题标对，依课件 2.5 第 17、28 页同一基模半径公式改为错.
+\reviewitem{ch2-w3} 错. 课件判断页误标为对. 在本课近似下，两者均为 $w_{0s}=\sqrt{L\lambda/\pi}$.
+\reviewitem{ch2-w4} 对. $\theta_0=2\lambda/(\pi w_0)$，与 $w_0$ 成反比.
+\reviewitem{ch2-w5} 课件判对，前提是新增模式体积同样覆盖有反转的介质，且提取条件相同.
+若只扩大到未泵浦区，可提取的能量不会随之增加.
+\reviewitem{ch2-w6} 对. 在 $z=\pm f$ 处，$|R|=2f=L$，与镜面曲率匹配.
+\reviewitem{ch2-w7} 错. 曲率中心的坐标 $z-R(z)=-f^2/z$ 随 $z$ 变化，且束腰处波面为平面.
+\end{reviewlist}
+
+\quiztype{共焦腔与一般稳定球面腔\quad 简答、证明与计算}
+\begin{reviewlist}
+% 课件 2.5、2.7 第 18、26、36–38 页，2.6 第 12 页. 两例合并各自的光斑及发散角.
+\reviewitem{ch2-co2} $w_{0s}=\sqrt{L\lambda/\pi}=\sqrt{10.6\times10^{-6}/\pi}\,\mathrm m=1.84\,\mathrm{mm}$.
+由 $f=L/2=0.5\,\mathrm m$，$\theta_0=2\sqrt{\lambda/(\pi f)}=5.20\,\mathrm{mrad}$.
+\reviewitem{ch2-hene} $w_{0s}=\sqrt{0.30\times632.8\times10^{-9}/\pi}\,\mathrm m=0.246\,\mathrm{mm}$.
+$f=0.15\,\mathrm m$，$\theta_0=2\sqrt{\lambda/(\pi f)}=2.32\,\mathrm{mrad}$.
+\reviewitem{ch2-fsr} 记 $\Delta=c/(2\eta L)$，单程相移为 $-kL+(p+1)\pi/2$，谐振时等于 $-q\pi$，
+故 $\nu_{mnq}=\Delta[q+(p+1)/2]$.
+方形镜 $p=m+n$，$q,m,n$ 各自加一的频率增量分别为 $\Delta,\Delta/2,\Delta/2$.
+圆形镜 $p=m+2n$，增量分别为 $\Delta,\Delta/2,\Delta$.
+同类腔中 $2q+p$ 相同则频率简并.
+\reviewitem{ch2-highest} $a=1\,\mathrm{mm}$，由 $(2m+1)L\lambda/\pi<a^2$ 得
+$m<(\pi a^2/(L\lambda)-1)/2=7.77$，故 $m_{\max}=7$，同理 $n_{\max}=7$.
+这是单个方向的几何估计，能否起振还要看增益与损耗.
+\reviewitem{ch2-select} 以方形镜为例，$w_{ms}/w_{0s}=\sqrt{2m+1}$.
+阶次越高，超出镜面边界的能量越多，衍射损耗和阈值越高.
+选合适的孔径或腔长，使基模达到阈值而高阶模低于阈值，即可实现基模选择.
+\reviewitem{ch2-nodes} 方形镜的长椭球函数近似为厄米--高斯函数，沿 $x,y$ 方向分别遇到 $m,n$ 条直节线.
+圆形镜的超椭球函数近似为拉盖尔--高斯函数，实角向组合有 $m$ 条暗直径、$n$ 条一般不等距的暗环.
+两者基模均为无节线的高斯分布，镜面与波面重合，均有频率简并.
+% 课件 2.6 第 5、10–11 页；曲率最小值用均值不等式补证.
+\reviewitem{ch2-vol} $w_0^2=L\lambda/(2\pi)$，故 $V_{00}^0=L\pi w_0^2=L^2\lambda/2=5.30\,\mathrm{cm^3}$.
+圆柱体积 $\pi(1\,\mathrm{cm})^2(100\,\mathrm{cm})\simeq314\,\mathrm{cm^3}$，占比约 $1.69\%$.
+\reviewitem{ch2-curvature} $|R|=|z|+f^2/|z|\ge2f$，等号仅在 $z=\pm f$ 成立，恰为两镜面.
+从中心向两侧，光斑半径由 $w_0$ 单调增大，轴上振幅按 $w_0/w$ 下降.
+波面从平面开始弯曲，镜面处曲率最大，此后曲率减小，远处趋于零.
+% 课件 2.8 第 18–21 页；补解依据为波面曲率匹配、g 参数判据.
+\reviewitem{ch2-equivalent} 取束腰为原点，设两镜坐标为 $z_1<z_2$，间距 $L=z_2-z_1$.
+由 $R_1=-z_1-f^2/z_1,\ R_2=z_2+f^2/z_2$（平面取极限），
+\[
+ g_1g_2=\frac{(z_1z_2+f^2)^2}{(z_1^2+f^2)(z_2^2+f^2)} .
+\]
+分母减分子得 $f^2L^2>0$，故 $0\le g_1g_2<1$. 等于零时 $R_1=R_2=L$，$T=-\mathbf I$，
+光线仍有界. 反过来，利用 $-z_1(R_1+z_1)=z_2(R_2-z_2)$ 和 $z_2=z_1+L$，得
+\[
+ z_1=\frac{-L(R_2-L)}{R_1+R_2-2L},\quad
+ f^2=\frac{(R_1R_2)^2g_1g_2(1-g_1g_2)}{(R_1+R_2-2L)^2}.
+\]
+严格稳定时 $R_1-L$ 和 $R_2-L$ 同号，分母不为零且 $f^2>0$.
+故束腰位置和正根 $f$ 唯一，等价共焦腔长 $2f$.
+% 课件 2.8 第 30–32 页，补算镜面和腔外参数.
+\reviewitem{ch2-symm-spot} 由对称性 $z_2=L/2$，令 $R(z_2)=L/2+2f^2/L=2.5L$，得 $f=L$.
+于是 $w_s=\sqrt{\lambda f/\pi}\sqrt{1+(L/2f)^2}=\tfrac12\sqrt{5L\lambda/\pi}$.
+\reviewitem{ch2-plano} 腰在平面镜处. $R=L+f^2/L$ 给出 $f=\sqrt{1(2-1)}\,\mathrm m=1\,\mathrm m$.
+代入 $w_0=\sqrt{\lambda f/\pi}=1.84\,\mathrm{mm}$，
+$\theta_0=2\sqrt{\lambda/(\pi f)}=3.67\,\mathrm{mrad}$.
+\reviewitem{ch2-asym} 先判断稳定性，再用等价共焦腔确定束腰.
+\begin{enumerate}
+\item $g_1g_2=(1-0.5/1)(1-0.5/2)=3/8$，严格稳定.
+\item 取腰为原点，$z_1=-L(R_2-L)/(R_1+R_2-2L)=-0.375\,\mathrm m$，
+$z_2=z_1+L=0.125\,\mathrm m$，$f=\sqrt{z_2(R_2-z_2)}=0.484\,\mathrm m$，
+故 $w_0=\sqrt{\lambda f/\pi}=1.28\,\mathrm{mm}$.
+\item 将 $z_1,z_2$ 分别代入 $w=w_0\sqrt{1+(z/f)^2}$，得 $w_{s1}=1.62\,\mathrm{mm}$，
+$w_{s2}=1.32\,\mathrm{mm}$.
+\item 该点相对束腰的坐标 $z=1.125\,\mathrm m$. 由同一光斑公式得 $w=3.23\,\mathrm{mm}$，
+$R=z+f^2/z=1.33\,\mathrm m$.
+\end{enumerate}
+\end{reviewlist}
+
+\quiztype{高斯光束的传输与自再现}
+\begin{reviewlist}
+% 课件 2.9 第 17 页；补解依据为两端平面镜各自对应束腰及相位累加.
+\reviewitem{ch2-two-waists} 平面镜处波面平直，分别是对应光束的束腰.
+记 $\Psi=\arctan(d_1/f_1)+\arctan(d_2/f_2)$，一侧从腰到透镜，另一侧从透镜到腰，
+两段的附加相移同号. 谐振时 $k(d_1+d_2)-(m+n+1)\Psi=q\pi$.
+与基模方程相减，用 $k=2\pi\nu/c$ 得
+\[
+ \nu_{mnq}-\nu_{00q}=\frac{c(m+n)}{2\pi(d_1+d_2)}
+ \left(\arctan\frac{d_1}{f_1}+\arctan\frac{d_2}{f_2}\right).
+\]
+% 课件 2.10 第 25–34 页；焦平面半径由焦平面的 1/q 虚部补求.
+\reviewitem{ch2-lens} 从物腰出发，先传播 $\ell$，再通过焦距为 $F$ 的薄透镜.
+\begin{enumerate}
+\item 令 $f=\pi w_0^2/\lambda$，$D_0=(\ell-F)^2+f^2$.
+透镜后 $q_B=F(\ell+if)/(F-\ell-if)=-\ell'+if'$，取实、虚部得
+$\ell'=F+(\ell-F)F^2/D_0$，$f'=F^2f/D_0$，$w'_0=Fw_0/\sqrt{D_0}$.
+\item 后焦平面 $q_c=q_B+F=F^2/(F-\ell-if)$，所以
+$\lambda/(\pi w_c^2)=-\operatorname{Im}(1/q_c)=f/F^2$，
+$w_c=\lambda F/(\pi w_0)$，与 $\ell$ 无关.
+\item $\ell=F$ 时像腰恰在后焦面. $0<\ell<F$ 时
+$\ell'=F[f^2-\ell(F-\ell)]/D_0$，故 $f^2>\ell(F-\ell)$ 时像腰在镜后焦距以内，
+等号时在镜面，小于时对应虚束腰.
+\end{enumerate}
+% 课件 2.10 第 36 页；补解依据为平板等效长度.
+\reviewitem{ch2-div} 不变. 以空气为参考，$q_{\rm out}=\ell_1+if+\ell_2/n_1$，
+虚部 $f$ 保持不变，故空气中 $w_0$ 和 $\theta_0=2\sqrt{\lambda/(\pi f)}$ 都不变.
+相对没有平板的情况，等效腰位向下游平移 $\ell_2(1-1/n_1)$.
+% 课件 2.12 第 38–43 页
+\reviewitem{ch2-match} $w'_0=w_0$ 要求 $F^2=(\ell-F)^2+f^2$，
+故 $F=(\ell^2+f^2)/(2\ell)=R(\ell)/2$，此时 $\ell'=F+(\ell-F)=\ell$.
+球面镜取曲率半径 $R(\ell)$，使反射面吻合入射波面即可.
+\reviewitem{ch2-fixed} $q=(Aq+B)/(Cq+D)$ 化为 $Cq^2+(D-A)q-B=0$.
+判别式为 $(D-A)^2+4BC=(A+D)^2-4$. 令 $u=(A+D)/2$，严格稳定时 $|u|<1$，
+恰有一根满足 $\operatorname{Im}q>0$，对应可归一化的高斯束. 取倒数得
+\[
+ \frac1q=\frac{D-A}{2B}-i\frac{\sqrt{1-u^2}}{|B|},\qquad
+ \frac1R=\frac{D-A}{2B},\qquad
+ w=\left(\frac{\lambda|B|}{\pi\sqrt{1-u^2}}\right)^{1/2}.
+\]
+临界点须单独检查，特别是 $T=\pm\mathbf I$ 时不能除以 $B$.
+% 课件 2.12 第 45 页；补证依据为往返矩阵 T=-I.
+\reviewitem{ch2-anyq} 对称共焦时 $R_1=R_2=L$，往返矩阵为
+$[M(L)P(L)]^2=-\mathbf I$，故 $q'=(-q+0)/(0q-1)=q$.
+这只保证复参数再现，增益和往返相位仍须另检验.
+% 课件 2.12 第 46 页；补解依据为平板等效传播长度、平凹腔腰位和两焦面间的 ABCD 变换.
+\reviewitem{ch2-nd} 把腔内的平板折合为空气段，分别计算腔内模式与腔外聚焦.
+\begin{enumerate}
+\item 把玻璃棒换为等效空气段，$L_{\rm eff}=a+b/1.7=0.49882\,\mathrm m$.
+平凹腔 $g_1g_2=1-L_{\rm eff}/R=0.50118$，故稳定.
+\item 输出端为平面腰斑. 在空气中 $f=\sqrt{L_{\rm eff}(R-L_{\rm eff})}=0.5000\,\mathrm m$，
+$w_0=\sqrt{\lambda_0 f/\pi}=0.411\,\mathrm{mm}$. 出射平面两侧的光斑等大.
+\item 物腰在前焦平面，像腰就在后焦平面，即透镜右侧 $0.100\,\mathrm m$.
+$w'_0=Fw_0/f=0.0821\,\mathrm{mm}=82.1\,\mathrm{\mu m}$.
+\end{enumerate}
+\end{reviewlist}
+
+\reviewgroup{ch3}{场和物质的共振相互作用}
+\quiztype{填空}
+\begin{reviewlist}
+% 课件 3.2 第 41 页
+\reviewitem{ch3-normalize} 归一化、半高全宽. $\int\tilde g\dd\nu=\int P(\nu)\dd\nu/P=1$，两半峰值点的间距即为线宽.
+\reviewitem{ch3-types} 自然加宽、碰撞加宽. 三者都对各发光原子等同起作用.
+\reviewitem{ch3-finite} 有限寿命、能量与时间的不确定性. 稳定下能级时 $\Delta\nu_N=1/(2\pi\tau_s)$.
+\reviewitem{ch3-shapes} 洛伦兹、高斯. 前者来自相干性的指数衰减，后者来自热运动速度的高斯分布.
+\reviewitem{ch3-crystal} 晶格振动加宽、晶格缺陷加宽. 前者随时间起伏，后者使不同位置的离子具有不同中心频率.
+% 课件 3.3 第 24 页
+\reviewitem{ch3-variables} 光子数、粒子数. 体积一定时也可以分别写成数密度的方程.
+\reviewitem{ch3-single} 自发辐射几率. 在 $\dd\nu$ 内平均分配给 $n_\nu V\dd\nu$ 个模式，每模分到 $A_{21}\tilde g/(n_\nu V)$.
+\reviewitem{ch3-empty} 抽空、大. $E_1\to E_0$ 越快，$n_1$ 越小，越易满足 $n_2>(f_2/f_1)n_1$.
+\reviewitem{ch3-rectangle} 面积、中心频率. 归一化后，矩形宽度应为 $1/\tilde g(\nu_0,\nu_0)$.
+% 课件 3.4 第 16--17、23 页. 第 23 页第 5 小题与第 17 页课堂练习 3 同题.
+\reviewitem{ch3-wing} $2/3$. 此时 $I_s(\nu_1)=I_s[1+4(\nu_1-\nu_0)^2/\Delta\nu_H^2]=2I_s$，故比例为 $1/(1+1/2)$.
+\reviewitem{ch3-sqrt-two} $\sqrt2\,\delta\nu$、$\sqrt2$. 线宽比为 $\sqrt{1+I/I_s}=\sqrt2$.
+\reviewitem{ch3-gain-shape} 均匀加宽线型函数. $g_H^0=\Delta n^0 A_{21}(c')^2\tilde g_H/(8\pi\nu_0^2)$.
+\reviewitem{ch3-gain-width} 自发辐射荧光线宽 $\Delta\nu_H$. 纵向等比例伸缩不会移动半高点.
+\reviewitem{ch3-sat} 入射光强、减小. 受激辐射会消耗反转粒子.
+\reviewitem{ch3-intensity} 饱和光强 $I_s(\nu)$. 由 $\sigma_{21}(\nu,\nu_0) I_s(\nu)/(h\nu_0)=1/\tau_2$ 确定.
+% 课件 3.5 第 2、17 页
+\reviewitem{ch3-gaussian} 高斯、多普勒线宽 $\Delta\nu_D$. $g_D^0(\nu)\propto\tilde g_D(\nu,\nu_0)$.
+\reviewitem{ch3-relative} 近似无关. $g_D/g_D^0=(1+I/I_s)^{-1/2}$，随频率改变的是 $g_D^0$.
+\reviewitem{ch3-hole} 烧孔（频率烧孔）. 强光主要消耗与它近共振的粒子群.
+\reviewitem{ch3-holes} 均匀加宽、两. 两孔充分分开时，每群粒子被一个行波饱和，反转分布的孔宽约为 $\Delta\nu_H\sqrt{1+I/I_s}$，$I$ 取单向光强. 中心处两孔重合.
+\reviewitem{ch3-probe} 等于、小于. 孔外与强光共用的反转粒子很少，孔内则有显著竞争.
+\end{reviewlist}
+
+\quiztype{单项选择}
+\begin{reviewlist}
+% 课件 3.2 第 38--40 页
+\reviewitem{ch3-not-h} C. 不同速度群的表观中心频率不同.
+\reviewitem{ch3-homogeneous} B. 均匀加宽的各发光原子在统计上等价.
+\reviewitem{ch3-gas} B. 此时一般有 $\alpha p\gg\Delta\nu_N$.
+\reviewitem{ch3-doppler} B. $\nu'_0\simeq\nu_0(1+v_z/c')$ 改变的是表观中心频率.
+\reviewitem{ch3-peak} C. 高斯峰高 $2\sqrt{\ln2/\pi}/\Delta\nu$，洛伦兹峰高 $2/(\pi\Delta\nu)$.
+\reviewitem{ch3-pressure} C. 在给定温度下，碰撞线宽随气压增加，综合线型中洛伦兹成分的影响增大.
+\reviewitem{ch3-temperature} B. $\Delta\nu_D\propto\sqrt T$，故比值为 $\sqrt{4T/T}=2$.
+% 课件 3.3 第 25--26 页
+\reviewitem{ch3-resonant} B. 准单色场的 $W_{21}\propto\tilde g(\nu,\nu_0)$，加宽只重新分配各频率上的自发辐射几率.
+% 校注：原稿 3.3 第 25 页单选给 C，依同课件第 11 页并列的两种介质补注 D 也有适用情形.
+\reviewitem{ch3-ruby-model} 课件选 C，红宝石下能级是基态. 但 3.3 节也把掺铒光纤列为三能级例子，未限定跃迁时 D 也可成立.
+\reviewitem{ch3-easier} B. $E_1-E_0\gg k_{\mathrm B}T$ 且 $S_{10}$ 大，下能级粒子很少.
+\reviewitem{ch3-narrow} D. 两种辐射场对应相反的带宽极限.
+% 课件 3.4 第 25--26 页
+\reviewitem{ch3-lorentz} B. $g_H^0(\nu)/g_H^0(\nu_0)=[1+4(\nu-\nu_0)^2/\Delta\nu_H^2]^{-1}$.
+\reviewitem{ch3-pump} A. 有效抽运效率近于 $1$ 时，$\Delta n^0\simeq n_0W_{03}\tau_2$.
+\reviewitem{ch3-role} D. $I_s$ 由光子能量、截面与寿命确定，泵浦激发几率由泵浦过程决定.
+\reviewitem{ch3-quarter} B. 中心增益为 $g^0(\nu_0)/(1+3)$.
+\reviewitem{ch3-off} B. 偏离共振后，截面较小，$I_s(\nu_1)$ 较大，$I/I_s(\nu_1)$ 减小.
+% 课件 3.5 第 18 页
+\reviewitem{ch3-select} B. 每个速度群只在自身均匀线宽附近与强光有效作用.
+\reviewitem{ch3-far} B. 孔外反转粒子基本未被强光消耗.
+\reviewitem{ch3-hole-width} B. 单个速度群的饱和宽度是 $\Delta\nu_H\sqrt{1+I/I_s}$.
+\end{reviewlist}
+
+\quiztype{判断}
+\begin{reviewlist}
+% 课件 3.2 第 42 页
+\reviewitem{ch3-collide} 对. $\Delta\nu_L=\alpha p$.
+\reviewitem{ch3-lifetime} 错. 自然线宽随寿命的倒数增大.
+\reviewitem{ch3-solid} 对. 课件中的固体激活离子束缚在晶格中，热振动主要造成晶格振动加宽.
+\reviewitem{ch3-speed} 对. 不同 $v_z$ 对应不同 $\nu'_0$.
+\reviewitem{ch3-thermal} 错. 温度升高通常使谱线变宽，但晶格振动加宽属于均匀加宽.
+\reviewitem{ch3-voigt} 课件判对，限于多普勒与洛伦兹均匀加宽并存的气体模型. 若按字面推广到所有介质则不成立，晶格缺陷所致的中心频率分布未必是高斯型.
+\reviewitem{ch3-fixed-density} 课件判对，按固定寿命及平均碰撞时间的简化模型，只有 $\Delta\nu_D$ 显含 $\sqrt T$. 严格说，定数密度不能保证碰撞率不变，若碰撞截面不变，平均相对速率随 $\sqrt T$ 增大，$\tau_L$ 会缩短.
+% 课件 3.4 第 24 页
+\reviewitem{ch3-all} 对. 各频率共用同一反转粒子群.
+\reviewitem{ch3-detune} 对. $I_s$ 指中心饱和光强，偏离中心有 $I_s(\nu)>I_s$.
+\reviewitem{ch3-broad} 错. 固定入射光强扫频，分母仍为失谐平方加常数，线宽增大.
+\reviewitem{ch3-weak} 对. 受激消耗可忽略，$g^0=\Delta n^0\sigma_{21}$.
+\reviewitem{ch3-shallower} 错. $I/I_s(\nu)$ 越大，$\Delta n/\Delta n^0$ 越小，饱和越深.
+\end{reviewlist}
+
+\quiztype{简答与计算}
+\begin{reviewlist}
+% 课件 3.2 第 43 页，依两能级寿命、压强及多普勒公式补解.
+\reviewitem{ch3-neon} （1）$\Delta\nu_N=2/(2\pi\tau_s)=15.9\,\mathrm{MHz}$，$\Delta\nu_L=\alpha p=199.5\,\mathrm{MHz}$，故 $\Delta\nu_H=215.4\,\mathrm{MHz}$.\\（2）取 $\nu_0=c/\lambda_0$，$\Delta\nu_D=7.16\times10^{-7}\nu_0\sqrt{350/20}=1.42\,\mathrm{GHz}$. 由 $\nu=c/\lambda$、$\tilde\nu=\nu/c$ 得 $\Delta\lambda_D\simeq\lambda_0^2\Delta\nu_D/c=1.90\times10^{-3}\,\mathrm{nm}$，$\Delta\tilde\nu_D=\Delta\nu_D/c=0.0473\,\mathrm{cm}^{-1}$.\\（3）$\Delta\nu_D/\Delta\nu_H\simeq6.6$，多普勒加宽占优势.
+% 课件 3.3 第 18 页，比较两种写法. 依各跃迁流量补解.
+\reviewitem{ch3-compare} 前者把流入速率合并为 $R_2,R_1$，把所有自发及无辐射流出合并为 $n_i/\tau_i$. 记 $F=n_2W_{21}-n_1W_{12}$，则\[\dot n_2=R_2-n_2/\tau_2-F,\qquad \dot n_1=R_1-n_1/\tau_1+n_2/\tau_{21}+F.\]按课件能级图，$R_2=n_3S_{32}$，$R_1=0$，$1/\tau_1=S_{10}$，上能级只有到下能级的弛豫通道时，$1/\tau_2=1/\tau_{21}=A_{21}+S_{21}$. 这里 $\tau_{21}$ 合计两种通道，若专指辐射寿命须另加 $n_2S_{21}$ 项.
+% 课件 3.3 第 27 页
+\reviewitem{ch3-rate} $n_1\simeq0$，故 $\Delta n\simeq n_2$. 取 $n_3S_{32}=R$，每次受激辐射减少一个上能级粒子并增加一个光子，故\[\dot n_2=R-\sigma_{21}c'Nn_2-\frac{n_2}{\tau_2},\qquad \dot N=\sigma_{21}c'Nn_2-\frac{N}{\tau_R}.\]
+% 课件 3.4 第 4、16、20--22 页
+\reviewitem{ch3-small} 若 $\sigma_{21}c'N\ll1/\tau_2$，即 $I\ll I_s(\nu)$，受激消耗可忽略. 令 $\dd\Delta n^0/\dd t=n_0W_{03}-\Delta n^0/\tau_2=0$，得 $\Delta n^0=n_0W_{03}\tau_2$.
+\reviewitem{ch3-width} 令 $x=2(\nu-\nu_0)/\Delta\nu_H$，$s=I/I_s$. 增益 $g=g^0(\nu_0)/(1+x^2+s)$，峰值为 $g^0(\nu_0)/(1+s)$. 半高处 $1+x^2+s=2(1+s)$，故两点间距为 $\Delta\nu_H\sqrt{1+I/I_s}$.
+\reviewitem{ch3-weak-gain} 强光将反转密度降为 $\Delta n^0/[1+I_{\nu_1}/I_s(\nu_1)]$. 乘以弱光频率处的截面，得 $g_H(\nu,I_{\nu_1})=g_H^0(\nu)/[1+I_{\nu_1}/I_s(\nu_1)]$. 分母不随探测频率 $\nu$ 变，曲线整体降低，线宽不变.
+% 课件 3.4 第 27 页，原题无解，依强光稳态增益式补解.
+\reviewitem{ch3-number} 令 $x=2(\nu-\nu_0)/\Delta\nu_H$，代入 $g_H=g_H^0(\nu_0)/(1+x^2+I/I_s)$.（1）$x=0$，$g_H=0.2/2=0.10\,\mathrm{cm}^{-1}$.（2）$x=1$，$g_H=0.2/3\simeq0.0667\,\mathrm{cm}^{-1}$.
+% 课件 3.5 第 19--21 页，本章重点掌握内容. 按课件 3.2--3.5 补解.
+\reviewitem{ch3-mechanism} 均匀加宽对各原子等同，单个原子贡献整条谱线. 典型机制为有限寿命、随机碰撞与晶格热振动，课内取洛伦兹型. 非均匀加宽使各组中心频率不同，每组主要贡献总谱的一部分. 多普勒加宽为高斯型，晶格缺陷的分布则未必如此.
+\reviewitem{ch3-levels} 三能级以基态为激光下能级，需克服庞大的基态布居. 当抽运高能级粒子可忽略、上下能级简并度相同时，须使 $n_2>n/2$. 四能级下能级高于基态，若热布居小且抽空快，$n_1\simeq0$，较易反转.
+\reviewitem{ch3-saturate} 均匀加宽时，强光相对增益为 $[1+I/I_s(\nu)]^{-1}$，固定强光令所有频率的弱光增益按同一比例降低. 多普勒主导且孔窄时，强光相对增益为 $(1+I/I_s)^{-1/2}$，弱光只有落入孔附近才明显受影响.
+\reviewitem{ch3-burn} 强光选择性消耗表观中心频率接近 $\nu_1$ 的粒子. 记 $s=I_{\nu_1}/I_s$，$x=2(u-\nu_1)/\Delta\nu_H$. 表观中心频率为 $u$ 的粒子群相对减少量为 $s/(1+x^2+s)$. 取 $x=0$ 得孔深 $s\Delta n^0(\nu_1)/(1+s)$，取 $x^2=1+s$ 得半高全宽 $\Delta\nu_H\sqrt{1+s}$. 驻波腔两个反向行波选择相反速度，孔位为 $\nu_1$、$2\nu_0-\nu_1$，共振时重合.
+\reviewitem{ch3-minimum} 中心发射截面最大，故 $I_s(\nu)=h\nu_0/[\sigma_{21}(\nu,\nu_0)\tau_2]$ 最小. 给定 $I$，$I/I_s(\nu)$ 最大，剩余反转密度 $\Delta n^0/[1+I/I_s(\nu)]$ 最小.
+% 课件 3.5 第 22--24 页. 校注：原稿称「自发辐射吸收」，依 A₂₁ 定义改为「自发辐射系数」. 第四问原稿未指定强度，保留一般式并按课件解取 I=I_s.
+\reviewitem{ch3-ruby} （1）$A_{21}=1/\tau_s=333.3\,\mathrm s^{-1}$.\\（2）$\Delta\nu_N=1/(2\pi\tau_s)$，$\tilde g_N(\nu_0,\nu_0)=2/(\pi\Delta\nu_N)=4\tau_s=0.012\,\mathrm s$.\\（3）$\Delta n^0=\frac35(n_1+n_2)=6\times10^{22}\,\mathrm m^{-3}$，$c'/\nu_0=\lambda_0/\eta$，故\[g_N^0(\nu_0)=\frac{\Delta n^0 A_{21}(c')^2}{8\pi\nu_0^2}\,4\tau_s=\frac{\Delta n^0\lambda_0^2}{2\pi\eta^2}=1.486\times10^9\,\mathrm m^{-1}.\]（4）$g_N=g_N^0(\nu_0)/(1+I/I_s)$，只有 $I=I_s$ 时才恰好减半，为 $7.43\times10^8\,\mathrm m^{-1}$.
+\end{reviewlist}
+
+\reviewgroup{ch4}{激光的振荡特性}
+\quiztype{填空}
+\begin{reviewlist}
+% 课件 4.1 第 29 页
+\reviewitem{ch4-pump-type} 连续、脉冲. 前者持续激励，后者分时激励.
+\reviewitem{ch4-pump-time} 稳态、非稳态. 脉宽远大于上能级寿命时，粒子数可在泵浦期间接近平衡.
+\reviewitem{ch4-pump-win} 增益、单程损耗. 起振后光强增长要求 $g^0l>\delta$.
+\reviewitem{ch4-pump-gt} 单程损耗. $g_t=\delta/l$.
+\reviewitem{ch4-pump-center} 不同、中心频率. $\Delta n_t=g_t/\sigma_{21}$，中心截面最大.
+% 课件 4.2 第 22 页
+\reviewitem{ch4-modes-h} 模式竞争、单. 同一粒子群被最强纵模饱和，其余模的净增益为负.
+\reviewitem{ch4-modes-holes} 空间烧孔、横向. 驻波及横向非均匀光强分别改变轴向和横向的反转分布.
+\reviewitem{ch4-modes-speed} 激活粒子空间转移慢. 若在激光建立前反转已被抹匀，烧孔就难形成.
+\reviewitem{ch4-modes-closest} 中心频率. 该处小信号增益最大，最先建立强场.
+\reviewitem{ch4-modes-pump} 增多. 高于阈值的频带变宽，各模又能利用不同速度群.
+% 课件 4.3 第 21--23 页
+\reviewitem{ch4-power-lamp} $120\,\mathrm W$. $P=0.015(10-2)\,\mathrm{kW}$.
+\reviewitem{ch4-power-equilibrium} $>$、$=$. 第一阶段光强增长，稳态每周净增益为零.
+\reviewitem{ch4-power-increase} 增大、增大、等于. 增强的光强通过饱和使 $g$ 降回 $g_t$.
+\reviewitem{ch4-power-lamb} 驻波、振荡频率 $\nu_q$、中心、烧孔. 两列行波的烧孔重合时，有效消耗的反转减少.
+\reviewitem{ch4-power-near} $\nu_2$. 它更靠近中心，故小信号增益较高，竞争中占优.
+\reviewitem{ch4-power-depth} $5\times10^{-5}$. 孔底为 $g_t=0.02/400=5\times10^{-5}\,\mathrm{mm^{-1}}$，孔深为 $g_m-g_t$.
+% 课件 4.4 和 4.5 第 16--17 页
+\reviewitem{ch4-spikes} 弛豫振荡、小. 泵浦越强，反转回升至阈值越快.
+\reviewitem{ch4-spont} 自发. 稳态方程给出 $(1/\tau_R-gc')N=a_qn_2$（介质充满腔）.
+\reviewitem{ch4-passive} 长、窄. $\tau_R=L'/(c\delta)$，$\Delta\nu_c=1/(2\pi\tau_R)$.
+\reviewitem{ch4-pulse-tech} 峰值、锁模. 调 $Q$ 集中释放储能，锁模使许多纵模在特定时刻同相叠加.
+\reviewitem{ch4-limit-p} $1/2$. $\Delta\nu_s\propto1/P_0$.
+\reviewitem{ch4-limit-l} $1/4$. $\Delta\nu_c\propto1/L'$，$\Delta\nu_s\propto(\Delta\nu_c)^2$.
+\reviewitem{ch4-limit-drift} 频率漂移、稳频. 温度使光程变化，由 $\nu_q=qc/(2L')$ 可知模频随之改变.
+\end{reviewlist}
+
+\quiztype{单项选择}
+\begin{reviewlist}
+% 课件 4.1 第 30--31 页
+\reviewitem{ch4-start} B. $g^0l=\delta$ 是往返光强倍数等于一的分界.
+\reviewitem{ch4-four-level} B. 下能级迅速排空，达到指定反转只需激发少量粒子.
+\reviewitem{ch4-spectra} B. 只有腔内允许且小信号增益达到阈值的模才可能起振.
+\reviewitem{ch4-pump-limit} A. 三能级须先抽运近一半的粒子才能达到透明.
+% 课件 4.2 第 23--25 页
+\reviewitem{ch4-antinodes} A. 波腹处饱和最强，消耗的反转最多.
+\reviewitem{ch4-transverse} B. 不同横向位置的饱和程度不同.
+\reviewitem{ch4-competition} A. 多个模共用的激活粒子越多，交叉饱和越强.
+\reviewitem{ch4-ring} C. 单向行波消除了轴向驻波图样，可抑制轴向空间烧孔.
+\reviewitem{ch4-more-pump} D. 多个频率可利用不同的速度群，增强泵浦一般使更多模达到阈值.
+\reviewitem{ch4-scale} A. 横向尺度与光斑相当，远大于轴向驻波的半波长间距.
+% 课件 4.3 第 24--25 页
+\reviewitem{ch4-steady} B. 饱和增益 $g=g_t$，光子数不再净增长.
+\reviewitem{ch4-no-output} D. $T\to0$ 时即使腔内光强较高，也几乎无法透出.
+\reviewitem{ch4-pressure} C. 碰撞加宽使两烧孔难以分开，中心不再有独特的功率下降.
+% 校注：原稿课件 4.3 第 25 页第二道选择标 D，依 P=I_+AT 和 2δ≈a+T 改为 B.
+\reviewitem{ch4-best-t} B. $T$ 增大有利于耦合输出，但也会使 $g_t$ 升高，降低腔内光强. 课件此题所标的 D 描述的是频率扫描中的现象.
+% 课件 4.4 和 4.5 第 18--19 页
+\reviewitem{ch4-cw-spike} C. 连续激光器在开机、泵浦或损耗突变时也可有弛豫振荡.
+\reviewitem{ch4-noise} B. 自发光子相位随机，即使稳态也有相位扰动.
+\reviewitem{ch4-decay} B. 略去自发项，$\dot N$ 与 $(\Delta n-\Delta n_t)N$ 成正比.
+\reviewitem{ch4-active} B. 增益补偿部分损耗，$0<\delta_s<\delta$，有源腔线宽较窄.
+\end{reviewlist}
+
+\quiztype{简答与推导}
+\begin{reviewlist}
+% 课件 4.1 第 11、32 页，4.2 第 2、7、11 页，4.3 第 2、15、26--27 页，4.4 和 4.5 第 20--22 页，按章末提问合并重复题.
+\reviewitem{ch4-balance} 除满足谐振条件外，还需 $\Delta n>0$，小信号单程增益 $g^0l>\delta$ 时光强增长. 开始光场极弱，饱和可忽略. 随光强增加，反转被消耗，饱和增益降低，直到 $g=g_t=\delta/l$，此时 $\dot N=\dot{\Delta n}=0$.
+\reviewitem{ch4-loss-modes} 增益线宽范围内，镜面等损耗近似不随频率改变，故各纵模的 $g_t=\delta/l$ 相同. 高阶横模光斑一般较大，衍射损耗较高，阈值增益也较高.
+\reviewitem{ch4-pump-compare} 同简并度、低损耗时，三能级下能级为基态，$n_{2t}=(n+\Delta n_t)/2\simeq n/2$. 四能级下能级迅速排空，$n_{2t}\simeq\Delta n_t\ll n/2$. 由 $P_{pt}=h\nu_pVn_{2t}/(\eta_1\eta_2\tau_s)$，影响因素有泵浦光子能量、体积、上能级寿命、量子效率和所需反转，后者又与损耗、截面和介质长度有关.
+\reviewitem{ch4-band} 满足 $g^0(\nu)\ge g_t$ 的频率范围宽度. 令 $\alpha=g_m/g_t$，洛伦兹型为 $\Delta\nu_H\sqrt{\alpha-1}$，高斯型为 $\Delta\nu_D\sqrt{\ln\alpha/\ln2}$. 仅 $\alpha=2$ 时阈值线恰过半高点.
+\reviewitem{ch4-uniform} 理想情况下共用的反转使整条增益曲线随强模增强而降低，最后一般只有最靠近中心的模能维持振荡. 驻波波节处反转较多，另一模可利用这部分反转起振. 带隔离器的单向环形腔可去掉驻波，抑制轴向烧孔.
+\reviewitem{ch4-inhomo} 各纵模主要使各自共振的粒子群饱和，孔分离时其他纵模仍可利用剩余反转. 对称于中心的两模可共用同一对速度群，相邻模间隔 $\Delta\nu_q<\Delta\nu_H\sqrt{1+I/I_s}$ 时也会明显重叠并竞争.
+\reviewitem{ch4-opt} 提高 $T$ 增大输出耦合，同时使阈值升高、腔内光强下降. 由 $g_m/(1+2I_+/I_s)=(a+T)/(2l)$ 得 $P=AI_sT[2g_ml/(a+T)-1]/2$. 令 $\dd P/\dd T=0$，得 $(a+T_m)^2=2g_mla$. 导数由正变负，故 $T_m=\sqrt{2g_mla}-a$，代回得 $P_m=AI_s(\sqrt{2g_ml}-\sqrt a)^2/2$.
+% 课件 4.3 第 12 页，补解依据为中心两行波共同饱和、固定小信号增益.
+% 校注：原稿分母写 α−T_m，依 2δ=a+T 及求导结果改为 a−T_m.
+\reviewitem{ch4-opt-d} 设 $B=2g_ml$. 两行波共同饱和，$g_m/\sqrt{1+2I_+/I_s}=(a+T)/(2l)$. 故 $P=AI_sT[B^2/(a+T)^2-1]/2$. 在极大点 $\dd P/\dd T=0$，即 $B^2(a-T_m)=(a+T_m)^3$. 代回得 $P_m=AI_s T_m^2/(a-T_m)$.
+\reviewfinish\Needspace{5\baselineskip}
+\reviewitem{ch4-lamb} 连续单模多普勒加宽驻波腔的输出功率随频率扫描，在中心出现局部低谷. 中心两行波共用一组粒子，烧孔总面积小于分开时. 凹陷宽度约 $\Delta\nu_H\sqrt{1+I/I_s}$. 气压升高使碰撞增多，凹陷变宽、变浅，均匀加宽占主导时消失. 低气压、适当降低饱和程度、保持两行波强度相近且无近邻谱线干扰，有利于得到窄而对称的凹陷.
+\reviewitem{ch4-relax} 反转越过阈值后光子数增长，受激消耗赶上泵浦时反转达峰. 此后反转虽下降，却仍能补偿损耗，直到反转降回阈值，光子数才达峰. 随后光场衰减，泵浦再使反转回升. 两者交替变化形成尖峰，光子峰滞后.
+\reviewitem{ch4-linewidth} 只考虑受激辐射得 $gl=\delta$，净损耗为零，按光子寿命估算会得零线宽. 随机相位的自发辐射不可消除，其产生的相位噪声决定了理论最小线宽. 单模功率增大时相干光子数增加，自发辐射的相对影响减弱，$\Delta\nu_s\propto(\Delta\nu_c)^2/P_0$ 随之减小.
+\end{reviewlist}
+
+\quiztype{计算}
+\begin{reviewlist}
+% 课件 4.1 第 3、16、28 页，损耗题补解据往返光强倍数.
+\reviewitem{ch4-pump-rate} 取 $S_{32}\gg W_{13}$，略去 $S_{31}$，则 $n_3\simeq0$，
+$n_3(S_{32}+A_{31})\simeq n_1W_{13}$，$n_1\simeq n-n_2$. 记
+\[
+ \eta_1=\frac{S_{32}}{S_{32}+A_{31}},\quad
+ \eta_2=\frac{A_{21}}{A_{21}+S_{21}},\quad
+ \tau_s=\frac1{A_{21}},\quad \tau_2=\eta_2\tau_s.
+\]
+泵浦期间，进入 $E_2$ 的速率为 $\eta_1 W_{13}(n-n_2)$，离开速率为 $n_2/\tau_2$.
+令 $b=\eta_1 W_{13}+1/\tau_2$，由 $\dot n_2+b n_2=\eta_1W_{13}n$ 得
+\[
+ n_2(t)=\begin{cases}
+ \dfrac{\eta_1 W_{13}n}{b}(1-e^{-bt}),&0\le t\le t_0,\\[4pt]
+ n_2(t_0)e^{-(t-t_0)/\tau_2},&t>t_0.
+ \end{cases}
+\]
+撤去泵浦时 $n_2$ 最大. 若已经产生强激光，必须把受激跃迁项放回速率方程.
+\reviewitem{ch4-single-pass} $\delta=-\frac12\ln(0.94\times0.98)=0.0410$，
+$g_t=\delta/l=8.21\times10^{-4}\,\mathrm{cm^{-1}}$，故
+$\Delta n^0/\Delta n_t=\Delta n^0\sigma_{21}/g_t\simeq12.2$.
+若按小损耗近似，三者依次为 $0.040$、$8.0\times10^{-4}\,\mathrm{cm^{-1}}$ 和 $12.5$.
+增益只发生在工作物质内，分母取 $l$.
+\reviewitem{ch4-ruby} 取 $\eta_1\simeq1$、$\Delta n_t\ll n$，按三能级系统计算，
+\[
+ \frac{P_{pt}}V\simeq\frac{hcn}{2\lambda_p\tau_2}
+ =\frac{6.63\times10^{-34}\times3.0\times10^8\times10^{19}}
+ {2\times0.51\times10^{-6}\times3.0\times10^{-3}}
+ \simeq650\,\mathrm{W/cm^3}.
+\]
+% 课件 4.2 第 16--21 页，气体取 L'≈L. 原稿 4.2 第 19 页「中心波长」依单位改作频率.
+\reviewitem{ch4-he-ne} 取 $L'\simeq L$，小损耗下 $\delta\simeq0.015$，
+$g_t\simeq1.5\times10^{-4}\,\mathrm{cm^{-1}}$，$\alpha\simeq8$.
+故 $\Delta\nu_{\mathrm{osc}}\simeq\sqrt3\times1500\,\mathrm{MHz}$，
+$\Delta\nu_q\simeq139\,\mathrm{MHz}$，$j\simeq18.7$，可有 $18$ 或 $19$ 个纵模.
+\reviewitem{ch4-count-max} 以线宽估算振荡带宽，$L'\simeq L$，模间隔分别为 $1.5$ 和 $0.5\,\mathrm{GHz}$.
+带内分别容纳 $1$ 和 $3$ 个完整间隔，最多有 $2$ 和 $4$ 个纵模.
+\reviewitem{ch4-center-q} 取 $L'=L$，$\Delta\nu_{\mathrm{osc}}\simeq\Delta\nu_F$.
+由 $\Delta\nu_q=150\,\mathrm{MHz}$ 得 $j=10$，共 $11$ 个模.
+按 $\nu_q=q\Delta\nu_q$，中心模 $q_0=3.16\times10^6$，
+序数为 $q_0-5,\ldots,q_0+5$. 若中心模已对准，相邻模只需在半带宽外，
+即 $\Delta\nu_q>\Delta\nu_{\mathrm{osc}}/2$，要求 $L<0.20\,\mathrm m$.
+\reviewitem{ch4-co2} 取 $g_m\propto P_p$，则 $\alpha=2$，
+$\Delta\nu_{\mathrm{osc}}=\Delta\nu_H=50\,\mathrm{MHz}$. 按题设只取均匀线型，排除相邻模起振的充分条件为
+取 $L'\simeq L$，由 $c/(2L)>25\,\mathrm{MHz}$ 得 $L<6\,\mathrm m$.
+% 课件 4.3 第 18--20 页
+\reviewitem{ch4-lamb-calc} $T=0.02$，$\delta\simeq0.04+T/2=0.05$，$g_t=0.05\,\mathrm{m^{-1}}$，
+$g_m=0.15\,\mathrm{m^{-1}}$，故 $\alpha=3$，$A=\pi\,\mathrm{mm^2}$.
+\begin{enumerate}
+\item 在中心，$P=\tfrac12 AI_sT(3^2-1)=8\pi\,\mathrm{mW}\simeq25.13\,\mathrm{mW}$.
+\item 半高处，两烧孔分开，$G_q=3/2$，$P=AI_sT[(3/2)^2-1]=2.5\pi\,\mathrm{mW}\simeq7.85\,\mathrm{mW}$.
+\end{enumerate}
+% 课件 4.4 和 4.5 第 7、15、23--24 页
+\reviewitem{ch4-energy} 共 $0.5\,\mathrm{ms}/T=500$ 个尖峰，总输出能量为 $200\times0.005=1\,\mathrm J$，
+平均每个尖峰 $2\,\mathrm{mJ}$.
+% 校注：课件 4.4 第 7 页原稿功率分母写 10^{-6} s，依题给 τ=T/2 改为 0.5×10^{-6} s.
+脉内平均功率 $2\,\mathrm{mJ}/(0.5\,\mathrm{\mu s})=4\,\mathrm{kW}$.
+\reviewitem{ch4-he-ne-width} 取 $L'\simeq L$，$n_{2t}/\Delta n_t\simeq1$，
+$\delta\simeq0.04$，则 $\Delta\nu_c=c\delta/(2\pi L)\simeq2.4\times10^6\,\mathrm{Hz}$，
+\[
+ \Delta\nu_s\simeq\frac{2\pi\times6.63\times10^{-34}\times5\times10^{14}\times(2.4\times10^6)^2}{0.050}
+ \simeq2.4\times10^{-4}\,\mathrm{Hz}.
+\]
+\reviewitem{ch4-transparent} 透明要求 $\Delta n=0$，即 $n_2=n_1$，净受激项为零.
+由 $n_1W_{13}=n_3(S_{32}+A_{31})$ 和 $n_3S_{32}=n_2A_{21}$ 得
+\[
+ W_{13}=\frac{A_{21}}{S_{32}}(S_{32}+A_{31})
+ =300\left(1+\frac{3\times10^5}{5\times10^6}\right)=318\,\mathrm{s^{-1}}.
+\]
+\end{reviewlist}
+
+\reviewgroup{ch6}{激光特性的控制}
+\quiztype{单项选择}
+\begin{reviewlist}
+% 课件 6.4 第 7 页
+\reviewitem{ch6-q-off} B. 关时损耗高、阈值高，介质能在不起振的条件下储能.
+\reviewitem{ch6-q-peak} B. 在脉冲形状相近时，$P_m$ 随释放能量增加、随脉宽减小而上升.
+\end{reviewlist}
+
+\quiztype{简答与推导}
+\begin{reviewlist}
+% 课件 6.2 第 2--3 页
+\reviewitem{ch6-select} 基横模有利于减小发散角、改善空间相干性，单纵模有利于提高单色性、时间相干性. 用适当腔参数或小孔光阑提高高阶模相对基模的衍射损耗，令基模的单程增益能补偿损耗，而其他横模均低于阈值.
+% 课件 6.4 第 2--6、8、19--24、27--28、31、33 页
+\reviewitem{ch6-q-switch} 固定光程下 $Q=2\pi\nu_0L'/(c\delta)$，调 $Q$ 即调损耗. 反射式先令损耗高，使介质储能，反转接近最大时突然减小损耗. 当反转降到新阈值时，光子数达峰. 透射式先在高 $Q$ 腔中建立强场，在腔内光子数最多时突然增大输出耦合，约一个往返时间即可倒空.
+\reviewitem{ch6-q-types} 主动方式有转镜、电光和声光调 $Q$，被动方式有染料调 $Q$. 吸收系数 $\beta=\beta^0/(1+I/I_s')$，弱光时强吸收、强光时漂白，损耗突降产生巨脉冲. 吸收中心与增益中心要匹配，$I_s'$ 应小于增益介质的 $I_s$，过低则提前漂白，过高则开关慢.
+% 课件 6.4 第 15 页，补解依据为电光晶体改变线偏振方向所需的总延迟.
+\reviewitem{ch6-q-plate} 关闭时须把线偏振旋转 $90^\circ$，两正交分量总延迟为 $\pi$. 双程只需单程 $\pi/2$，相当于四分之一波片. 两片平行偏振器间只有一次通过，需单程 $\pi$，相当于半波片. 加压时返回或透出的光被偏振器挡住，低 $Q$ 储能. 撤压后偏振不变，恢复反馈形成巨脉冲.
+\reviewitem{ch6-q-inversion} 若脉冲短到下能级来不及排空，每次受激辐射使反转减少两个. 略去泵浦和自发衰减，$\dot{\Delta n}=-2\sigma_{21}c'N\Delta n$，$\dot N=\sigma_{21}c'N(\Delta n-\Delta n_t)$. 两式相除并从初始反转 $\Delta n_i$ 积分到峰值处的 $\Delta n_t$，得 $N_m\simeq(\Delta n_i-\Delta n_t-\Delta n_t\ln(\Delta n_i/\Delta n_t))/2$. 关闭时抑制提前起振、提高泵浦储能，打开后减小插入损耗均有利于提高峰值. 若下能级仍然快速排空，反转方程中因子 $2$ 应改为 $1$.
+% 课件 6.5 第 1、5--13、15--20、23 页
+\reviewitem{ch6-unlocked} 相位无固定关系，强度无规则起伏. 主动锁模用周期性调幅或调相，令边带落在相邻纵模上，通过模间耦合锁相. 被动锁模用饱和吸收体，使强尖峰比弱背景损耗小，经多次往返保留并压窄强脉冲.
+\reviewitem{ch6-mode-sum} 取 $\theta=\Omega t+\beta$. 用等比级数得 $A=E_0\sum_{q=-N}^Ne^{iq\theta}=E_0\sin(M\theta/2)/\sin(\theta/2)$. $\theta=2k\pi$ 时包络为 $ME_0$，故 $T_0=2\pi/\Omega$. 离峰最近的分子零点差 $2\pi/M$，对应时间差 $T_0/M$. 两峰之间有 $M-1$ 个零点和 $M-2$ 个次峰.
+\reviewitem{ch6-more-modes} 锁定模数 $M\simeq\Delta\nu_F/\Delta\nu_q=2L'\Delta\nu_F/c$（锁模频带覆盖荧光线）. 若单模强度为 $I_0$，锁模峰值为 $M^2I_0$，平均值为 $MI_0$. 增大 $L'$ 或 $\Delta\nu_F$ 可增加 $M$，使峰值功率提高. 只加长腔时脉冲间隔同时增加.
+\reviewitem{ch6-chirp} 脉冲的瞬时频率随时间变化称啁啾. 无啁啾变换极限高斯脉冲的时间带宽积约为 $0.4412$. 在相同高斯谱下，啁啾使频率分量不能在同一时刻充分叠加，故乘积更大.
+\reviewitem{ch6-compare} 调 $Q$ 使腔损耗先高后低，先在介质中积累反转，再集中释放. 锁模使等间隔纵模保持确定的相位关系，通过周期性相干叠加形成超短脉冲序列，间隔为腔往返时间.
+\end{reviewlist}
+
+\quiztype{计算}
+\begin{reviewlist}
+% 课件 6.2 第 8、11、12 页. He--Ne 光阑题原题未给波长，取 632.8 nm.
+\reviewitem{ch6-aperture} 腰位于平面镜上，$f=\sqrt{L(R-L)}=\sqrt3/2\,\mathrm m$.
+\[
+ D_{\text{平}}=3.3\sqrt{\lambda f/\pi}\simeq1.38\,\mathrm{mm},\qquad
+ D_{\text{凹}}=D_{\text{平}}\sqrt{1+(L/f)^2}\simeq1.59\,\mathrm{mm}.
+\]
+% 课件原稿为 1.386 mm、1.597 mm，题面未给波长，中间量取整有微小差异.
+\reviewitem{ch6-short} $\Delta\nu_q=150\,\mathrm{MHz}$，远小于振荡带宽，不能.
+未指定模谱位置时，按一个模间隔容纳整个频带估算，临界长度为
+$c/(2\Delta\nu_{\mathrm{osc}})=0.10\,\mathrm m$.
+% 校注：课件原稿写 Δν_F=24.0 nm，依量纲改为 Δλ_F.
+\reviewitem{ch6-glass} $\Delta\nu_F\simeq c\Delta\lambda_F/\lambda_0^2=6.41\times10^{12}\,\mathrm{Hz}$.
+取 $\Delta\nu_{\mathrm{osc}}\simeq\Delta\nu_F$，临界腔长为
+$c/(2\eta\Delta\nu_F)\simeq15.6\,\mathrm{\mu m}$，普通钕玻璃棒无法满足这一长度限制.
+% 课件 6.4 第 32 页，补解据双向光场峰值功率.
+\reviewitem{ch6-q-calc} 用 $N_m=10^{24}\,\mathrm{m^{-3}}$、$A=10^{-5}\,\mathrm{m^2}$，
+\[
+ P_m=\frac{hc}{2\lambda_0}\,N_m c' AT
+ \simeq2.81\times10^6\,\mathrm W.
+\]
+保持 $N_m$ 不变，透过率加倍则峰值功率增至 $5.63\,\mathrm{MW}$.
+提高峰值光子数密度、增大有效面积或适当提高透过率都能提高峰值功率.
+实际增大透过率也会提高阈值，须重新检查 $N_m$.
+% 课件 6.5 第 3--5、21--22 页.
+\reviewitem{ch6-three} 取 $u=2\pi\nu_1t$，有 $E(t)=E_0(\cos u+\cos2u+\cos3u)=E_0(1+2\cos u)\cos2u$.
+$t=0,1/\nu_1$ 时三者同相，场强为 $3E_0$.
+$t=1/(3\nu_1),2/(3\nu_1)$ 时，三个分量分别为 $-E_0/2,-E_0/2,E_0$，总场为零.
+周期 $1/\nu_1$ 在此例中恰是模间隔的倒数.
+\reviewitem{ch6-he-ne} $\tau\simeq0.4412/(600\times10^6)\,\mathrm s\simeq0.74\,\mathrm{ns}$.
+已给脉冲形状且指定变换极限时，应取相应的时间带宽积.
+\reviewitem{ch6-argon} 取 $L'\simeq L$、各纵模等幅，平均功率不变.
+$\Delta\nu_q=c/(2L)=150\,\mathrm{MHz}$，可锁定约 $6000/150=40$ 个模，
+\[
+ P_m\simeq40\times3\,\mathrm W=120\,\mathrm W,\qquad
+ \tau\simeq\frac1{\Delta\nu_D}=0.167\,\mathrm{ns},\qquad
+ T_0=\frac1{\Delta\nu_q}=6.67\,\mathrm{ns}.
+\]
+\end{reviewlist}

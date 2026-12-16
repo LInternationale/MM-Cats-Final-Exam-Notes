@@ -1,3 +1,352 @@
 % !TeX root = ../main.tex
-% \chapter{章名}
-% \section{节名}
+% 手稿 01，概述课件第 3、6--8 页. 原稿的「激光简述」两条随第一章排入.
+\chapter{激光的基本原理}
+\noindent\textbf{激光简述}
+\begin{enumerate}
+\item LASER\quad Light Amplification by Stimulated Emission of Radiation，受激辐射光放大.
+\item 第一台激光器，1960 年，梅曼，红宝石，$694.3\,\mathrm{nm}$，脉冲红光.
+\end{enumerate}
+
+\section{相干性的光子描述}
+% 课件 1.1 第 3--14 页，第 26 页小结
+\subsection{光子的基本性质}
+\begin{enumerate}
+\item 能量 $\varepsilon=h\nu=\hbar\omega$，$\omega=2\pi\nu$，$\hbar=h/(2\pi)$.
+\item 运动质量（按课件记法）$m=\varepsilon/c^2=h\nu/c^2$，静质量为零.
+\item 真空中动量 $\displaystyle p=mc=\frac{h\nu}{c}=\frac h{\lambda_0}=\hbar k$，$\mathbf p=\hbar\mathbf k$.
+\par 光进入介质，频率 $\nu$ 不变，光速由 $c$ 变为 $c'=c/\eta$，波长由 $\lambda_0=c/\nu$ 变为 $\lambda=c'/\nu$.
+\item 偏振态有两个独立分量，可取左旋和右旋.
+\item 光子是玻色子，自旋量子数为 1. 同一状态可以容纳任意多个光子.
+% 校注：原稿以「相同能量和动量」定义同态光子，依同一波矢有两种独立偏振，补上偏振条件.
+\item 同态光子，能量、动量、偏振都相同. 第 $l$ 个行波模的光子，能量为 $h\nu_l$，动量为 $\hbar\mathbf k_l$.
+\end{enumerate}
+
+\subsection{光波模式和光子状态}
+\begin{enumerate}
+\item 波动观点.\quad 线形腔内形成驻波，$L=m\lambda/2$，$m=1,2,\ldots$
+\par 二维时，设 $\mathbf k$ 与 $x,y$ 轴的夹角为 $\alpha,\beta$，则
+$\Delta x=m\lambda/(2\cos\alpha)$，$\Delta y=n\lambda/(2\cos\beta)$.
+% 手稿 02
+三维同理，取 $V=\Delta x\Delta y\Delta z$，代入 $k_i=2\pi/\lambda_i$，
+\[
+ \begin{aligned}
+ \Delta x&=\frac{m\lambda}{2\cos\alpha}=m\frac{\lambda_x}2,\\
+ \Delta y&=\frac{n\lambda}{2\cos\beta}=n\frac{\lambda_y}2,\\
+ \Delta z&=\frac{q\lambda}{2\cos\gamma}=q\frac{\lambda_z}2
+ \end{aligned}
+ \quad\Longrightarrow\quad
+ \begin{aligned}
+ k_x&=m\pi/\Delta x,\\
+ k_y&=n\pi/\Delta y,\\
+ k_z&=q\pi/\Delta z.
+ \end{aligned}
+\]
+给定偏振，$(m,n,q)$ 决定一个模式. 每个模式在波矢空间中占的体积
+$\Delta k_x\Delta k_y\Delta k_z=\pi^3/V$.
+\begin{center}\input{Figures/ch1-mode-count}\end{center}
+在 $1/8$ 薄球壳内数模式（大空腔，忽略边缘，两个偏振乘 2）. 真空中 $k=2\pi\nu/c$，
+\[
+ \dd N=2\times\frac{4\pi k^2\dd k/8}{\pi^3/V}
+      =\frac{8\pi\nu^2}{c^3}V\dd\nu,\qquad
+ \text{模密度}\quad \resultbox{n_\nu=\frac{\dd N}{V\dd\nu}=\frac{8\pi\nu^2}{c^3}}.
+\]
+腔内充满无色散均匀介质时，将 $c$ 换为 $c'$.
+\item 粒子观点.\quad 六维相空间 $(x,y,z,p_x,p_y,p_z)$ 中，一个态占一个相格（偏振已定）.
+\[
+ \Delta x\Delta p_x\sim h,\qquad
+ \Delta x\Delta y\Delta z\,\Delta p_x\Delta p_y\Delta p_z\sim h^3.
+\]
+% 校注：原稿将测不准关系写成 ΔxΔp_x≈h 并注「课件的推导……不严谨」，依状态计数与均方根不确定度的区别分述.
+\item 波动和粒子观点的等效性.\quad 计入驻波的正、反两个方向，
+\[
+ V(2\hbar\Delta k_x)(2\hbar\Delta k_y)(2\hbar\Delta k_z)
+ =V(2\hbar)^3\frac{\pi^3}V=h^3.
+\]
+一个光波模式对应一个光子态. 反射一次，动量改变 $2\hbar|k_x|$. 数模式时用间隔 $\Delta k_x$.
+\par 注\quad 相格用来数状态. 若取标准差，测不准关系为 $\sigma_x\sigma_{p_x}\ge\hbar/2$.
+\end{enumerate}
+
+% 课件 1.1 第 27 页课堂练习，依频率模密度变换补解.
+\Needspace{5\baselineskip}
+\begin{noteexample*}
+真空腔体积 $1\,\mathrm{cm^3}$，中心波长 $60\,\mathrm{nm}$，谱宽 $10\,\mathrm{nm}$，求模式数.
+
+\examplesolution $|\dd\nu|=c|\dd\lambda_0|/\lambda_0^2$，故 $N\simeq8\pi V\Delta\lambda_0/\lambda_0^4
+=1.94\times10^{16}$. 若取 $55$ 至 $65\,\mathrm{nm}$，直接积分 $8\pi V\dd\lambda_0/\lambda_0^4$，得 $1.98\times10^{16}$.
+\end{noteexample*}
+
+\subsection{光子的相干性}
+\begin{enumerate}
+\item 相干长度 $L_c$ 乘相干面积 $A_c$ 得相干体积 $V_c=A_c L_c$.
+\par 相干时间 $\tau_c$，真空中 $L_c=c\tau_c$，无色散介质中 $L_c=c'\tau_c$.
+\item 时间相干性.\quad 波列越长，谱宽越窄，$\tau_c\sim1/\Delta\nu$（系数与线型有关）.
+\begin{center}\input{Figures/ch1-coherence}\end{center}
+% 手稿 03，课件 1.1 第 21--25 页
+\item 空间相干性，以双缝干涉为例.\quad 光源宽 $\Delta x$，缝距 $L_x$，光源距双缝 $R$.
+\par $S_1,S_2$ 处的光有明显相干性的条件及相干面积
+\[
+ \frac{\Delta x L_x}{R}\lesssim\lambda_0
+ \quad\Longrightarrow\quad
+ A_c\sim L_x^2\lesssim\left(\frac{R\lambda_0}{\Delta x}\right)^2.
+\]
+反过来，令 $\Delta\theta\simeq L_x/R$，则光源面积 $A\lesssim(\lambda_0/\Delta\theta)^2$.
+取两方向张角相近，光源的相干体积
+\[
+ V_{cs}\sim\left(\frac{\lambda_0}{\Delta\theta}\right)^2\frac c{\Delta\nu}
+ =\frac{c^3}{\nu^2\Delta\nu(\Delta\theta)^2}.
+\]
+从粒子观点看，$\Delta p_x\simeq\Delta p_y\simeq(h\nu/c)\Delta\theta$，$\Delta p_z\simeq h\Delta\nu/c$，
+\[
+ \Delta x\Delta y\Delta z\sim\frac{h^3}{\Delta p_x\Delta p_y\Delta p_z}
+ =\frac{c^3}{\nu^2\Delta\nu(\Delta\theta)^2}\sim V_{cs}.
+\]
+即光源相干体积与一个相格在位置空间所占的体积同量级.
+\end{enumerate}
+
+\subsection{光子的简并度}
+\begin{enumerate}
+\item 相干光强取决于同态光子的数目. 每个光子态内的平均光子数 $\bar n$ 称为光子简并度.
+\item 同一模式、同一相格内的平均光子数，或给定频带、方向和偏振后一个相干体积内的平均光子数，均可用 $\bar n$ 表示.
+\end{enumerate}
+
+\section{光的受激辐射}
+\subsection{原子能级}
+\noindent\begin{minipage}[c]{.73\linewidth}
+\begin{enumerate}
+% 校注：原稿并列「基态、激发态、亚稳态」，依寿命定义注明亚稳态属激发态.
+\item 最低能态为基态，高于基态的为激发态. 寿命特别长的激发态称亚稳态.
+\item 单电子状态由 $(n,l,m_l,m_s)$ 描述.
+\item 不同状态对应同一能量，称能级简并. 所对应的状态数 $f_i$ 为能级简并度（统计权重）.
+\end{enumerate}
+\end{minipage}\hfill\begin{minipage}[c]{.26\linewidth}\centering\input{Figures/ch1-atom}\end{minipage}
+
+\subsection{粒子数分布}
+\begin{enumerate}
+% 校注：原稿写「在稳态下，处于低能级的粒子数多于高能级」，依玻尔兹曼分布改为热平衡下每个子态的平均占据数之比.
+\item 热平衡下服从玻尔兹曼分布. $E_2>E_1$，$T>0$，$n_i$ 为第 $i$ 能级的粒子数密度，
+\[
+ \frac{n_2}{n_1}=\frac{f_2}{f_1}\exp\!\left(-\frac{E_2-E_1}{k_{\rm B}T}\right)
+ \quad\Longrightarrow\quad \frac{n_2}{f_2}<\frac{n_1}{f_1}.
+\]
+% 手稿 04
+\item 泵浦破坏热平衡，使粒子数反转成为可能.
+\item 辐射跃迁满足辐射选择定则，发射或吸收一个光子，$h\nu=E_2-E_1$.
+\par 无辐射跃迁不伴随光子的发射或吸收，能量可经碰撞、晶格振动转移，不受上述光学选择定则限制.
+\end{enumerate}
+
+\subsection{黑体辐射的普朗克公式}
+\begin{enumerate}
+\item 黑体完全吸收各波长的入射光. 热平衡时光子简并度
+$\displaystyle \bar n=\frac{1}{e^{h\nu/(k_{\rm B}T)}-1}$.
+\item 单色能量密度（单位体积、单位频率间隔的能量，$\mathrm{J\,m^{-3}\,Hz^{-1}}$）
+\[
+ \rho_\nu(\nu,T)=n_\nu\bar E=n_\nu\bar n h\nu
+ =\frac{8\pi\nu^2}{c^3}\frac{h\nu}{e^{h\nu/(k_{\rm B}T)}-1}.
+\]
+\end{enumerate}
+
+\subsection{光与物质的相互作用}
+\begin{enumerate}
+\item 自发辐射（sp）.\quad 原子自发地由高能级跃迁到低能级，各原子的辐射相互独立.
+\par $A_{21}$ 为自发辐射爱因斯坦系数. 只有这一条衰减通道时，
+\[
+ \frac{\dd n_2}{\dd t}=-A_{21}n_2
+ \quad\Longrightarrow\quad n_2(t)=n_2(0)e^{-t/\tau_s},\qquad \tau_s=\frac1{A_{21}}.
+\]
+平均寿命 $\tau_s$ 即 $n_2$ 衰减到初值的 $1/e$ 所用的时间.
+\item 受激吸收（sta）.\quad $E_1\to E_2$，吸收一个光子，$W_{12}=B_{12}\rho_\nu$.
+\item 受激辐射（ste）.\quad 受激吸收的逆过程，$E_2\to E_1$，增加一个同态光子，$W_{21}=B_{21}\rho_\nu$.
+\begin{center}\input{Figures/ch1-transitions}\end{center}
+图下各式为单位时间、单位体积内的跃迁次数. 写 $\dd n_2/\dd t$ 时，流入取正，流出取负.
+\Needspace{7\baselineskip}
+\item $A_{21},B_{12},B_{21}$ 的关系（爱因斯坦，1917 年）.
+\par 热平衡时，向下的跃迁数等于向上的跃迁数. 代入玻尔兹曼分布，
+\begin{align*}
+ n_2 A_{21}+n_2 B_{21}\rho_\nu&=n_1 B_{12}\rho_\nu,\\*
+ \rho_\nu&=\frac{A_{21}}{B_{21}}\,
+ \frac1{\displaystyle\frac{B_{12}f_1}{B_{21}f_2}e^{h\nu/(k_{\rm B}T)}-1}.
+\end{align*}
+% 手稿 05
+与普朗克公式比较，
+\[
+ \resultbox{\frac{A_{21}}{B_{21}}=\frac{8\pi h\nu^3}{c^3}=n_\nu h\nu,
+ \qquad B_{12}f_1=B_{21}f_2}.
+\]
+若 $f_1=f_2$，则 $B_{12}=B_{21}$，同一光场中 $W_{12}=W_{21}$.
+% 校注：原稿写「热平衡下 sp >> sta > ste」，依 n₁W₁₂=n₂A₂₁+n₂W₂₁ 改为受激吸收总速率等于两种辐射总速率之和.
+\item 三种跃迁的强弱.\quad 热平衡时 $\underbrace{n_1W_{12}}_{\rm sta}=
+ \underbrace{n_2 A_{21}}_{\rm sp}+\underbrace{n_2W_{21}}_{\rm ste}$，两种受激过程中吸收占优.
+\par 只比两种发光过程，$W_{21}/A_{21}=\bar n$. 当 $\bar n>1$ 时，受激辐射占优.
+% 校注：课件 1.2 第 17 页原写 2×10⁻⁹，依 h、c、k_B 和题面温度波长重新代入改为约 4.6×10⁻⁹.
+\par 如 $T=1500\,\mathrm K$，$\lambda_0=500\,\mathrm{nm}$，$h\nu/(k_{\rm B}T)\simeq19.2$，
+$\bar n\simeq4.6\times10^{-9}$，故 $\mathrm{sta}\simeq\mathrm{sp}\gg\mathrm{ste}$.
+\end{enumerate}
+
+\subsection{受激辐射的相干性}
+\begin{enumerate}
+\item 受激辐射与入射光频率、方向、偏振、相位相同. 各原子的自发辐射彼此不相干.
+\item 激光是一种受激辐射相干光.
+\end{enumerate}
+
+\section{光的受激辐射放大}
+% 课件 1.3 第 2--6 页
+\subsection{光放大的实质}
+\begin{enumerate}
+\item 提高光子简并度，使能量集中到少数模式中.
+\item $\displaystyle \bar n=\frac{\rho_\nu}{8\pi h\nu^3/c^3}
+ =\frac{B_{21}\rho_\nu}{A_{21}}=\frac{W_{21}}{A_{21}}$.
+\par $300\,\mathrm K$ 热辐射，$\lambda_0$ 依次取 $30\,\mathrm{cm}$、$60\,\mu\mathrm m$、$0.6\,\mu\mathrm m$，
+则 $\bar n$ 依次约为 $6.25\times10^3$、$0.816$、$1.8\times10^{-35}$.
+\item 选择一个模式，使受激辐射占主导. 净放大还要求 $n_2W_{21}>n_1W_{12}$.
+\item 模式选择靠开放式谐振腔，光放大靠增益介质，反转粒子靠泵浦补充.
+\par 偏离腔轴较大的光容易逸出，近轴低损耗模可在两镜间多次往返.
+\end{enumerate}
+
+\subsection{光放大介质}
+\begin{enumerate}
+\item 增益系数 $g(z)$，光通过单位长度激活介质时光强的相对增量.
+\[
+ g(z)=\frac1{I(z)}\frac{\dd I(z)}{\dd z},\qquad
+ \dd I=(n_2W_{21}-n_1W_{12})h\nu\,\dd z.
+\]
+代入 $W_{ij}=B_{ij}\rho_\nu$、$B_{12}f_1=B_{21}f_2$，固定谱形时 $\rho_\nu\propto I$，则
+\[
+ g(z)\propto B_{21}h\nu\underbrace{\left[n_2(z)-\frac{f_2}{f_1}n_1(z)\right]}_{\Delta n(z)}.
+\]
+% 手稿 06
+% 校注：原稿写「Δn(z)>0，透明」，依净受激跃迁率为零改为 Δn(z)=0.
+若 $f_1=f_2$，则 $\Delta n=n_2-n_1$. 只计这对受激过程，
+\[
+ \Delta n>0\ \text{放大（集居数反转）},\quad
+ \Delta n<0\ \text{吸收},\quad
+ \Delta n=0\ \text{透明}.
+\]
+\item \begin{minipage}[t]{.63\linewidth}
+小信号.\quad 受激跃迁很弱，几乎不消耗反转粒子. 泵浦均匀时，$\Delta n$ 与 $z$ 无关，$g=g^0$ 为常数.
+\[
+ \frac{\dd I}I=g^0\dd z
+ \quad\Longrightarrow\quad I(z)=I_0e^{g^0z}.
+\]
+\end{minipage}\hfill\begin{minipage}[t]{.36\linewidth}\vspace{-.9\baselineskip}\centering\input{Figures/ch1-amplification}\end{minipage}
+\item 增益饱和.\quad 光强增大，消耗上能级粒子，反转减少，增益下降.
+\par 均匀加宽，单频稳态，
+\[
+ \Delta n=\frac{\Delta n^0}{1+I/I_s},\qquad
+ \resultbox{g(I)=\frac{g^0}{1+I/I_s}}.
+\]
+$I=I_s$ 时 $g=g^0/2$，$I_s$ 即饱和光强. 代回 $\dd I/\dd z=g(I)I$，
+\[
+ \left(\frac1I+\frac1{I_s}\right)\dd I=g^0\dd z
+ \quad\Longrightarrow\quad
+ \ln\frac{I(z)}{I_0}+\frac{I(z)-I_0}{I_s}=g^0z.
+\]
+$I\ll I_s$，小信号，指数增长. $I\gg I_s$，$\dd I/\dd z\simeq g^0I_s$，近似线性增长.
+\item 增益线宽.\quad 固定光强，$g(I,\nu)$ 曲线上峰高一半处两频率之差.
+\end{enumerate}
+
+% 手稿 06 末至 07 的「二、振荡的条件」之间，按课件 1.4 第 2--9 页补损耗和正反馈.
+\section{光的自激振荡}
+\subsection{损耗和正反馈}
+\begin{enumerate}
+\item 损耗系数 $\displaystyle\alpha=-\frac1I\frac{\dd I}{\dd z}$（只有损耗时）.
+\par 增益和损耗并存，$\dd I/\dd z=[g(I)-\alpha]I$. 小信号、系数恒定时 $I(z)=I_0e^{(g^0-\alpha)z}$.
+\item 激光器的组成，泵浦源、增益介质、光学谐振腔.
+\par 两镜构成光学正反馈，光多次通过同一段增益介质. 初始弱光来自自发辐射.
+\end{enumerate}
+\begin{center}\input{Figures/ch1-feedback}\end{center}
+% 手稿 07
+\subsection{振荡的条件}
+对满足往返相位条件的模式，设增益介质长 $l$，单程指数损耗为 $\delta$，折算到增益段有 $\alpha=\delta/l$.
+\begin{enumerate}
+\item $g^0=\alpha$，临界情况（阈值）. 若 $g^0<\alpha$，弱光衰减.
+\item $g^0>\alpha$，起振. $I$ 增大，$g(I)$ 减小，直至增益补偿损耗.
+\[
+ g(I_m)=\alpha\quad\Longrightarrow\quad
+ I_m=I_s\left(\frac{g^0}{\alpha}-1\right).
+\]
+$I<I_m$ 时光强增加，$I>I_m$ 时光强减小. 稳态光强 $I_m$ 与初始弱光的强度无关.
+\end{enumerate}
+
+\section{激光的特性}
+\subsection{空间相干性}
+\noindent\begin{minipage}[c]{.70\linewidth}
+\begin{enumerate}
+\item 横模 $\mathrm{TEM}_{mn}$，$m,n$ 为沿 $x,y$ 方向场的过零次数.
+\par $\mathrm{TEM}_{00}$ 为基模，其余为高阶模. 同等束腰参数下，高阶模发散角大，方向性差.
+\item 提高方向性，选单基横模，适当增加腔长. 孔径 $2a$ 的衍射角量级为 $\lambda/(2a)$.
+\end{enumerate}
+\end{minipage}\hfill\begin{minipage}[c]{.29\linewidth}\centering\input{Figures/ch1-transverse}\end{minipage}
+
+\subsection{时间相干性}
+\begin{enumerate}
+\item 主要取决于纵模结构及每个模式的频率宽度.
+\item 单色性越好，时间相干性越好. $\Delta\nu$ 越小，$\tau_c$ 越长，允许的光程差越大.
+\end{enumerate}
+% 课件 1.5 第 15 页（合并文件页码），依 632.8 nm 常用红光线和窄带换算补解.
+\Needspace{6\baselineskip}
+\begin{noteexample*}
+稳频 He--Ne 激光器的谱宽为 $10^{-9}\,\mathrm{nm}$，求相干长度.
+
+\examplesolution 取常用红光线 $\lambda_0=632.8\,\mathrm{nm}$（题中未给）.
+\[
+ \Delta\nu\simeq\frac{c\,\Delta\lambda_0}{\lambda_0^2}\simeq749\,\mathrm{Hz},\qquad
+ L_c\sim\frac c{\Delta\nu}\simeq\frac{(632.8\times10^{-9})^2}{10^{-18}}\,\mathrm m
+ \simeq4.00\times10^5\,\mathrm m.
+\]
+\end{noteexample*}
+
+\subsection{高亮度}
+\begin{enumerate}
+\item 同一频率下，光源的单色亮度正比于光子简并度. 真空中计两种偏振，
+\[
+ B_\nu=\frac{\Delta P}{\Delta S\,\Delta\nu\,\Delta\Omega}
+       =\frac{2h\nu}{\lambda_0^2}\bar n.
+\]
+$\Delta S$ 为垂直于光束的投影面积，$\Delta\Omega$ 为立体角.
+\end{enumerate}
+
+\subsection{相干性}
+\begin{enumerate}
+\item 光子简并度高，能量集中在少数模式内.
+\item 在很大的相干体积内仍有很高的相干光强.
+\end{enumerate}
+% 手稿 07 末尾边注辨读存疑，似为「1、2、6、7 + 练习 1」，只有编号，无相应题文.
+% 课件 1.4--1.5 第 20 页. 依爱因斯坦关系、相格估算及单色能量密度的定义补解.
+\Needspace{8\baselineskip}
+\begin{noteexample}
+证明单模分得的自发辐射跃迁几率等于该模中一个光子引起的受激辐射跃迁几率.
+
+\examplesolution 模数 $M\simeq n_\nu V\Delta\nu$. 各模耦合相同，每模分得 $A_{21}/M$.
+一个光子贡献的平均单色能量密度为 $h\nu/(V\Delta\nu)$. 由 $A_{21}/B_{21}=n_\nu h\nu$ 得
+\[
+ W_{21}^{(1)}=B_{21}\frac{h\nu}{V\Delta\nu}
+ =\frac{A_{21}}{n_\nu V\Delta\nu}=\frac{A_{21}}{M}.
+\]
+\end{noteexample}
+
+\begin{noteexample}
+光子波长 $\lambda=0.5\,\mu\mathrm m$，单色性 $\Delta\lambda/\lambda=10^{-7}$，
+估计沿传播方向的位置不确定量.
+
+\examplesolution $p=h/\lambda$，$\Delta p\simeq h\Delta\lambda/\lambda^2$. 按相格估算波列长度，
+\[
+ \Delta x\sim\frac{h}{\Delta p}
+ \simeq\frac{\lambda}{\Delta\lambda/\lambda}
+ =\frac{5\times10^{-7}\,\mathrm m}{10^{-7}}=5\,\mathrm m.
+\]
+\end{noteexample}
+
+\begin{noteexample}
+远紫外跃迁，$\lambda_0=100\,\mathrm{nm}$，$A_{10}=10^6\,\mathrm{s^{-1}}$.
+求 $B_{10}$ 及受激跃迁几率「比自发跃迁几率大 3 倍」时的 $\rho_\nu$.
+
+\examplesolution 按每赫兹的能量密度定义 $B_{10}$，
+\[
+ B_{10}=\frac{A_{10}\lambda_0^3}{8\pi h}
+ =\frac{10^6(10^{-7})^3}{8\pi\times6.626\times10^{-34}}
+ \simeq6.00\times10^{16}\,\mathrm{m^3\,J^{-1}\,s^{-2}}.
+\]
+若差额为 $3A_{10}$，则 $B_{10}\rho_\nu=4A_{10}$，
+$\rho_\nu\simeq6.66\times10^{-11}\,\mathrm{J\,m^{-3}\,Hz^{-1}}$.
+若指「为自发的 3 倍」，则 $\rho_\nu=3A_{10}/B_{10}\simeq5.00\times10^{-11}\,\mathrm{J\,m^{-3}\,Hz^{-1}}$.
+\end{noteexample}

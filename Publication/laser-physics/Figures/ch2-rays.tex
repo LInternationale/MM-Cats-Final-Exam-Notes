@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round]
+\draw[->] (0,0)--(5.7,0)node[right]{$z$};
+\draw[accent,thick,->] (.2,.1)--(5.6,1.45);
+\foreach \x/\y/\p/\r/\t in {1.6/.45/P/r/\theta,4.2/1.10/Q/r'/\theta'}{
+  \draw[densely dashed] (\x,0)--node[left]{$\r$} (\x,\y)--++(1.2,0);
+  \fill (\x,\y) circle(1.35pt) node[above]{$\p$};
+  \draw (\x+.65,\y) arc[start angle=0,end angle=14.04,radius=.65];
+  \node at (\x+1,\y+.12) {$\scriptstyle\t$};
+}
+\draw[<->] (1.6,-.24)--node[below]{$d$}(4.2,-.24);
+\begin{scope}[xshift=7.1cm]
+\draw[->] (0,0)--(6.6,0)node[right]{$z$};
+\draw[line width=1pt] (5.05,-.64) to[bend right=10] (4.84,1.76);
+\draw[densely dashed] (0.6,0)node[below]{$C$}--node[below,pos=.4]{$R$} (4.96,1.08) node[above right]{$P$};
+\draw[accent,->,thick] (.6,1.08)--(4.96,1.08);
+\draw[accent,->,thick] (4.96,1.08)--(1.85,-.56);
+\draw[<->] (5.52,0)--node[right]{$r$}(5.52,1.08);
+\node[above] at (.73,1.08){平行入射};
+\node[below right] at (2.9,0){$F=R/2$};
+\draw (4.09,1.08) arc[start angle=180,end angle=207.8,radius=.87];
+\node [fill=white,inner sep=.6pt] at (3.45,.7){$\scriptstyle 2\alpha$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+% !TeX program = xelatex
+% 课件 3.2，第 28 页. 以半高全宽为横轴单位，纵轴乘以该宽度，两线型均已归一化.
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,x=2.8cm,y=3cm]
+  \draw[->] (-1.95,0)--(2,0) node[right] {$\dfrac{\nu-\nu_0}{\Delta\nu}$};
+  \draw[->] (-1.9,0)--(-1.9,1.06) node[right] {$\Delta\nu\,\tilde g$};
+  \draw[gray,densely dashed] (0,0) node[below,black] {$0$}--(0,.94)
+      (-.5,0) node[below,black] {$-\frac12$}--(-.5,.4697)--(.5,.4697)--(.5,0) node[below,black] {$\frac12$};
+  \draw[gray,densely dashed] (-.5,.3183)--(.5,.3183);
+  \draw[very thick,blue!55!black,domain=-1.85:1.85,samples=141] plot (\x,{.939437*exp(-2.772589*\x*\x)});
+  \draw[thick,orange!65!black,domain=-1.85:1.85,samples=141] plot (\x,{.63662/(1+4*\x*\x)});
+  \foreach \x in {-.5,.5}{
+    \fill[blue!55!black] (\x,.4697) circle[radius=1.4pt];
+    \fill[orange!65!black] (\x,.3183) circle[radius=1.4pt];
+  }
+  \draw[blue!55!black] (.235,.81)--(.62,.90) node[right] {高斯型（多普勒）};
+  \draw[orange!65!black] (-.24,.517)--(-.69,.71) node[left] {洛伦兹型};
+  \draw[orange!65!black] (1.1,.109)--(1.25,.29) node[above] {长尾};
+\end{tikzpicture}
+\end{document}

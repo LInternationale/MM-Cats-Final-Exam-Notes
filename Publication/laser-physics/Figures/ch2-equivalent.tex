@@ -1,0 +1,27 @@
+% !TeX program = xelatex
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round]
+\draw[->] (-6.4,0)--(6.4,0)node[right]{$z$};
+\foreach \sg in {-1,1}{
+ \draw[black!58] plot[domain=-5.95:5.95,samples=91](\x,{\sg*.41*sqrt(1+(\x/2.45)^2)});
+ \draw[accent,dashed,very thick] plot[domain=-1.06:1.06,samples=21]({\sg*(2.45-\x*\x/9.8)},\x);
+}
+\draw[black!65,densely dotted] (0,-.81)--(0,.96);
+\node[above] at (0,.96){束腰};
+\node[below right] at (0,0){$O$};
+\foreach \z/\lbl/\name in {-5.25/z_1/R_1,3.85/z_2/R_2}{
+ \draw[thick] plot[domain=-1.23:1.23,samples=25]({\z-\x*\x/(2*(\z+6.0025/\z))},\x);
+ \node[above] at (\z,1.27){$\name$};
+ \node[below,fill=white,inner sep=1pt] at (\z,-1.27){$\lbl$};
+}
+\node[below,accent] at (-2.45,-1.12){$-f$};
+\node[below,accent] at (2.45,-1.12){$f$};
+\node[above,accent] at (-2.45,1.07){等价镜};
+\node[above,accent] at (2.45,1.07){等价镜};
+\end{tikzpicture}
+\end{document}

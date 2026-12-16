@@ -1,0 +1,37 @@
+% !TeX program = xelatex
+\documentclass[border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->] (0,0)--(3.3,0) node[right] {$x$};
+\draw[->] (0,0)--(0,2.35) node[above] {$y$};
+\foreach \a in {.45,.9,1.35}{
+  \draw[dashed,black!55] ({\a/cos(38)},0)--(0,{\a/sin(38)});
+}
+\draw[thick,->,accent] (0,0)--(38:3.05) node[above] {$\mathbf k$};
+\draw[->] (.84,0) arc (0:38:.84);
+\draw[->] (0,1.16) arc (90:38:1.16);
+\node at (19:1.12) {$\alpha$};
+\node at (65:1.43) {$\beta$};
+\begin{scope}[shift={(5.1,0)}]
+\draw[->] (0,0)--(3.4,0) node[right] {$k_x$};
+\draw[->] (0,0)--(0,2.43) node[above] {$k_y$};
+\foreach \x in {.52,1.04,...,3.13}
+  \foreach \y in {.42,.84,...,2.11} \fill[accent] (\x,\y) circle (1.15pt);
+\draw[accent,thick,fill=accent!15] (1.04,.84) rectangle (1.56,1.26);
+\draw[<->] (1.04,-.21)--(1.56,-.21) node[midway,below] {$\pi/\Delta x$};
+\node[left] at (.1,1.05) {$\frac{\pi}{\Delta y}$};
+\draw[<->] (.25,.84)--(.25,1.26);
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\fill[pattern=north east lines] (2.1,.1) rectangle (2.32,2.1);
+\draw[very thick] (2.1,.1)--(2.1,2.1);
+\draw[very thick,accent,->] (0,1.44)--(2.07,1.44) node[midway,above] {$+\hbar k_x$};
+\draw[very thick,accent,->] (2.07,.94)--(0,.94) node[midway,below] {$-\hbar k_x$};
+\node at (1,-.25) {$|\Delta p_x|=2\hbar |k_x|$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

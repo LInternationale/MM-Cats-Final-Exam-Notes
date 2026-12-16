@@ -1,0 +1,20 @@
+% !TeX program = xelatex
+\documentclass[border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->] (-.03,0)--(4.98,0) node[right] {$\nu$};
+\foreach \a in {.98,4.1}{
+  \draw[thick,accent] plot[domain=-.83:.83,samples=121] ({\a+\x},{1.86/(1+(\x/.164)^2)});
+  \draw[densely dashed] (\a,0)--(\a,2.26);}
+\draw[<->] (.98,2.11)--node[above] {$125\,\mathrm{MHz}$} (4.1,2.11);
+\draw[->] (.02,.93)--(.816,.93);
+\draw[<-] (1.144,.93)--(1.63,.93) node[right] {$2.5\,\mathrm{MHz}$};
+\node[below] at (.98,0) {$5\times10^{14}\,\mathrm{Hz}$};
+\draw[white,ultra thick] (2.28,0)--(2.81,0);
+\draw (2.33,-.07)--(2.43,.07) (2.55,-.07)--(2.65,.07);
+\end{tikzpicture}
+\end{document}

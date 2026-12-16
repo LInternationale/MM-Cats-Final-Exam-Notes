@@ -1,0 +1,18 @@
+% !TeX program = xelatex
+\documentclass[border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+% 手稿 07，z 为光轴，x、y 为横向坐标.
+\fill[accent!9] (-.73,-1.02)--(.73,-.06)--(.73,1.02)--(-.73,.06)--cycle;
+\draw[->] (-.83,-.55)--(1.26,.83) node[right] {$x$};
+\draw[->] (0,-1.08)--(0,1.24) node[above] {$y$};
+\draw[->] (0,0)--(3,0) node[right] {$z$};
+\foreach \y in {-.38,-.8}{
+ \draw[->,thick,accent] plot[domain=.85:2.65,samples=85] (\x,{\y+.058*sin((\x-.85)*640)});
+}
+\end{tikzpicture}
+\end{document}

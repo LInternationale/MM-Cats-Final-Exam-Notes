@@ -1,0 +1,28 @@
+% !TeX program = xelatex
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round]
+
+\fill[accent!7] plot[samples=81,domain=-5.6:5.6](\x,{.57*sqrt(1+(\x/2.25)^2)}) --
+  plot[samples=81,domain=5.6:-5.6](\x,{-.57*sqrt(1+(\x/2.25)^2)})--cycle;
+\draw[->] (-6,0)--(6.2,0) node[right]{$z$};
+\foreach \sg in {-1,1}{
+ \draw[accent,thick] plot[samples=81,domain=-5.6:5.6](\x,{\sg*.57*sqrt(1+(\x/2.25)^2)});
+ \draw[line width=1pt] plot[samples=41,domain=-1.42:1.42]( {\sg*(2.25-\x*\x/9)}, \x);
+ \draw[densely dashed] (\sg*2.25,-1.52)--(\sg*2.25,1.45);
+}
+\draw[densely dashed] (0,-.9)--(0,1.17)node[above]{束腰};
+\draw[<->] (0,0)--node[right]{$w_0$}(0,.57);
+\draw[<->] (2.7,0)--node[right,fill=white,inner sep=1pt]{$w_{0s}$}(2.7,.806);
+\draw[densely dashed] (2.25,.806)--(2.7,.806);
+\draw[<->] (-2.25,-1.6)--node[below]{$L=2f$}(2.25,-1.6);
+\node[above] at (-2.25,1.45){$-f$};
+\node[above] at (2.25,1.45){$+f$};
+\node[below left] at (0,0){$O$};
+\node[above] at (4.9,1.35){$w(z)$};
+\end{tikzpicture}
+\end{document}

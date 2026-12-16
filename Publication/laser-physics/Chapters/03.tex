@@ -1,0 +1,528 @@
+% !TeX root = ../main.tex
+% 手稿 16（章名，手稿正文从 §3.2 起）
+\chapter{场和物质的共振相互作用}
+% 课件 3.1 第 2--17 页，依本节要求补入经典模型.
+\section{光和物质相互作用的经典理论}
+\subsection{原子自发辐射的经典模型}
+\begin{enumerate}
+\item 经典理论把光看作电磁波，把原子看作电偶极振子.
+半经典理论将原子量子化，全量子理论再将光场量子化.
+
+速率方程只计各能级粒子数和各模光子数，略去相位和光子数起伏.
+\item 束缚电子和原子核构成电偶极子，$p=-ex$. 电子作阻尼振动，
+\[
+ \ddot x+\gamma\dot x+\omega_0^2x=0,\qquad
+ \omega_0=\sqrt{k/m}=2\pi\nu_0,\qquad
+ \gamma=\frac{e^2\omega_0^2}{6\pi\varepsilon_0mc^3}.
+\]
+\item 弱阻尼下，$x(t)\simeq x_0e^{-\gamma t/2}e^{i\omega_0t}$.
+辐射场振幅按 $e^{-\gamma t/2}$ 衰减，功率按 $e^{-\gamma t}$ 衰减.
+\end{enumerate}
+
+\subsection{受激吸收和色散}
+\begin{enumerate}
+\item $\bm P$ 为单位体积内电偶极矩之和.
+弱场下，$\bm P=\varepsilon_0\chi\bm E$，$\bm D=\varepsilon_0\bm E+\bm P
+=\varepsilon_0(1+\chi)\bm E$.
+\item 外场 $E(z)e^{i\omega t}$ 作用下，电子受迫振动，
+\[
+ \ddot x+\gamma\dot x+\omega_0^2x=-\frac em E(z)e^{i\omega t},\qquad
+ x=\frac{-(e/m)E(z)e^{i\omega t}}{\omega_0^2-\omega^2+i\gamma\omega}.
+\]
+\item 稀薄气体原子数密度为 $n$，$P=-nex$. 在 $\omega\simeq\omega_0$ 附近，
+\[
+ \chi=\chi'+i\chi''\simeq\frac{ne^2}{m\varepsilon_0\omega_0}
+ \frac1{2(\omega_0-\omega)+i\gamma},\qquad
+ \eta+i\beta=\sqrt{1+\chi}\simeq1+\frac{\chi}{2}.
+\]
+\item 取 $\mu_r=1$，$|\chi|\ll1$，$c'=c/\eta$. 光沿 $+z$ 方向传播，
+\[
+ E=E_0e^{\omega\beta z/c}e^{i\omega(t-z/c')},\qquad I=I_0e^{2\omega\beta z/c}.
+\]
+实部决定色散，$\eta\simeq1+\chi'/2$，$\chi'$ 在共振处变号.
+虚部决定增益或吸收，
+\[
+ g=\frac1I\frac{\dd I}{\dd z}=\frac{\omega}{c}\chi''
+ \simeq-\frac{ne^2}{m\varepsilon_0\gamma c}\frac1{1+4(\omega-\omega_0)^2/\gamma^2}.
+\]
+未激励时 $g<0$，吸收呈洛伦兹型，中心处最强.
+\end{enumerate}
+
+\section{谱线加宽与线型函数}
+% 手稿 16 续，课件 3.2 第 1--13 页
+\subsection{谱线加宽}
+\begin{enumerate}
+% 校注：原稿积分后仍写 n₂A₂₁hν，依窄谱线近似改为 n₂A₂₁hν₀.
+\item $P(\nu)$，单位体积内自发辐射功率随频率的分布.
+\[
+ \int_{-\infty}^{\infty}P(\nu)\dd\nu=P\simeq n_2A_{21}h\nu_0.
+\]
+\item 线型函数 $\displaystyle\tilde g(\nu,\nu_0)=\frac{P(\nu)}P$，时间量纲，单位 $\mathrm{Hz}^{-1}=\mathrm s$.
+
+归一化条件 $\displaystyle\int_{-\infty}^{\infty}\tilde g(\nu,\nu_0)\dd\nu=1$.
+\item 谱线宽度，即半高全宽 $\Delta\nu$. 对称谱线满足
+$\displaystyle\tilde g\left(\nu_0\pm\frac{\Delta\nu}2,\nu_0\right)=\frac12\tilde g(\nu_0,\nu_0)$.
+\end{enumerate}
+
+\subsection{均匀加宽}
+\begin{enumerate}
+\item 引起加宽的因素对每个原子的作用相同. 每个原子都对整条谱线有贡献.
+\item 自然加宽，激发态原子寿命有限，能量不确定.
+
+衰减波列的频谱 $\displaystyle\int_0^\infty e^{-\gamma t/2}e^{-i2\pi(\nu-\nu_0)t}\dd t
+=\frac1{\gamma/2+i2\pi(\nu-\nu_0)}$.
+
+$P(t)\propto e^{-\gamma t}\propto n_2(t)\propto e^{-t/\tau_s}$，故阻尼系数 $\gamma=1/\tau_s$.
+
+取模平方并归一化，若下能级稳定，
+\[
+ \begin{aligned}
+ \tilde g_N(\nu,\nu_0)
+ &=\frac{\gamma}{(\gamma/2)^2+4\pi^2(\nu-\nu_0)^2}\\
+ &=\frac{1/\tau_s}{[1/(2\tau_s)]^2+4\pi^2(\nu-\nu_0)^2}\\
+ &=\frac{\Delta\nu_N/(2\pi)}{(\nu-\nu_0)^2+(\Delta\nu_N/2)^2},
+ \qquad \Delta\nu_N=\frac1{2\pi\tau_s}.
+ \end{aligned}
+\]
+若同时考虑上下能级寿命，
+$\displaystyle\Delta\nu_N=\frac1{2\pi\tau_{s1}}+\frac1{2\pi\tau_{s2}}$.
+\item 碰撞加宽，大量原子、分子间的无规则碰撞. 平均碰撞时间为 $\tau_L$.
+% 手稿 17
+% 校注：原稿将碰撞均描述为「不会使激发态粒子减少」且等效为激发态寿命缩短，依课件 3.2 第 12--16 页改为区分失相与能量弛豫.
+
+纯失相碰撞改变波列相位，缩短相干时间，激发态粒子数不变.
+
+非弹性碰撞可引起无辐射跃迁，缩短激发态寿命.
+
+线型与自然加宽相同，$\displaystyle\Delta\nu_L=\frac1{\pi\tau_L}$. 气体中又称压力加宽，定温下 $\Delta\nu_L=\alpha p$.
+% 校注：原稿课件 3.2 第 14 页称「两个洛伦兹线型相加」，依相互独立的失相过程改为线型卷积、线宽相加.
+\item 自然加宽和碰撞加宽的线型作卷积，仍为洛伦兹型，线宽相加.
+\[
+ \tilde g_H(\nu,\nu_0)=\frac{\Delta\nu_H/(2\pi)}
+ {(\nu-\nu_0)^2+(\Delta\nu_H/2)^2},\qquad
+ \Delta\nu_H=\Delta\nu_L+\Delta\nu_N.
+\]
+气压不极低时，气体激光器的均匀加宽以 $\Delta\nu_L$ 为主.
+\item 晶格振动加宽，晶格热振动使离子所受的晶格场随时间改变，能级位置起伏.
+固体激光器的均匀加宽以此为主，通常温度越高，谱线越宽.
+
+若有无辐射跃迁，能级寿命满足
+$\displaystyle\frac1{\tau_i}=\frac1{\tau_{si}}+\frac1{\tau_{\mathrm{nr},i}}$.
+\end{enumerate}
+
+\subsection{非均匀加宽}
+\begin{enumerate}
+\item 整体非均匀加宽，每个原子仍有均匀加宽. 各原子的中心频率称为「表观中心频率」$\nu'_0$.
+\item 受激辐射谱线的多普勒加宽.
+
+取光沿 $+z$ 方向传播，$v_z$ 为原子轴向速度，$|v_z|\ll c'$，
+\[
+ \nu'_0\simeq\nu_0\left(1+\frac{v_z}{c'}\right),\qquad
+ \dd v_z=\frac{c'}{\nu_0}\dd\nu'_0 .
+\]
+代入麦克斯韦速度分布，
+\[
+ n_2(v_z)\dd v_z=n_2\sqrt{\frac m{2\pi k_{\mathrm B}T}}e^{-mv_z^2/(2k_{\mathrm B}T)}\dd v_z
+ =n_2\tilde g_D(\nu'_0,\nu_0)\dd\nu'_0 .
+\]
+忽略单个原子的谱宽，令 $\nu=\nu'_0$，
+% 校注：原稿高斯指数一处似将 (ν−ν₀)² 写在指数之外（辨读存疑），依变量代换和下行高斯式改为写入指数.
+\[
+ \tilde g_D(\nu,\nu_0)=\frac{P(\nu)}P=\frac{n_2(\nu)}{n_2}
+ =\frac{c'}{\nu_0}\sqrt{\frac{m}{2\pi k_{\mathrm B}T}}
+ \exp\!\left[-\frac{m(c')^2(\nu-\nu_0)^2}{2k_{\mathrm B}T\nu_0^2}\right].
+\]
+令指数为 $-\ln2$，得
+\[
+ \Delta\nu_D=2\nu_0\sqrt{\frac{2k_{\mathrm B}T\ln2}{m(c')^2}}
+ \simeq7.16\times10^{-7}\nu_0\sqrt{\frac TM}.
+\]
+稀薄气体取 $c'\simeq c$，$m$ 为单个粒子质量，$M$ 为相对原子或分子质量，$T$ 以 $\mathrm K$ 计.
+\[
+ \tilde g_D(\nu,\nu_0)=\frac2{\Delta\nu_D}\sqrt{\frac{\ln2}{\pi}}\,
+ \exp\!\left[-\frac{4\ln2\,(\nu-\nu_0)^2}{\Delta\nu_D^2}\right].
+\]
+% 校注：原稿称同面积、同谱宽时高斯型「更高更窄」，依半高全宽定义改为峰更高、翼衰减更快.
+\item 同面积、同半高全宽时，高斯型峰更高，两翼衰减更快.
+归一化后高斯峰高 $0.939/\Delta\nu$，洛伦兹峰高 $0.637/\Delta\nu$.
+\begin{center}
+\input{Figures/ch3-line-profiles}
+\end{center}
+\item 固体激光器中，晶格缺陷使各处离子的中心频率不同，引起非均匀加宽.
+\end{enumerate}
+
+% 手稿 18
+\subsection{综合加宽}
+\begin{enumerate}
+\item 气体中，各速度群按表观中心频率分布加权，
+\[
+ \tilde g(\nu,\nu_0)=\int_{-\infty}^\infty
+ \tilde g_D(\nu'_0,\nu_0)\tilde g_H(\nu,\nu'_0)\dd\nu'_0 .
+\]
+\item $\Delta\nu_H\gg\Delta\nu_D$ 时按均匀加宽处理，$\Delta\nu_H\ll\Delta\nu_D$ 时按多普勒加宽处理.
+
+气压显著影响 $\Delta\nu_H$. 如 $\mathrm{CO_2}$ 的 $10.6\,\mu\mathrm m$ 谱线，$T=400\,\mathrm K$，
+$\Delta\nu_D\approx60\,\mathrm{MHz}$. $p=1333\,\mathrm{Pa}$ 时，
+$\Delta\nu_L=49\,\mathrm{kHz/Pa}\times p\approx65\,\mathrm{MHz}$，两者都要考虑.
+\end{enumerate}
+
+% 课件 3.2，第 43 页，原题无解. 依本节两能级寿命、压力加宽与多普勒公式补解.
+\begin{noteexample}
+氦氖激光器中，\( {}^{20}\mathrm{Ne} \) 的 $632.8\,\mathrm{nm}$ 谱线上下能级寿命均为
+$2\times10^{-8}\,\mathrm s$，气压 $266\,\mathrm{Pa}$，温度 $350\,\mathrm K$，
+$\alpha=750\,\mathrm{kHz/Pa}$. 求均匀线宽和多普勒线宽，用频率、波长、波数表示后者，并判断哪种加宽占优势.
+
+\examplesolution 两能级均贡献自然线宽，得
+\[
+ \Delta\nu_N=\frac{2}{2\pi(2\times10^{-8}\,\mathrm s)}=15.9\,\mathrm{MHz},\quad
+ \Delta\nu_L=199.5\,\mathrm{MHz},\quad \Delta\nu_H=215.4\,\mathrm{MHz}.
+\]
+取 $\nu_0=c/\lambda_0$，$\Delta\nu_D=7.16\times10^{-7}\nu_0\sqrt{350/20}
+ \simeq1.42\,\mathrm{GHz}$. 窄线宽下取微分绝对值，
+\[
+ \Delta\lambda_D\simeq\frac{\lambda_0^2}{c}\Delta\nu_D
+ =1.90\times10^{-3}\,\mathrm{nm},\qquad
+ \Delta\tilde\nu_D=\frac{\Delta\nu_D}{c}=4.73\times10^{-2}\,\mathrm{cm}^{-1}.
+\]
+碰撞加宽大于自然加宽，但整条谱线以多普勒加宽为主.
+\end{noteexample}
+
+
+\section{典型激光器的速率方程}
+% 手稿 18 续，课件 3.3 第 3--10 页
+\subsection{自发辐射、受激吸收、受激辐射的修正}
+\begin{enumerate}
+\item 自发辐射，$A_{21}(\nu)=A_{21}\tilde g(\nu,\nu_0)$.
+记 $n_{21}$ 为单位体积内从 $E_2$ 跃迁至 $E_1$ 的累积粒子数，
+\[
+ \left(\frac{\dd n_{21}}{\dd t}\right)_{\mathrm{sp}}
+ =\int_{-\infty}^\infty n_2 A_{21}\tilde g(\nu,\nu_0)\dd\nu=n_2 A_{21}.
+\]
+自发辐射总几率不变.
+\item 受激辐射与受激吸收. 设 $\rho_{\nu'}$ 为光场谱能量密度，
+\[
+ W_{21}=B_{21}\int_{-\infty}^{\infty}\tilde g(\nu',\nu_0)\rho_{\nu'}\dd\nu',
+ \qquad W_{12}=\frac{f_2}{f_1}W_{21}.
+\]
+\begin{center}
+\input{Figures/ch3-spectral-overlap}
+\end{center}
+\begin{enumerate}
+\item 连续谱，原子谱线内 $\rho_{\nu'}\simeq\rho_{\nu_0}$，仍有 $W_{21}\simeq B_{21}\rho_{\nu_0}$.
+\item 准单色光，带宽远小于原子谱宽，$\rho_{\nu'}\simeq\rho\,\delta(\nu'-\nu)$，$\rho$ 为总能量密度.
+\[
+ \left(\frac{\dd n_{21}}{\dd t}\right)_{\mathrm{st}}=n_2 W_{21}(\nu),\qquad
+ W_{21}(\nu)=B_{21}\tilde g(\nu,\nu_0)\rho.
+\]
+外光场落在原子谱宽附近即可产生受激辐射. 同一 $\rho$ 下，$\nu=\nu_0$ 时几率最大.
+\end{enumerate}
+\item 第 $\ell$ 模光子数密度为 $N_\ell$，$\rho=N_\ell h\nu$，
+$\displaystyle\frac{A_{21}}{B_{21}}=n_\nu h\nu$，模密度 $\displaystyle n_\nu=\frac{8\pi\nu^2}{(c')^3}$.
+\[
+ W_{21}=B_{21}\tilde g(\nu,\nu_0)\rho
+ =\frac{A_{21}}{n_\nu}\tilde g(\nu,\nu_0) N_\ell
+ =\sigma_{21}(\nu,\nu_0)c'N_\ell .
+\]
+同理 $W_{12}=\sigma_{12}(\nu,\nu_0)c'N_\ell$. 缓变因子中取 $\nu\simeq\nu_0$，发射截面、吸收截面为
+\[
+ \sigma_{21}(\nu,\nu_0)=\frac{A_{21}(c')^2}{8\pi\nu_0^2}\tilde g(\nu,\nu_0),\qquad
+ \sigma_{12}(\nu,\nu_0)=\frac{f_2}{f_1}\sigma_{21}(\nu,\nu_0).
+\]
+% 课件 3.5 第 20 页，中心发射截面.
+代入两种线型的中心值，
+\[
+ \sigma_{21,H}(\nu_0)=\frac{A_{21}(c')^2}{4\pi^2\nu_0^2\Delta\nu_H},\qquad
+ \sigma_{21,D}(\nu_0)=\frac{\sqrt{\ln2}\,A_{21}(c')^2}{4\pi^{3/2}\nu_0^2\Delta\nu_D}.
+\]
+\item 第 $\ell$ 模的总光子数 $n_\ell=N_\ell V$，
+$\displaystyle\frac{W_{21}}{n_\ell}=\frac{A_{21}\tilde g(\nu,\nu_0)}{n_\nu V}$.
+
+一个模式中单光子引起的受激辐射几率，等于分配到同一模式的自发辐射几率.
+\end{enumerate}
+
+% 手稿 19
+% 边注辨读存疑，似为「三／2、6、11、14」；课件 3.4 第 16 页明确标出习题 14.
+\Needspace{13\baselineskip}
+\subsection{速率方程}
+\begin{center}
+\input{Figures/ch3-level-systems}
+\end{center}
+\begin{enumerate}
+\item 三能级系统. $E_1$ 为基态，$E_2$ 为亚稳态，$E_3$ 为抽运高能级.
+
+$A_{ij}$ 为自发辐射速率，$S_{ij}$ 为无辐射跃迁速率，$W_{ij}$ 为受激跃迁或抽运速率.
+% 校注：原稿称「粒子数反转之后 W₁₂、W₂₁ 占主导」，依 W₂₁∝Nℓ 改为还需模内光场足够强.
+
+反转前，弱光下若 $S_{21}\ll A_{21}$，$A_{21}$ 占主导. 反转后且光场足够强，$W_{12},W_{21}$ 占主导.
+
+介质充满腔，忽略进入振荡模的自发辐射光子. 流入取正，流出取负，
+\[
+ \begin{aligned}
+ \dot n_3&=n_1W_{13}-n_3(A_{31}+S_{31}+S_{32}),\\
+ \dot n_2&=-(n_2W_{21}-n_1W_{12})-n_2(A_{21}+S_{21})+n_3S_{32},\\
+ \dot N_\ell&=n_2W_{21}-n_1W_{12}-N_\ell/\tau_{R\ell}.
+ \end{aligned}
+\]
+$\tau_{R\ell}$ 为第 $\ell$ 模光子平均寿命. 代入 $W_{21},W_{12}$，记 $\Delta n=n_2-(f_2/f_1)n_1$，
+\[
+ \dot N_\ell=\left(n_2-\frac{f_2}{f_1}n_1\right)
+ \sigma_{21}(\nu_\ell,\nu_0)c'N_\ell-\frac{N_\ell}{\tau_{R\ell}}.
+\]
+$n_1+n_2+n_3=n$. 若 $n_3\simeq0$，$f_1=f_2$，实现反转须 $n_2>n/2$.
+\item 四能级系统. 基态为 $E_0$，激光下能级为 $E_1$. $S_{10}$ 称为抽空速率.
+
+$E_1-E_0\gg k_{\mathrm B}T$，$S_{10}$ 足够大时 $n_1\simeq0$，更易反转.
+
+略去 $S_{30}$，记 $F_\ell=\Delta n\,\sigma_{21}(\nu_\ell,\nu_0)c'N_\ell$，有
+\[
+ \begin{aligned}
+ \dot n_3&=n_0W_{03}-n_3(S_{32}+A_{30}),\\
+ \dot n_2&=n_3S_{32}-n_2(A_{21}+S_{21})-F_\ell,\\
+ \dot n_1&=n_2(A_{21}+S_{21})+F_\ell-n_1S_{10},\\
+ \dot n_0&=n_1S_{10}-n_0W_{03}+n_3A_{30},\\
+ \dot N_\ell&=F_\ell-N_\ell/\tau_{R\ell},\qquad \tau_{R\ell}=\frac{L'}{c\delta_\ell}
+ =\frac{L}{c'\delta_\ell}.
+ \end{aligned}
+\]
+$L'$ 为单程光程，$\delta_\ell$ 为单程对数损耗. 前四式相加得 $n_0+n_1+n_2+n_3=n$.
+\item 多模情况. 上能级受激跃迁项对各模求和，光子方程逐模写，
+\[
+ \dot n_2=n_3S_{32}-n_2(A_{21}+S_{21})-\sum_\ell F_\ell,\qquad
+ \dot N_\ell=F_\ell-\frac{N_\ell}{\tau_{R\ell}}.
+\]
+假设线型为矩形（与原谱线等面积、等峰高），各模式光子寿命相同. 令 $N=\sum_\ell N_\ell$，
+\[
+ \sum_\ell\sigma_{21}(\nu_\ell,\nu_0)c'N_\ell=\sigma_{21}c'N,\qquad
+ \dot n_3=n_0W_{03}-\frac{n_3S_{32}}{\eta_1}.
+\]
+$\displaystyle\eta_1=\frac{S_{32}}{S_{32}+A_{30}}$，$E_3\to E_2$ 的无辐射跃迁量子效率.
+% 手稿 20
+\[
+ \dot n_2=-\Delta n\,\sigma_{21}c'N-\frac{n_2A_{21}}{\eta_2}+n_3S_{32},\qquad
+ \dot N=\Delta n\,\sigma_{21}c'N-\frac{N}{\tau_R}.
+\]
+$\displaystyle\eta_2=\frac{A_{21}}{A_{21}+S_{21}}$，$E_2\to E_1$ 的荧光量子效率.
+
+总量子效率 $\displaystyle\eta_F=\eta_1\eta_2=\frac{\text{发射的荧光光子数}}{\text{工作物质从光泵吸收的光子数}}$（无强受激辐射时）.
+\end{enumerate}
+
+% 课件 3.3，第 27 页，按有效泵浦率 R=n₃S₃₂ 消去快变量.
+\begin{noteexample*}
+四能级系统 $n_3$ 很小，$S_{30}\ll S_{32}$，下能级迅速抽空，忽略自发辐射进入激光模式.
+以 $R$ 表示上能级有效抽运率，如何写出简化方程？
+
+\examplesolution $n_3$ 很小仍可有有限的转移速率 $n_3S_{32}=R$.
+令 $\tau_2=1/(A_{21}+S_{21})=\eta_2\tau_s$，$\tau_s=1/A_{21}$，取 $\Delta n\simeq n_2$，得
+\[
+ \dot n_2=R-\sigma_{21}c'Nn_2-\frac{n_2}{\tau_2},\qquad
+ \dot N=\sigma_{21}c'Nn_2-\frac{N}{\tau_R}.
+\]
+\end{noteexample*}
+
+
+\section{均匀加宽工作物质的增益系数}
+\subsection{小信号增益系数}
+\begin{enumerate}
+\item 增益系数 $\displaystyle g=\frac{\dd I}{I\dd z}$，光强 $I=Nh\nu c'$，$\dd z=c'\dd t$.
+% 校注：原稿从含 −N/τ_R 的光子方程直接写 g=Δnσ₂₁，依课件 3.4 第 2 页改为先排除腔损耗项.
+\item 代入 $\displaystyle\frac{\dd N}{\dd t}=\left(n_2-\frac{f_2}{f_1}n_1\right)\sigma_{21}c'N-\frac{N}{\tau_R}$，
+只取受激跃迁项，
+\[
+ g=\frac{1}{c'N}\left.\frac{\dd N}{\dd t}\right|_{\mathrm{st}}
+ =\Delta n\,\sigma_{21}(\nu,\nu_0).
+\]
+若包括腔损耗，净增益系数为 $g-1/(c'\tau_R)$.
+\item 增益系数正比于反转粒子数密度 $\Delta n$. 以四能级为例，$\Delta n\simeq n_2$，$\eta_1\simeq1$，
+\[
+ \frac{\dd\Delta n}{\dd t}=-\Delta n\,\sigma_{21}(\nu_1,\nu_0)c'N
+ -\frac{\Delta n}{\tau_2}+n_0W_{03},\qquad
+ \tau_2=\frac1{A_{21}+S_{21}}.
+\]
+小信号时 $\sigma_{21}c'N\ll1/\tau_2$，受激辐射对 $\Delta n$ 的影响可忽略.
+\[
+ \frac{\dd\Delta n^0}{\dd t}=-\frac{\Delta n^0}{\tau_2}+n_0W_{03}
+ \quad\xrightarrow{\text{稳态}}\quad
+ \Delta n^0=n_0W_{03}\tau_2,\qquad g_H^0(\nu)=\Delta n^0\sigma_{21,H}(\nu,\nu_0).
+\]
+$g_H^0$ 与光强无关，线宽为 $\Delta\nu_H$.
+\end{enumerate}
+
+\subsection{增益饱和}
+\begin{enumerate}
+\item 大信号稳态，保留受激辐射项，
+\[
+ -\Delta n\,\sigma_{21}(\nu_1,\nu_0)c'N-\frac{\Delta n}{\tau_2}+n_0 W_{03}=0
+ \quad\Longrightarrow\quad
+ \Delta n=\frac{n_0 W_{03}\tau_2}{1+\sigma_{21}(\nu_1,\nu_0)c'N\tau_2}.
+\]
+% 手稿 21
+% 边注「三／19」，仅见编号，所指题文辨读存疑.
+代入 $I_{\nu_1}=Nh\nu_1c'\simeq Nh\nu_0c'$，定义饱和光强
+\[
+ I_s(\nu_1)=\frac{h\nu_0}{\sigma_{21}(\nu_1,\nu_0)\tau_2},\qquad
+ \Delta n=\frac{\Delta n^0}{1+I_{\nu_1}/I_s(\nu_1)}.
+\]
+$I_{\nu_1}$ 越强，反转集居数密度减少越多，称为反转集居数的饱和.
+\item $I_s(\nu_1)$ 用来判断大小信号. $I_{\nu_1}\ll I_s(\nu_1)$ 时为小信号，
+$I_{\nu_1}=I_s(\nu_1)$ 时 $\Delta n=\Delta n^0/2$.
+
+% 校注：原稿将饱和光强之比写成 I_s(ν₁)/I_s(ν₁)，依课件 3.4 第 14 页和洛伦兹线型改为 I_s(ν₁)/I_s(ν₀).
+记 $I_s=I_s(\nu_0)$，$s=I_{\nu_1}/I_s$，$x_1=2(\nu_1-\nu_0)/\Delta\nu_H$.
+\[
+ \frac{I_s(\nu_1)}{I_s}=1+\frac{4(\nu_1-\nu_0)^2}{\Delta\nu_H^2}=1+x_1^2,\qquad
+ \Delta n=\frac{1+x_1^2}{1+x_1^2+s}\,\Delta n^0.
+\]
+% 校注：原稿写「中心频率处 Δn 最大」，依上式改为同一光强下中心频率处 Δn 最小，减少量最大.
+同一光强下，中心频率处 $I_s(\nu_1)$ 最小，饱和最强. $\Delta n$ 最小，$\Delta n^0-\Delta n$ 最大.
+\item 大信号增益系数（固定光强，扫强光频率 $\nu_1$）
+\[
+ \begin{aligned}
+ g_H(\nu_1,I_{\nu_1})
+ &=\frac{g_H^0(\nu_1)}{1+I_{\nu_1}/I_s(\nu_1)}
+ =\frac{1+x_1^2}{1+x_1^2+s}\,g_H^0(\nu_1)\\
+ &=\frac{g_H^0(\nu_0)}{1+x_1^2+s}
+ =\frac{g_H^0(\nu_0)(\Delta\nu_H/2)^2}
+ {(\nu_1-\nu_0)^2+(\Delta\nu_H/2)^2(1+s)} .
+ \end{aligned}
+\]
+令 $I_{\nu_1}\to0$ 即得小信号增益系数.
+\item 强光作用下的弱光增益系数（固定 $\nu_1,I_{\nu_1}$，扫弱光频率 $\nu$）
+\[
+ g_H(\nu,I_{\nu_1})=\Delta n\,\sigma_{21}(\nu,\nu_0)
+ =\frac{g_H^0(\nu)}{1+I_{\nu_1}/I_s(\nu_1)} .
+\]
+各频率共用同一批反转粒子，整条弱光增益曲线等比例下降，线宽不变.
+\end{enumerate}
+
+% 课件 3.4，第 16--17 页，课堂练习 1--3，第二题对应手稿 19 边注的习题 14.
+\begin{noteexample}
+强光频率为 $\nu_1=\nu_0-\Delta\nu_H/2$，$I_{\nu_1}=I_s$. 弱光增益曲线降到原来的几倍？
+
+\examplesolution $x_1=-1$，$I_s(\nu_1)=2I_s$，相对增益为 $1/(1+1/2)=2/3$.
+\end{noteexample}
+
+\begin{noteexample}
+计算均匀加宽介质的大信号增益曲线宽度.
+
+\examplesolution 固定 $I_{\nu_1}$ 扫 $\nu_1$. 在半高点，
+\[
+ \frac{1}{1+x_1^2+s}=\frac{1}{2(1+s)}
+ \quad\Longrightarrow\quad
+ |\nu_1-\nu_0|=\frac{\Delta\nu_H}{2}\sqrt{1+s}.
+\]
+取两点之差得 $\Delta\nu=\Delta\nu_H\sqrt{1+I_{\nu_1}/I_s}$，曲线仍为洛伦兹型.
+\end{noteexample}
+
+\begin{noteexample}
+若小信号增益曲线宽度为 $\delta\nu$，$I=I_s$ 时强光增益曲线多宽？
+
+\examplesolution 代入 $s=1$，得 $\sqrt2\,\delta\nu$.
+\end{noteexample}
+
+% 课件 3.4，第 27 页，原题无解. 依本节强光增益式补解.
+\Needspace{6\baselineskip}
+\begin{noteexample}
+四能级均匀加宽介质的 $g_H^0(\nu_0)=0.2\,\mathrm{cm}^{-1}$，$\Delta\nu_H=100\,\mathrm{MHz}$，
+$I_s=20\,\mathrm{W/cm^2}$. 取 $I=20\,\mathrm{W/cm^2}$，求中心处及正失谐 $50\,\mathrm{MHz}$ 处的强光增益系数.
+
+\examplesolution 两次 $s$ 均为 $1$，但 $x_1$ 依次为 $0,1$. 分别得
+\[
+ g_H(\nu_0,I_s)=\frac{0.2}{1+0+1}=0.10\,\mathrm{cm}^{-1},\qquad
+ g_H(\nu_1,I_s)=\frac{0.2}{1+1+1}\simeq0.0667\,\mathrm{cm}^{-1}.
+\]
+\end{noteexample}
+
+% 校注：原稿手稿 21 末标题仍写「均匀加宽工作物质增益系数」，依高斯线型、下页烧孔及课件 3.5 改为「非均匀加宽工作物质的增益系数」.
+\section{非均匀加宽工作物质的增益系数}
+\subsection{小信号增益系数}
+\begin{enumerate}
+\item 多普勒加宽占主导时，高斯线型，线宽为 $\Delta\nu_D$.
+\[
+ g_D^0(\nu_1)=g_D^0(\nu_0)
+ \exp\!\left[-\frac{4\ln2\,(\nu_1-\nu_0)^2}{\Delta\nu_D^2}\right],\qquad
+ g_D^0(\nu_0)=\Delta n^0\,\sigma_{21,D}(\nu_0).
+\]
+\end{enumerate}
+
+% 手稿 22
+% 边注辨读存疑，似为「三／18、21」，仅见编号.
+\subsection{大信号增益系数}
+\begin{enumerate}
+\item 按表观中心频率 $u=\nu'_0$ 分组，每组均匀加宽.
+$\Delta n^0(u)\dd u=\Delta n^0\tilde g_D(u,\nu_0)\dd u$.
+
+记 $a=\Delta\nu_H/2$，$s=I_{\nu_1}/I_s$，这里 $I_s$ 为单组共振时的饱和光强.
+\[
+ g_D(\nu_1,I_{\nu_1})\simeq\sigma_{21,H}(\nu_0)\int_{-\infty}^{\infty}
+ \frac{a^2\Delta n^0(u)}{(\nu_1-u)^2+a^2(1+s)}\dd u .
+\]
+$\Delta\nu_H\sqrt{1+s}\ll\Delta\nu_D$ 时，窄峰内取 $\Delta n^0(u)\simeq\Delta n^0(\nu_1)$，
+\[
+ \int_{-\infty}^{\infty}\frac{a^2\dd u}{(\nu_1-u)^2+a^2(1+s)}
+ =\frac{\pi a}{\sqrt{1+s}}\quad\Longrightarrow\quad
+ g_D(\nu_1,I_{\nu_1})\simeq\frac{g_D^0(\nu_1)}{\sqrt{1+I_{\nu_1}/I_s}} .
+\]
+\item 同一光强下，相对饱和近似与频率无关. 中心处比均匀加宽弱，
+$\displaystyle\frac1{\sqrt{1+s}}>\frac1{1+s}$（$s>0$）.
+% 手稿 22 红色问号. 按课件 3.5 第 11--13 页及上一节的分组饱和式补出推导.
+\item 反转集居数的烧孔效应. 强光主要消耗 $u\simeq\nu_1$ 的粒子. 令 $x=(u-\nu_1)/a$，
+\[
+ \Delta n(u)=\frac{1+x^2}{1+x^2+s}\Delta n^0(u),\qquad
+ \Delta n^0(u)-\Delta n(u)=\frac{s}{1+x^2+s}\Delta n^0(u).
+\]
+% 校注：原稿以 Δn₀(ν₁) 表示孔深，易混同小信号量或剩余量，依课件 3.5 第 12 页改为饱和前后的差.
+\begin{enumerate}
+\item 孔深 $\displaystyle\Delta n^0(\nu_1)-\Delta n(\nu_1)=\frac{I_{\nu_1}}{I_{\nu_1}+I_s}\Delta n^0(\nu_1)$.
+
+验算 $I_{\nu_1}=3I_s$，恰好共振的粒子群剩 $1/4$ 的反转，孔深占原来的 $3/4$.
+\item 孔宽，令 $1+x^2+s=2(1+s)$，得 $\delta\nu=\Delta\nu_H\sqrt{1+s}$，
+恰等于均匀加宽大信号增益线宽.
+% 课件 3.5 第 12 页，以矩形估算烧孔面积.
+\item 面积 $\approx$ 孔深 $\times$ 孔宽 $=\Delta n^0(\nu_1)\Delta\nu_H\,s/\sqrt{1+s}$.
+若按平坦背景上的洛伦兹凹陷积分，还要乘 $\pi/2$.
+\end{enumerate}
+\item 增益曲线的烧孔. 孔内弱光增益下降，远离孔时近似等于小信号增益.
+
+行波窄孔近似下，$\nu_1$ 处弱光增益还计入邻近速度群的贡献，剩 $1/\sqrt{1+s}$.
+例如 $I_{\nu_1}=3I_s$，剩 $1/2$.
+\end{enumerate}
+
+\Needspace{14\baselineskip}
+\subsection{多普勒加宽中的烧孔}
+\begin{enumerate}
+\item 驻波腔中出现两个关于中心频率对称的烧孔. 两列反向行波各选中一群原子，
+\[
+ \nu_1\simeq\nu_0(1\pm v_z/c')\quad\Longrightarrow\quad
+ v_z=\pm c'\frac{\nu_1-\nu_0}{\nu_0}.
+\]
+同向探测时，孔位为 $\nu_1$ 和 $2\nu_0-\nu_1$. 若 $\nu_1=\nu_0$，则两孔重合.
+\end{enumerate}
+\begin{center}
+\input{Figures/ch3-probe-gain}
+\end{center}
+
+% 课件 3.5，第 22--24 页，章末综合例题.
+% 校注：原稿课件写「自发辐射吸收 A₂₁」，依爱因斯坦系数定义改为「自发辐射系数」.
+% 校注：原稿课件第 (4) 问未给光强，依所附答案 g=g⁰/2 补明取 I=I_s，并列出一般式.
+\Needspace{15\baselineskip}
+\begin{noteexample}
+红宝石激光器中，$\mathrm{Cr}^{3+}$ 离子的 $n_1+n_2=10^{17}\,\mathrm{cm}^{-3}$，
+小信号下 $n_2/n_1=4$，$f_1=f_2=1$，真空波长 $\lambda_0=694.3\,\mathrm{nm}$，
+$\tau_s=3\times10^{-3}\,\mathrm s$，折射率 $\eta=1.76$. 只计自然加宽，下能级稳定.
+求 $A_{21}$、线型峰值、中心小信号增益系数和中心饱和增益系数.
+
+\examplesolution 本题指定自然加宽，故取洛伦兹线型.
+\begin{enumerate}
+\item $A_{21}=1/\tau_s=3.33\times10^2\,\mathrm s^{-1}$.
+\item $\Delta\nu_N=1/(2\pi\tau_s)$，故 $\tilde g_N(\nu_0,\nu_0)=2/(\pi\Delta\nu_N)=4\tau_s=0.012\,\mathrm s$.
+\item $\Delta n^0=(4-1)(n_1+n_2)/(4+1)=6\times10^{22}\,\mathrm m^{-3}$.
+利用 $c'/\nu_0=\lambda_0/\eta$，得
+\[
+ g_N^0(\nu_0)=\Delta n^0\frac{A_{21}(c')^2}{8\pi\nu_0^2}\,4\tau_s
+ =\frac{\Delta n^0\lambda_0^2}{2\pi\eta^2}=1.486\times10^9\,\mathrm m^{-1}.
+\]
+\item 中心增益为 $g_N^0(\nu_0)/(1+I/I_s)$. 课件答案取 $I=I_s$，得
+$7.43\times10^8\,\mathrm m^{-1}$. 若只说进入饱和而不给强度，不能唯一确定数值.
+\end{enumerate}
+这里极大的增益来自题设的极窄自然线宽，实际常温红宝石还有显著的晶格振动加宽.
+\end{noteexample}

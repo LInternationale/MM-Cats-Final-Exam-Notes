@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+\documentclass[border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \y/\b/\a in {1.93/.54/.48,.45/1.05/.24}{
+\begin{scope}[shift={(0,\y)}]
+\draw[->] (-1.85,0)--(1.85,0) node[right] {$t$};
+\draw[thick,accent] plot[domain=-1.7:1.7,samples=180] (\x,{.51*exp(-(\x/\b)^2)*cos(1200*\x)});
+\draw[->] (2.46,0)--(5.15,0) node[right] {$\nu$};
+\draw[thick,accent] plot[domain=-1.2:1.2,samples=90] ({3.74+\x},{.77*exp(-(\x/\a)^2)});
+\end{scope}}
+\node at (.05,-.54) {波列持续时间};
+\node at (3.76,-.54) {谱宽};
+\begin{scope}[shift={(6.65,1.12)}]
+\fill[accent!18] (-.19,-.49) rectangle (.19,.49);
+\draw[thick] (-.19,-.49) rectangle (.19,.49);
+\draw[<->] (-.45,-.49)--(-.45,.49) node[midway,left] {$\Delta x$};
+\draw[accent,thick] (.19,0)--(3.3,.82) (.19,0)--(3.3,-.82);
+\draw[thick] (3.3,-1.27)--(3.3,-.89) (3.3,-.75)--(3.3,.75) (3.3,.89)--(3.3,1.27);
+\draw (.19,0) ++(-14.77:1.18) arc(-14.77:14.77:1.18);
+\node at (1.83,0) {$\Delta\theta$};
+\node[above left] at (3.3,.82) {$S_1$};
+\node[below left] at (3.3,-.82) {$S_2$};
+\draw[<->] (3.66,-.82)--node[right] {$L_x$} (3.66,.82);
+\draw[<->] (0,-1.47)--node[below] {$R$} (3.3,-1.47);
+\end{scope}
+\end{tikzpicture}
+\end{document}

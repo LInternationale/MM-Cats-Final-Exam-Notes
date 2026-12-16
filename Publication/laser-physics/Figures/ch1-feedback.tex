@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+\documentclass[border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\begin{scope}[shift={(0,.18)}]
+\draw[ultra thick] (0,-.83)--(0,.83);
+\draw[thick,accent] (5.1,-.83)--(5.1,.83);
+\draw[fill=accent!10] (.93,-.52) rectangle (4.1,.52);
+\draw[accent,->,thick] (.05,.22)--(5.05,.22);
+\draw[accent,->,thick] (5.05,-.22)--(.05,-.22);
+\draw[->,thick,accent] (5.1,.22)--(6.45,.22) node[midway,above] {输出};
+\draw[->,thick] (2.53,1.24) node[above] {泵浦}--(2.53,.52);
+\node at (2.53,-.88) {增益介质};
+\node at (0,-1.23) {全反镜};
+\node at (5.1,-1.23) {输出镜};
+\end{scope}
+\begin{scope}[shift={(8,-1)}]
+\draw[->] (0,0)--(4.25,0) node[right] {$I$};
+\draw[->] (0,0)--(0,2.66) node[above] {$g$};
+\draw[accent,very thick] plot[domain=0:3.96,samples=80] (\x,{2.4/(1+\x)}) node[above=7pt,left=2pt,yshift=13pt] {$g(I)$};
+\draw[dashed] (0,.8) node[left] {$\alpha$}--(4,.8);
+\draw[densely dotted] (2,0) node[below] {$I_m$}--(2,.8);
+\fill[accent] (2,.8) circle(1.8pt);
+\node[left] at (0,2.4) {$g^0$};
+\draw[->] (.46,.37)--(1.79,.37);
+\draw[->] (3.64,.37)--(2.21,.37);
+\end{scope}
+\end{tikzpicture}
+\end{document}

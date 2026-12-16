@@ -1,0 +1,22 @@
+% !TeX program = xelatex
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{accent}{HTML}{465D70}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round]
+\draw[dashed] (-.4,0)--(10.5,0);
+\draw[line width=1pt] (.2,.95) to[bend right=16](.2,-.95);
+\draw[fill=accent!8,fill opacity=.55,thick] (5,-.65)rectangle(7,.65);
+\draw[line width=1.6pt,accent] (7,-.65)--(7,.65);
+\draw[thick,accent,<->] (9.3,-.92)--(9.3,.92);
+\node[above] at (6,.65){钕玻璃棒};
+\node[above] at (.2,.95){$R$};
+\node[above] at (9.3,.92){$F$};
+\draw[<->] (0,-1.1)--node[below]{$a$}(5,-1.1);
+\draw[<->] (5,-1.1)--node[below]{$b$}(7,-1.1);
+\draw[<->] (7,-1.1)--node[below]{$F$}(9.3,-1.1);
+\draw[<-] (7,.44)--(7.65,1.14)node[above]{输出端};
+\end{tikzpicture}
+\end{document}

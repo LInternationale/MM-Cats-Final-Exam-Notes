@@ -1,0 +1,493 @@
+% !TeX root = ../main.tex
+% 手稿 23，课件 4.1 第 2--16 页
+\chapter{激光的振荡特性}
+\section{激光的振荡阈值}
+
+\subsection{三能级系统的泵浦激励}
+% 课件 4.1 第 3 页，求 n_2(t).
+\begin{noteexample*}
+红宝石中粒子数密度为 $n$，起初粒子均在基态 $E_1$. 矩形脉冲激励，求 $n_2(t)$.
+\begin{enumerate}
+\item 泵浦 $W_{13}(t)=
+ \begin{cases}W_{13},&0\le t\le t_0,\\0,&\text{其余时间}.\end{cases}$
+
+$S_{32}\gg W_{13}$，略去 $S_{31}$，有
+$n_3\simeq0$，$n_1\simeq n-n_2$，$n_3(S_{32}+A_{31})\simeq n_1W_{13}$.
+\[
+ \eta_1=\frac{S_{32}}{S_{32}+A_{31}},\qquad
+ \eta_2=\frac{A_{21}}{A_{21}+S_{21}},\qquad
+ \tau_2=\eta_2\tau_s=\frac{\eta_2}{A_{21}}.
+\]
+\item 起振前，忽略受激跃迁. 当 $0\le t\le t_0$ 时，
+\begin{align*}
+ \frac{\dd n_2}{\dd t}&=(n-n_2)\eta_1 W_{13}-n_2\frac{A_{21}}{\eta_2},\\
+ n_2(t)&=\frac{\eta_1 W_{13}n}{A_{21}/\eta_2+\eta_1 W_{13}}
+ \left[1-e^{-(A_{21}/\eta_2+\eta_1 W_{13})t}\right].
+\end{align*}
+$t=t_0$ 时 $n_2$ 最大. 撤去泵浦后，$n_2(t)=n_2(t_0)e^{-(t-t_0)/\tau_2}$.
+\item $t_0\gg\tau_2$，长脉冲. 平顶段可按连续激光器作稳态处理，
+\[
+ n_2\simeq\frac{\eta_1 W_{13}n}{A_{21}/\eta_2+\eta_1 W_{13}},\qquad
+ n_1\simeq n-n_2,\qquad
+ \frac{\dd n_1}{\dd t}=\frac{\dd n_2}{\dd t}=\frac{\dd N}{\dd t}=0.
+\]
+% 校注：原稿短脉冲处写 A_{21}/η_1 → 0，依 η_2=A_{21}/(A_{21}+S_{21}) 改为脉冲内 (A_{21}/η_2)t_0≪1.
+\item $t_0\ll\tau_2$，短脉冲. 忽略上能级衰减，
+$n_2(t)\simeq n(1-e^{-\eta_1W_{13}t})$，不能取 $\dot n_2=0$.
+$t_0\sim\tau_2$ 时须保留衰减项.
+\end{enumerate}
+\end{noteexample*}
+
+\subsection{振荡阈值}
+\begin{enumerate}
+\item 起振条件为 $\Delta n>0$，$g^0l\ge\delta$. 等号为阈值，大于时光强增长.
+
+两镜强度反射率为 $r_1,r_2$，往返其他损耗率为 $a$，介质长 $l$.
+\[
+ \delta=-\frac12\ln[r_1r_2(1-a)],\qquad
+ \frac{I_{\text{往返后}}}{I_{\text{往返前}}}=e^{2(g^0l-\delta)}.
+\]
+\item 由光子数密度速率方程求阈值. 介质充满腔，忽略自发辐射项，
+\[
+ \frac{\dd N}{\dd t}=\left(n_2-\frac{f_2}{f_1}n_1\right)
+ \sigma_{21}(\nu,\nu_0)c'N-\frac{N}{\tau_R}.
+\]
+刚起振，取小信号增益. 令 $\dot N=0$，约去 $N$，
+\[
+ \Delta n_t\,\sigma_{21}(\nu,\nu_0)c'=\frac1{\tau_R},\qquad
+ \tau_R=\frac{L'}{c\delta}=\frac{\eta l}{c\delta}=\frac{l}{c'\delta}.
+\]
+代入得
+\[
+ \resultbox{\Delta n_t\,\sigma_{21}(\nu,\nu_0)=\frac\delta l=g_t,\qquad
+ \Delta n_t(\nu)=\frac{g_t}{\sigma_{21}(\nu,\nu_0)}} .
+\]
+% 校注：原稿写不同纵模的 g_t 相同，依课件 4.1 第 14 页补上单程损耗相同的条件.
+\item 同一横模的各纵模，若 $\delta$ 相同，$g_t$ 相同. 中心频率处 $\sigma_{21}$ 最大，
+$\Delta n_t$ 最小. 高阶横模衍射损耗较大，$g_t$ 较大.
+\end{enumerate}
+
+% 课件 4.1 第 16 页，补解依据为往返光强倍数.
+\Needspace{8\baselineskip}
+\begin{noteexample*}
+均匀加宽介质的中心发射截面为 $10^{-16}\,\mathrm{cm^2}$，
+$l=50\,\mathrm{cm}$，腔长 $L=100\,\mathrm{cm}$，$\eta=1$.
+$\Delta n^0=10^{14}\,\mathrm{cm^{-3}}$，$r_1=1$，$r_2=0.94$，往返其他损耗率为 $2\%$.
+求单程损耗因子、阈值增益系数和 $\Delta n^0/\Delta n_t$.
+
+$\delta=-\frac12\ln(0.94\times0.98)=0.0410$，
+$g_t=\delta/l=8.21\times10^{-4}\,\mathrm{cm^{-1}}$，故
+$\Delta n^0/\Delta n_t=\Delta n^0\sigma_{21}/g_t\simeq12.2$.
+若按小损耗近似，三者依次为 $0.040$、$8.0\times10^{-4}\,\mathrm{cm^{-1}}$ 和 $12.5$.
+增益只发生在工作物质内，分母取 $l$.
+\end{noteexample*}
+
+% 手稿 24，课件 4.1 第 17--32 页
+\subsection{长脉冲激光器的阈值泵浦功率}
+\begin{enumerate}
+% 校注：原稿将 n_{pt} 称作向上泵浦的粒子数密度，依功率量纲改为单位体积每秒吸收的泵浦光子数.
+\item $P_{pt}=h\nu_p Vn_{pt}$，$n_{pt}$ 为阈值时单位体积每秒吸收的泵浦光子数.
+均匀泵浦时
+\[
+ n_{pt}=\frac{n_{2t}}{\eta_1\tau_2}
+ =\frac{n_{2t}}{\eta_F\tau_s},\qquad \eta_F=\eta_1\eta_2.
+\]
+\item 四能级，下能级迅速排空，$n_1\simeq0$.
+\[
+ n_{2t}\simeq\Delta n_t=\frac{\delta}{\sigma_{21}l},\qquad
+ P_{pt}=\frac{h\nu_pV\Delta n_t}{\eta_1\eta_2\tau_s}.
+\]
+\item 三能级，下能级为基态. 取 $f_1=f_2$，$\Delta n_t\ll n$，
+\[
+ n_{2t}=\frac{n+\Delta n_t}{2}\simeq\frac n2,\qquad
+ P_{pt}\simeq\frac{h\nu_pVn}{2\eta_1\eta_2\tau_s}.
+\]
+同等条件下，三能级阈值高，受腔损耗影响较小.
+% 校注：原稿短脉冲处写令 η_2τ_s=1，依功率与能量的量纲改为直接累计泵浦光子数.
+\item 短脉冲，累计吸收 $n_{2t}V/\eta_1$ 个光子，求阈值泵浦\textbf{能量}.
+\[
+ E_{pt}=\frac{h\nu_pVn_{2t}}{\eta_1}\simeq
+ \begin{cases}
+ h\nu_pV\Delta n_t/\eta_1,&\text{四能级},\\
+ h\nu_pVn/(2\eta_1),&\text{三能级}.
+ \end{cases}
+\]
+\item 泵浦效率越高，$P_{pt}$ 越低. 四能级，同一跃迁强度下，
+$\Delta\nu_F\downarrow\ \Rightarrow\ \sigma_{21}(\nu_0)\uparrow\
+\Rightarrow\ \Delta n_t\downarrow\ \Rightarrow\ P_{pt}\downarrow$.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+工作物质 & 荧光线宽 $\Delta\nu_F$（$\mathrm{Hz}$） & 阈值反转 $\Delta n_t$（$\mathrm{cm^{-3}}$）\\
+\midrule
+钕玻璃 & $7.0\times10^{12}$ & $1.4\times10^{18}$\\
+Nd:YAG & $1.95\times10^{11}$ & $1.8\times10^{16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{6\baselineskip}
+\begin{noteexample*}
+红宝石中 $\mathrm{Cr}^{3+}$ 密度为 $10^{19}\,\mathrm{cm^{-3}}$，
+$\tau_2=3.0\,\mathrm{ms}$，以 $0.51\,\mathrm{\mu m}$ 光泵浦. 估算单位体积的阈值抽运功率.
+
+\examplesolution 取 $\eta_1\simeq1$、$\Delta n_t\ll n$，按三能级系统计算，
+\[
+ \frac{P_{pt}}V\simeq\frac{hcn}{2\lambda_p\tau_2}
+ =\frac{6.63\times10^{-34}\times3.0\times10^8\times10^{19}}
+ {2\times0.51\times10^{-6}\times3.0\times10^{-3}}
+ \simeq650\,\mathrm{W/cm^3}.
+\]
+\end{noteexample*}
+
+\section{激光器的振荡模式}
+% 手稿 24 续，课件 4.2 第 1--8 页
+\subsection{均匀加宽的模式竞争}
+\begin{enumerate}
+\item 几个纵模共用同一批粒子. 一模增强，整条增益曲线下降.
+等损耗、无空间烧孔时，只剩最靠近 $\nu_0$ 的模，其余模 $g<g_t$，被抑制.
+\item 增益的空间烧孔效应.
+\begin{enumerate}
+% 校注：原稿写另一模的波腹在低阶模波腹处，依课件 4.2 第 5 页及局部饱和关系改为在原模波节处.
+\item 驻波腔中，波腹处 $I$ 最大，饱和最强，$\Delta n$ 和 $g$ 最小. 波节处相反.
+另一纵模的波腹若在原模波节附近，也可起振，称为纵模的空间竞争.
+\item 形成条件为有驻波、激活粒子空间转移慢. 固体中易保留烧孔，
+Nd:YAG 也可多纵模. 高压气体的热运动可抹平烧孔. 单向环形行波腔可消除轴向驻波.
+\item 横向烧孔由截面光强分布不均匀引起，尺度可达毫米量级，粒子迁移难以抹平.
+\end{enumerate}
+\end{enumerate}
+% 手稿 25，扫描整页空白.
+% 手稿 26，课件 4.2 第 9--25 页
+\subsection{非均匀加宽的模式竞争}
+\begin{enumerate}
+\item 一模饱和只使增益曲线局部下陷. 各模利用不同速度群，可多纵模振荡.
+泵浦越强，起振模数一般越多.
+\item 烧孔重叠，共用部分粒子，发生模式竞争. 驻波腔内一模可烧出两个对称孔.
+两模关于 $\nu_0$ 对称时孔重合. 相邻模烧孔重叠的判据为
+\[
+ \Delta\nu_q<\delta\nu\simeq\Delta\nu_H\sqrt{1+I/I_s}.
+\]
+\end{enumerate}
+\begin{center}
+\input{Figures/ch4-hole-burning}
+\end{center}
+
+\subsection{激光器起振时的纵模数}
+\begin{enumerate}
+\item 相邻纵模间隔 $\displaystyle\Delta\nu_q=\frac{c}{2L'}$，$L'$ 为单程光程.
+\item 令 $\displaystyle j=\frac{\Delta\nu_{\mathrm{osc}}}{\Delta\nu_q}$.
+计入两端，实际起振模数为 $\lfloor j\rfloor$ 或 $\lfloor j\rfloor+1$.
+若一模居中，则共 $2\lfloor j/2\rfloor+1$ 个. 稳态还要考虑模竞争.
+\item 求振荡带宽 $\Delta\nu_{\mathrm{osc}}$，即 $g^0(\nu)\ge g_t$ 的频率范围.
+
+激发参数 $\alpha=g_m/g_t$，$g_m=g^0(\nu_0)$. $\alpha<1$ 时不起振.
+$\alpha\ge1$ 时，在 $\nu=\nu_0\pm\Delta\nu_{\mathrm{osc}}/2$ 处有 $g^0=g_t$.
+\begin{enumerate}
+\item 均匀加宽，洛伦兹型，
+\[
+ \frac{g_m}{1+(\Delta\nu_{\mathrm{osc}}/\Delta\nu_H)^2}=g_t
+ \quad\Longrightarrow\quad
+ \Delta\nu_{\mathrm{osc}}=\Delta\nu_H\sqrt{\alpha-1}.
+\]
+\item 非均匀加宽，多普勒高斯型，
+\[
+ g_m e^{-\ln2\,(\Delta\nu_{\mathrm{osc}}/\Delta\nu_D)^2}=g_t
+ \quad\Longrightarrow\quad
+ \Delta\nu_{\mathrm{osc}}=\Delta\nu_D\sqrt{\frac{\ln\alpha}{\ln2}}.
+\]
+\end{enumerate}
+% 校注：原稿缺 δ 时直接取 Δν_osc=Δν_H，依增益曲线改为按半高全宽估算，仅 α=2 时严格相等.
+只给荧光线宽时，可取 $\Delta\nu_{\mathrm{osc}}\simeq\Delta\nu_F$ 估算.
+仅 $\alpha=2$ 时两者严格相等.
+\end{enumerate}
+\begin{center}
+\input{Figures/ch4-mode-count}
+\end{center}
+
+\Needspace{6\baselineskip}
+\begin{noteexample}
+$632.8\,\mathrm{nm}$ 的 He--Ne 激光器多普勒线宽为 $1500\,\mathrm{MHz}$，
+$g_m=1.2\times10^{-3}\,\mathrm{cm^{-1}}$，两镜反射率为 $100\%$ 和 $97\%$，
+忽略其他损耗. $L=108\,\mathrm{cm}$，$l=100\,\mathrm{cm}$，估算纵模数.
+
+\examplesolution 取 $L'\simeq L$，小损耗下 $\delta\simeq0.015$，
+$g_t\simeq1.5\times10^{-4}\,\mathrm{cm^{-1}}$，$\alpha\simeq8$.
+故 $\Delta\nu_{\mathrm{osc}}\simeq\sqrt3\times1500\,\mathrm{MHz}$，
+$\Delta\nu_q\simeq139\,\mathrm{MHz}$，$j\simeq18.7$，可有 $18$ 或 $19$ 个纵模.
+\end{noteexample}
+
+\Needspace{5\baselineskip}
+\begin{noteexample}
+$632.8\,\mathrm{nm}$ 的 He--Ne 激光器线宽为 $1.5\,\mathrm{GHz}$，
+腔长分别为 $10\,\mathrm{cm}$ 和 $30\,\mathrm{cm}$，最多各有几个纵模？
+
+以线宽估算振荡带宽，$L'\simeq L$，模间隔分别为 $1.5$ 和 $0.5\,\mathrm{GHz}$.
+带内分别容纳 $1$ 和 $3$ 个完整间隔，最多有 $2$ 和 $4$ 个纵模.
+\end{noteexample}
+
+% 校注：课件 4.2 第 19 页原写中心波长 ν_0，依 Hz 单位改为中心频率.
+\Needspace{7\baselineskip}
+\begin{noteexample}
+He--Ne 激光器 $\nu_0=4.74\times10^{14}\,\mathrm{Hz}$，$\Delta\nu_F=1.5\,\mathrm{GHz}$，
+$L=1\,\mathrm m$. 若一纵模在中心，问可输出几个纵模、对应的纵模序数各是多少.
+欲使中心频率单模输出，腔长应满足什么条件？
+
+\examplesolution 取 $L'=L$，$\Delta\nu_{\mathrm{osc}}\simeq\Delta\nu_F$.
+由 $\Delta\nu_q=150\,\mathrm{MHz}$ 得 $j=10$，共 $11$ 个模.
+按 $\nu_q=q\Delta\nu_q$，中心模 $q_0=3.16\times10^6$，
+序数为 $q_0-5,\ldots,q_0+5$. 若中心模已对准，相邻模只需在半带宽外，
+即 $\Delta\nu_q>\Delta\nu_{\mathrm{osc}}/2$，要求 $L<0.20\,\mathrm m$.
+\end{noteexample}
+
+\Needspace{5\baselineskip}
+\begin{noteexample}
+低气压 $\mathrm{CO_2}$ 激光器均匀加宽线宽为 $50\,\mathrm{MHz}$，
+泵浦功率为阈值的两倍. 设各模损耗相等，一纵模在中心，求使它单模工作的腔长条件.
+
+\examplesolution 取 $g_m\propto P_p$，则 $\alpha=2$，
+$\Delta\nu_{\mathrm{osc}}=\Delta\nu_H=50\,\mathrm{MHz}$. 按题设只考虑均匀线型，$L'\simeq L$.
+排除相邻模起振的充分条件为 $c/(2L)>25\,\mathrm{MHz}$，即 $L<6\,\mathrm m$.
+\end{noteexample}
+
+% 手稿 26 末边注辨读存疑，似为「2、6（均匀与非均匀）」，未附完整题干.
+% 手稿 27，课件 4.3 第 1--10 页
+\section{输出光功率与能量}
+\subsection{激光器稳态工作的建立}
+\begin{enumerate}
+\item \begin{minipage}[t]{.63\linewidth}
+输出功率主要由 $g^0(\nu_q)$ 和 $g_t$ 决定.
+\par 设 $T_1=0$，$T_2=T\ll1$，有效光束面积为 $A$.
+两列行波近似等强，$I=I_++I_-\simeq2I_+$. 仅右行波从输出镜透出，
+\[
+ P=I_+AT\simeq\tfrac12 IAT.
+\]
+\end{minipage}\hfill\begin{minipage}[t]{.36\linewidth}\vspace{0pt}\centering\input{Figures/ch4-output-mirror}\end{minipage}
+% 校注：原稿在以光子数密度表示功率时写 c，依课件 4.3 第 4 页改为介质中的 c'.
+\item 稳态条件为 $g(\nu_q,I)=g_t=\delta/l$，$\dot N=\dot{\Delta n}=0$.
+
+$g^0(\nu_q)>g_t\ \Rightarrow\ I\uparrow\ \Rightarrow\ g\downarrow$，直至 $g=g_t$.
+\[
+ I=Nc'h\nu,\qquad P\simeq\tfrac12 Nc'h\nu AT.
+\]
+短脉冲求输出能量 $E_{\rm out}=\int P(t)\dd t$.
+\item 均匀加宽单模，取 $\nu_q=\nu_0$，忽略空间烧孔. 两列行波共同参与饱和，
+\[
+ \frac{g_m}{1+2I_+/I_s}=\frac{\delta}{l}
+ \quad\Longrightarrow\quad
+ I_+=\frac{I_s}{2}\left(\frac{g_ml}{\delta}-1\right).
+\]
+故 $g_m>g_t$ 时，
+\[
+ \resultbox{P=\frac12 I_sTA\left(\frac{g_ml}{\delta}-1\right)} .
+\]
+\item 输出功率与泵浦功率. 四能级，工作物质截面积为 $S$，$V=Sl$，
+\[
+ \frac{g_m}{g_t}=\frac{P_p}{P_{pt}},\quad I_s=\frac{h\nu_0}{\sigma_{21}\tau_2},\quad
+ P_{pt}=\frac{h\nu_p\Delta n_t Sl}{\eta_1\tau_2},\quad \delta=\Delta n_t\sigma_{21}l.
+\]
+代入得
+\[
+ P=\eta_s(P_p-P_{pt}),\qquad
+ \text{斜率效率}\quad \eta_s=\frac{A}{S}\frac{\nu_0}{\nu_p}\eta_0\eta_1,\qquad
+ \eta_0\simeq\frac{T}{2\delta}.
+\]
+三能级，取 $\eta_1=1$，$f_1=f_2$. $W_{13}>1/\tau_2$ 才能反转，
+\[
+ \Delta n^0=n\frac{W_{13}-1/\tau_2}{W_{13}+1/\tau_2},\qquad
+ I_s=\frac{h\nu_0}{2\sigma_{21}}\left(W_{13}+\frac1{\tau_2}\right).
+\]
+\item 提高输出功率，增大泵浦功率，减小 $g_t$（减小无用损耗，或保持 $g_m$ 不变而增加 $l$）.
+\item 确定最佳透过率 $T_m$. $T\uparrow$ 有利于出光，同时 $\delta\uparrow$，腔内 $I\downarrow$.
+
+固定泵浦，小损耗下 $2\delta\simeq a+T$，$a$ 为除输出耦合外的往返损耗.
+\begin{align*}
+ P&=\frac12 I_sTA\left(\frac{2g_ml}{a+T}-1\right),\\
+ \frac{\dd P}{\dd T}&=AI_sg_ml\,\frac{a}{(a+T)^2}-\frac12 AI_s=0.
+\end{align*}
+% 手稿 28，接续最佳透过率的推导
+若 $0<a<2g_ml$，导数由正变负，得
+\[
+ \resultbox{T_m=\sqrt{2g_mla}-a,\qquad
+ P_m=\tfrac12 AI_s\left(\sqrt{2g_ml}-\sqrt a\right)^2}.
+\]
+% 原稿阈值透过率处推导未完（辨读存疑），依 P(T)=0 的非零根补出.
+阈值透过率 $T_t$ 取 $P(T)=0$ 的非零根，$T_t=2g_ml-a$.
+\item 非均匀加宽情况.
+% 课件 4.3 第 11--17 页
+% 校注：原稿写前后行波相互独立，依两烧孔重叠条件限定为偏离中心且两孔充分分开.
+\begin{enumerate}
+\item 兰姆凹陷的条件为驻波腔、连续单模输出、多普勒加宽.
+扫描振荡频率，$P$ 在 $\nu_0$ 处出现凹陷. 因两孔重叠后总面积较小，参与受激辐射的粒子较少.
+\item $2|\nu_q-\nu_0|$ 小于烧孔宽度时两孔明显重合. 凹陷宽度约为
+$\Delta\nu_H\sqrt{1+I/I_s}$.
+
+气压降低，$\Delta\nu_H\downarrow$，凹陷变窄、变深.
+气压升高，凹陷变宽、变浅，均匀加宽占主导时消失.
+\item 在中心，前后行波共同饱和同一群粒子，
+$\displaystyle\frac{g_m}{\sqrt{1+2I_+/I_s}}=g_t$.
+\item 偏离中心且两孔分开，前后行波近似独立，
+$\displaystyle\frac{g_D^0(\nu_q)}{\sqrt{1+I_+/I_s}}=g_t$.
+\[
+ G_q=\frac{g_D^0(\nu_q)}{g_t}
+ =\alpha \exp\left[-4\ln2\,\frac{(\nu_q-\nu_0)^2}{\Delta\nu_D^2}\right].
+\]
+\item 多模时，各模烧孔不重叠，输出功率可相加. 共用反转时须联立各模速率方程.
+\end{enumerate}
+\end{enumerate}
+
+\begin{center}
+\input{Figures/ch4-output}
+\end{center}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+单模振荡情形 & 参与饱和的光强 & 输出功率 $P/(AI_sT)$\\
+\midrule
+均匀加宽，中心 & $I_++I_-\simeq2I_+$ & $(\alpha-1)/2$\\
+多普勒加宽，中心 & $I_++I_-\simeq2I_+$ & $(\alpha^2-1)/2$\\
+多普勒加宽，两孔分开 & 对正向波仅取 $I_+$ & $G_q^2-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% 课件 4.3 第 12 页「自行证明」，原式标 α，依第 9 页 a 为往返无用损耗.
+% 校注：课件原稿分母写 α−T_m，依 2δ=a+T 及对 T 求导改为 a−T_m.
+\Needspace{6\baselineskip}
+\begin{noteexample*}
+试证非均匀加宽单模激光器在中心频率处，最大输出功率为
+$P_m=AI_s T_m^2/(a-T_m)$.
+
+设 $B=2g_ml$，固定泵浦及 $a>0$，有
+\[
+ P=\frac{AI_sT}{2}\left[\frac{B^2}{(a+T)^2}-1\right],\qquad
+ P'(T_m)=0\ \Longrightarrow\ \frac{B^2(a-T_m)}{(a+T_m)^3}=1 .
+\]
+当 $B>a$ 时，导数在 $0<T_m<a$ 内由正变负，代回即得所证.
+\end{noteexample*}
+
+% 课件 4.3 第 18--21 页
+\Needspace{8\baselineskip}
+\begin{noteexample}
+非均匀加宽 He--Ne 激光器 $l=L=1\,\mathrm m$，放电管直径 $d=2\,\mathrm{mm}$，
+两镜反射率 $100\%$、$98\%$，单程衍射损耗率 $0.04$，
+$I_s=0.1\,\mathrm{W/mm^2}$，$g_m=3\times10^{-4}/d$.
+取管截面为有效面积，求 $\nu_q=\nu_0$ 及 $\nu_q=\nu_0+\Delta\nu_D/2$ 时的单模输出功率.
+
+\examplesolution $T=0.02$，$\delta\simeq0.04+T/2=0.05$，$g_t=0.05\,\mathrm{m^{-1}}$，
+$g_m=0.15\,\mathrm{m^{-1}}$，故 $\alpha=3$，$A=\pi\,\mathrm{mm^2}$.
+\begin{enumerate}
+\item 在中心，$P=\tfrac12 AI_sT(3^2-1)=8\pi\,\mathrm{mW}\simeq25.13\,\mathrm{mW}$.
+\item 半高处，两烧孔分开，$G_q=3/2$，$P=AI_sT[(3/2)^2-1]=2.5\pi\,\mathrm{mW}\simeq7.85\,\mathrm{mW}$.
+\end{enumerate}
+\end{noteexample}
+
+\Needspace{4\baselineskip}
+\begin{noteexample}
+氪灯激励的连续 Nd:YAG 激光器阈值输入功率为 $2\,\mathrm{kW}$，斜率效率 $0.015$.
+输入功率为 $10\,\mathrm{kW}$ 时，输出功率是多少？
+
+$P=0.015(10-2)\,\mathrm{kW}=120\,\mathrm W$.
+\end{noteexample}
+
+% 手稿 28 边注「2、6、8、10、13」，未附题文，所指辨读存疑.
+% 手稿 28 续，课件 4.4 第 1--7 页
+\Needspace{14\baselineskip}
+\section{弛豫振荡}
+\subsection{尖峰效应}
+\begin{enumerate}
+\item 脉冲泵浦的固体激光器输出一串微秒量级的尖峰.
+\[
+ \frac{\dd\Delta n}{\dd t}=R_p-R_{\rm st},\qquad
+ \frac{\dd N}{\dd t}\propto(\Delta n-\Delta n_t)N.
+\]
+$R_p$ 为扣除自发衰减后的净泵浦速率，$R_{\rm st}$ 为受激过程消耗反转的速率.
+\end{enumerate}
+\begin{center}
+\input{Figures/ch4-relaxation}
+\end{center}
+% 辨读存疑：原稿 t_2、t_3、t_4 后留空，依课件 4.4 第 3--5 页补全.
+\begin{enumerate}[resume]
+\item $t_1$ 时 $\Delta n=\Delta n_t$. 泵浦占优，随后 $N\uparrow$，$\Delta n\uparrow$.
+\item $t_2$ 时 $R_p=R_{\rm st}$，$\Delta n$ 最大. 此后 $\Delta n\downarrow$，仍高于阈值，$N\uparrow$.
+\item $t_3$ 时 $\Delta n$ 降至 $\Delta n_t$，$N$ 最大. 此后增益小于损耗，$N\downarrow$.
+\item $t_4$ 时 $R_p=R_{\rm st}$，$\Delta n$ 最小. 泵浦重新占优，至 $t_5$ 再次达到阈值.
+\item 泵浦越强，反转恢复越快，尖峰间隔越短. 连续激光器开机、激励或损耗突变时也可有弛豫振荡.
+能量分散在多个尖峰，峰值功率低，可用调 $Q$ 获得巨脉冲.
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\begin{noteexample}
+一光泵固体激光器的弛豫振荡周期 $T=10^{-6}\,\mathrm s$，每个尖峰脉宽为 $T/2$，
+振荡持续 $0.5\,\mathrm{ms}$. 泵浦能量 $200\,\mathrm J$，效率 $0.5\%$，求各尖峰的平均能量和脉内平均功率.
+
+\examplesolution 共 $0.5\,\mathrm{ms}/T=500$ 个尖峰，总输出能量为 $200\times0.005=1\,\mathrm J$，
+平均每个尖峰 $2\,\mathrm{mJ}$.
+% 校注：课件 4.4 第 7 页原稿功率分母写 10^{-6} s，依题给 τ=T/2 改为 0.5×10^{-6} s.
+脉内平均功率 $2\,\mathrm{mJ}/(0.5\,\mathrm{\mu s})=4\,\mathrm{kW}$.
+\end{noteexample}
+
+% 手稿 29，课件 4.5 第 8--22 页
+\section{单模激光器的线宽极限}
+\subsection{无源腔线宽}
+\begin{enumerate}
+\item $\displaystyle \Delta\nu_c=\frac1{2\pi\tau_R}=\frac{c\delta}{2\pi L'}$，
+$\displaystyle\tau_R=\frac{L'}{c\delta}$. 损耗越小，光子寿命越长，线宽越窄.
+\end{enumerate}
+
+\subsection{有源腔线宽}
+\begin{enumerate}
+\item 有源腔等效损耗小于无源腔，
+\[
+ \delta_s=\delta-g(\nu,I)l,\qquad
+ \Delta\nu_s=\frac{c\delta_s}{2\pi L'}\ll\Delta\nu_c.
+\]
+\item 只计受激辐射，稳态 $gl=\delta$，会误得线宽为零. 自发辐射的相位随机，
+扰动腔内光场相位，实际线宽不为零.
+
+四能级单模，取 $L=l$，$L'=\eta L$，截面积为 $S$.
+分配到该模的自发辐射几率 $a_q=\sigma_{21}c'/(SL)$.
+\[
+ \dot N=gc'N+a_q n_2-\frac{N}{\tau_R}=0
+ \quad\Longrightarrow\quad \delta_s=\frac{a_q n_2 L}{c'N}.
+\]
+只计输出耦合损耗，$T\simeq2\delta$. 代入 $\sigma_{21}\simeq\delta/(L\Delta n_t)$，
+$n_2\simeq n_{2t}$，$P_0\simeq Nc'Sh\nu_0 T/2$，
+\[
+ \resultbox{\Delta\nu_s\simeq
+ \frac{n_{2t}}{\Delta n_t}\frac{2\pi h\nu_0(\Delta\nu_c)^2}{P_0}} .
+\]
+\item $P_0\uparrow$，自发辐射占比减小，$\Delta\nu_s\downarrow$.
+$\Delta\nu_s\propto(\Delta\nu_c)^2/P_0$，减小损耗、加长腔也可降低线宽极限.
+
+实际线宽还受温度、振动等引起的频率漂移影响，须稳频.
+\end{enumerate}
+
+\Needspace{7\baselineskip}
+\begin{noteexample}
+He--Ne 激光器 $\nu_0=5\times10^{14}\,\mathrm{Hz}$，
+$L=0.8\,\mathrm m$，两镜透过率为 $0$ 和 $0.08$，中心模式输出功率为 $50\,\mathrm{mW}$.
+忽略其他损耗，估算该模式的线宽极限.
+
+\examplesolution 取 $L'\simeq L$，$n_{2t}/\Delta n_t\simeq1$，
+$\delta\simeq0.04$，则 $\Delta\nu_c=c\delta/(2\pi L)\simeq2.4\times10^6\,\mathrm{Hz}$，
+\[
+ \Delta\nu_s\simeq\frac{2\pi\times6.63\times10^{-34}\times5\times10^{14}\times(2.4\times10^6)^2}{0.050}
+ \simeq2.4\times10^{-4}\,\mathrm{Hz}.
+\]
+\end{noteexample}
+
+% 课件 4.4、4.5 合集第 23--24 页的章末习题，回顾三能级速率方程.
+\Needspace{7\baselineskip}
+\begin{noteexample}
+三能级红宝石中 $S_{32}=0.5\times10^7\,\mathrm{s^{-1}}$，
+$A_{31}=3\times10^5\,\mathrm{s^{-1}}$，$A_{21}=0.3\times10^3\,\mathrm{s^{-1}}$.
+忽略其他衰减和简并度，求晶体对 $0.6943\,\mathrm{\mu m}$ 光透明时的稳态抽运几率 $W_{13}$.
+
+\examplesolution 透明要求 $\Delta n=0$，即 $n_2=n_1$，净受激项为零.
+由 $n_1W_{13}=n_3(S_{32}+A_{31})$ 和 $n_3S_{32}=n_2A_{21}$ 得
+\[
+ W_{13}=\frac{A_{21}}{S_{32}}(S_{32}+A_{31})
+ =300\left(1+\frac{3\times10^5}{5\times10^6}\right)=318\,\mathrm{s^{-1}}.
+\]
+\end{noteexample}
