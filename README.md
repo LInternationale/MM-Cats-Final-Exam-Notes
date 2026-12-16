@@ -5,7 +5,7 @@
 | 课程 | 收录内容 | 文件 |
 | --- | --- | --- |
 | 信息光学 | 二维傅立叶分析、标量衍射理论、光学成像系统的传递函数、空间与时间相干性、光学全息、阿贝成像与空间滤波。含期中小测验和实验补充，书末附 39 道习题及参考答案。 | [第 1–6 章 LaTeX 源码](Publication/information-optics/main.tex) · [信息光学.pdf](https://github.com/LInternationale/MM-Cats-Final-Exam-Notes/releases/download/Winter.2026.1.1/information-optics.pdf) |
-| 激光原理 | 已建排版框架，正文待录入 | [LaTeX 源码](Publication/laser-physics/main.tex) |
+| 激光原理 | 激光的基本原理、开放式光腔、场和物质的共振相互作用、激光的振荡特性、模式选择、调 Q 与锁模。正文保留两套小测，书末附 242 道习题及参考答案。 | [第 1–4、6 章 LaTeX 源码](Publication/laser-physics/main.tex) · [激光原理.pdf](https://github.com/LInternationale/MM-Cats-Final-Exam-Notes/releases/download/Winter.2026.2.0/laser-physics.pdf) |
 | 固体物理 | 已建排版框架，正文待录入 | [LaTeX 源码](Publication/solid-state-physics/main.tex) |
 
 ## 本地编译
